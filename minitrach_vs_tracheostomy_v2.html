@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミニトラックと気管切開 ― 違いと長所・短所 ― 医学生のために (v2)</title>
+<meta name="description" content="ミニトラック(輪状甲状靱帯穿刺)と気管切開の違いを、首の正面図と断面図、動かせる図で比べ、長所と短所を整理する">
+<style>
+  :root{
+    --navy:#0b2545;--navy-light:#13315c;--navy-dark:#06182f;
+    --accent:#c62828;--accent-light:#ef5350;--accent-dark:#8e0000;
+    --bg:#f7f8fa;--bg-alt:#eef2f7;--card:#fff;
+    --text:#1a1a1a;--text-light:#3a4150;--muted:#5a6473;--border:#e1e5ea;
+    --success:#2e7d32;--warn:#ef6c00;--danger:#c62828;
+    --shadow-sm:0 2px 8px rgba(11,37,69,.06);
+    --shadow:0 4px 16px rgba(11,37,69,.10);
+    --shadow-lg:0 12px 32px rgba(11,37,69,.18);
+    --shadow-xl:0 20px 48px rgba(11,37,69,.25);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(11,37,69,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:padding .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);padding:.9rem 1.2rem}
+  .site-header.scrolled{padding:.5rem 1.2rem;background:rgba(11,37,69,.96);box-shadow:0 2px 16px rgba(0,0,0,.18)}
+  .site-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .site-logo{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem;transition:font-size .3s var(--ease);line-height:1.3}
+  .site-logo .logo-icon{font-size:1.3rem;line-height:1}
+  .site-logo .logo-text{letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+  .site-header.scrolled .site-logo{font-size:.88rem}
+  .site-nav{display:none;gap:.3rem;align-items:center}
+  @media (min-width:880px){.site-nav{display:flex}}
+  .site-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.83rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s var(--ease);font-weight:500}
+  .site-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  .site-nav a.cta{background:var(--accent);color:#fff}
+  .site-nav a.cta:hover{background:var(--accent-light);box-shadow:0 4px 12px rgba(198,40,40,.4)}
+  .menu-btn{background:rgba(255,255,255,.15);color:#fff;border:none;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .2s;font-family:inherit;line-height:1}
+  .menu-btn:hover{background:rgba(255,255,255,.25)}
+  .hero{position:relative;min-height:72vh;min-height:72dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;padding:7rem 1.2rem 5rem;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 35%,var(--navy-light) 70%,#1a3a6b 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) 1px, transparent 0),radial-gradient(circle at 1px 1px, rgba(239,83,80,.10) 1px, transparent 0);background-size:36px 36px,72px 72px;background-position:0 0,18px 18px;opacity:.45;pointer-events:none}
+  .hero::after{content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:linear-gradient(135deg,transparent 0%,rgba(198,40,40,.18) 50%,transparent 100%);transform:rotate(-12deg);pointer-events:none}
+  .hero-bg-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.10;pointer-events:none;mix-blend-mode:screen}
+  .hero-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;text-align:center;animation:heroIn 1s var(--ease-out) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.22);margin-bottom:1.3rem;font-weight:500}
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-light);box-shadow:0 0 12px var(--accent-light);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+  .hero h1{font-size:clamp(1.6rem,5vw,3rem);font-weight:700;letter-spacing:.02em;margin-bottom:1rem;line-height:1.32;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--accent-light),#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero .lead{font-size:clamp(.92rem,2.2vw,1.1rem);opacity:.94;max-width:680px;margin:0 auto 1.6rem;line-height:1.85;font-weight:400}
+  .hero-meta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .hero-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;padding:.35rem .85rem;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;backdrop-filter:blur(4px)}
+  .hero-chip strong{font-weight:700;color:#ffcdd2}
+  .scroll-indicator{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.7rem;letter-spacing:.25em;text-align:center;animation:fadeIn 1.5s ease 1s both;text-decoration:none}
+  .scroll-indicator .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:13px;margin:0 auto .5rem;position:relative}
+  .scroll-indicator .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:#fff;border-radius:2px;animation:scrollDot 1.8s ease-in-out infinite}
+  @keyframes scrollDot{0%{opacity:1;transform:translate(-50%,0)}80%{opacity:0;transform:translate(-50%,12px)}100%{opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .section-nav{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow-sm)}
+  .section-nav-inner{display:flex;gap:.2rem;padding:.5rem .8rem;min-width:max-content;max-width:1200px;margin:0 auto}
+  .section-nav a{color:var(--text-light);text-decoration:none;font-size:.82rem;padding:.5rem .9rem;border-radius:6px;white-space:nowrap;transition:all .15s var(--ease);font-weight:500}
+  .section-nav a:hover{background:#fff0f0;color:var(--accent)}
+  .section-nav a.home{background:var(--navy);color:#fff}
+  .section-nav a.home:hover{background:var(--navy-light);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:2rem 1.2rem 3rem}
+  section.content{background:#fff;border-radius:14px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);border:1px solid transparent;transition:box-shadow .3s var(--ease)}
+  section.content:hover{box-shadow:var(--shadow-lg)}
+  section.content h2{color:var(--navy);font-size:clamp(1.2rem,3.5vw,1.55rem);font-weight:700;padding:0;margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem;border:none}
+  section.content h2::before{content:"";display:inline-block;width:6px;height:1.6em;background:linear-gradient(180deg,var(--accent),var(--accent-light));border-radius:3px;flex-shrink:0}
+  section.content h3{color:var(--navy-light);font-size:1.05rem;margin:1.4rem 0 .7rem;font-weight:700}
+  section.content p,section.content li{font-size:.95rem;line-height:1.85}
+  section.content ul,section.content ol{padding-left:1.4rem;margin:.6rem 0}
+  section.content a{color:var(--accent)}
+  .disclaimer{background:linear-gradient(135deg,#fff8e1,#ffe082);border-left:5px solid var(--warn);padding:1rem 1.2rem;margin-bottom:1.5rem;border-radius:10px;font-size:.88rem;display:flex;gap:.7rem;align-items:flex-start;box-shadow:var(--shadow-sm)}
+  .disclaimer-icon{font-size:1.5rem;flex-shrink:0;line-height:1.2}
+  .disclaimer-text{color:#5a3000;flex:1}
+  .disclaimer-text strong{color:var(--navy);display:block;margin-bottom:.25rem;font-size:.95rem}
+  .disclaimer-text u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .callout{background:#fff8e1;border-left:4px solid var(--warn);padding:.85rem 1.1rem;border-radius:8px;margin:.9rem 0;font-size:.88rem}
+  .callout.tip{background:#e3f2fd;border-left-color:#1976d2}
+  .callout.danger{background:#ffebee;border-left-color:var(--danger)}
+  .callout.evidence{background:#e8f5e9;border-left-color:var(--success)}
+  .callout strong{color:var(--navy)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);margin:.8rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+  th,td{padding:.75rem .7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfd}
+  .component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+  .component-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .component-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .component-card h4{color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+  .component-card .role{font-size:.76rem;color:var(--accent);margin-bottom:.3rem;font-weight:600}
+  .component-card p{font-size:.85rem}
+  .diagram-wrap{background:#fafbfd;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid var(--border);margin:1.2rem 0}
+  .diagram-wrap svg{max-width:100%;height:auto}
+  .diagram-caption{font-size:.83rem;color:var(--text);margin-top:.7rem;text-align:left;line-height:1.7}
+  .num-highlight{display:inline-block;background:var(--accent);color:#fff;padding:.1rem .5rem;border-radius:5px;font-weight:700;font-size:.95rem}
+  .key-box{background:linear-gradient(135deg,#fff5f5,#ffebee);border:2px solid var(--accent);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0;color:var(--navy);font-weight:600;font-size:1.02rem;text-align:center;box-shadow:var(--shadow)}
+  .vs-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.vs-grid{grid-template-columns:1fr 1fr}}
+  .vs-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .vs-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .vs-card.left{border-color:#1976d2}
+  .vs-card.right{border-color:var(--accent)}
+  .vs-card h4{font-size:1rem;margin-bottom:.5rem}
+  .vs-card.left h4{color:#1976d2}
+  .vs-card.right h4{color:var(--accent)}
+  .vs-card ul{padding-left:1.3rem;font-size:.88rem}
+  .vs-card li{margin-bottom:.25rem;line-height:1.65}
+  .strategy-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.strategy-grid{grid-template-columns:repeat(3,1fr)}}
+  .strategy-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .strategy-card.s1{border-color:#1976d2}
+  .strategy-card.s2{border-color:var(--warn)}
+  .strategy-card.s3{border-color:var(--success)}
+  .strategy-card h4{font-size:.98rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .strategy-card.s1 h4{color:#1976d2}
+  .strategy-card.s2 h4{color:var(--warn)}
+  .strategy-card.s3 h4{color:var(--success)}
+  .strategy-card h4 small{font-size:.78rem;font-weight:500;color:var(--muted)}
+  .strategy-card p,.strategy-card li{font-size:.85rem;line-height:1.7}
+  .strategy-card ul{padding-left:1.2rem;margin:.3rem 0}
+  .badge{display:inline-block;font-size:.7rem;padding:.12rem .5rem;border-radius:99px;background:#eef2f7;color:var(--navy);font-weight:600;margin-right:.3rem;margin-bottom:.2rem}
+  .badge.acp{background:#e8f5e9;color:var(--success)}
+  .badge.dhca{background:#e3f2fd;color:#1976d2}
+  .badge.rcp{background:#fff3e0;color:var(--warn)}
+  .quiz{background:#f5f8fc;border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+  .quiz-q{font-weight:600;margin-bottom:.9rem;color:var(--navy);font-size:1rem}
+  .quiz-choices{display:grid;gap:.55rem}
+  .quiz-choice{background:#fff;border:2px solid var(--border);border-radius:10px;padding:.8rem 1rem;cursor:pointer;text-align:left;font-size:.92rem;font-family:inherit;transition:all .15s var(--ease);min-height:44px}
+  .quiz-choice:hover{border-color:var(--accent-light);transform:translateX(2px)}
+  .quiz-choice.correct{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+  .quiz-choice.wrong{background:#ffebee;border-color:var(--accent);color:var(--accent)}
+  .quiz-choice:disabled{cursor:default}
+  .quiz-feedback{margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;font-size:.88rem;display:none;line-height:1.7}
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{background:#e8f5e9;color:var(--success)}
+  .quiz-feedback.ng{background:#ffebee;color:var(--accent)}
+  .quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+  .btn{background:var(--accent);color:#fff;border:none;padding:.7rem 1.4rem;border-radius:8px;cursor:pointer;font-size:.92rem;font-family:inherit;font-weight:600;transition:all .2s var(--ease);box-shadow:0 2px 8px rgba(198,40,40,.25)}
+  .btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(198,40,40,.35)}
+  .btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+  .progress{font-size:.82rem;color:var(--muted)}
+  .score-display{text-align:center;padding:1.6rem;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:12px;margin-top:1.2rem;display:none}
+  .score-display.show{display:block}
+  .score-display .big{font-size:2.6rem;font-weight:800;margin:.5rem 0}
+  .site-footer{background:var(--navy-dark);color:rgba(255,255,255,.75);padding:3rem 1.2rem 1.5rem;text-align:center;margin-top:2rem}
+  .site-footer .footer-inner{max-width:1100px;margin:0 auto}
+  .site-footer h4{color:#fff;font-size:1rem;margin-bottom:.5rem}
+  .site-footer .copyright{font-size:.78rem;opacity:.55;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+  .site-footer a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+  .site-footer a:hover{color:#fff}
+  .footer-links{display:flex;gap:1.4rem;justify-content:center;margin:1rem 0;flex-wrap:wrap;font-size:.85rem}
+  .back-to-top{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(198,40,40,.4);opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:200;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+  .back-to-top.show{opacity:1;pointer-events:auto}
+  .back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(198,40,40,.55)}
+  .menu-toggle-input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:1500;cursor:pointer}
+  #menuToggle:checked ~ .drawer-backdrop{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;width:min(360px,90vw);height:100vh;height:100dvh;background:#fff;transform:translateX(100%);transition:transform .35s var(--ease-out);z-index:1501;box-shadow:-8px 0 32px rgba(0,0,0,.2);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  #menuToggle:checked ~ .drawer{transform:translateX(0)}
+  .drawer-head{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:flex-start;align-items:center;gap:.6rem;flex-shrink:0}
+  .drawer-head h3{font-size:1.05rem;font-weight:600;margin:0}
+  .drawer-close{background:transparent;border:none;color:#fff;font-size:1.8rem;cursor:pointer;padding:0;line-height:1;font-family:inherit;border-radius:8px;transition:background .15s;display:flex;align-items:center;justify-content:center;width:44px;height:44px;touch-action:manipulation}
+  .drawer-close:hover{background:rgba(255,255,255,.15)}
+  .drawer-search{padding:.7rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;background:#fafbfd}
+  .drawer-search input{width:100%;padding:.6rem .85rem;font-size:.92rem;border:1px solid var(--border);border-radius:8px;font-family:inherit}
+  .drawer-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.4rem 0 2rem}
+  .drawer-section h4{color:var(--navy);font-size:.78rem;padding:1rem 1.2rem .35rem;font-weight:700;background:#f5f8fc;border-top:1px solid var(--border)}
+  .drawer-section:first-child h4{border-top:none}
+  .drawer ul{list-style:none;padding:0;margin:0}
+  .drawer-content a{display:block;padding:.75rem 1.2rem;color:var(--text);text-decoration:none;font-size:.92rem;border-bottom:1px solid #f0f2f6;transition:background .15s;min-height:44px}
+  .drawer-content a:hover{background:#fff0f0;color:var(--accent)}
+  .drawer-content a.current{background:#fff0f0;color:var(--accent);font-weight:600;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px)}
+  .drawer-section.empty{display:none}
+  .drawer-content a.hidden{display:none}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-eyebrow .dot,.scroll-indicator .mouse::after{animation:none}}
+  @media (max-width:480px){
+    main{padding:1.5rem .8rem 3rem}
+    section.content{padding:1.3rem 1rem}
+    .hero{padding:6rem 1rem 4rem;min-height:auto}
+    .key-box{font-size:.95rem;padding:1rem 1.1rem}
+    .site-logo .logo-text{max-width:48vw}
+    .version-switch{bottom:14px;left:14px;padding:.45rem .85rem;font-size:.76rem}
+  }
+  .menu-toggle{display:none}
+  .page-nav-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);font-size:.72rem;min-width:1.6em;height:1.6em;border-radius:999px;padding:0 .35em;font-weight:700}
+  .version-switch:focus-visible{outline:2px solid var(--accent-light, #ef5350);outline-offset:3px}
+  .topbar-actions{position:fixed;top:12px;right:12px;z-index:2000;display:inline-flex;gap:.35rem;align-items:center}
+  .topbar-btn{display:inline-flex;align-items:center;gap:.3rem;background:rgba(11,37,69,.9);color:#fff;padding:.42rem .8rem;border-radius:99px;text-decoration:none;font-size:.76rem;font-weight:600;border:1.5px solid rgba(255,255,255,.45);font-family:inherit;transition:all .2s ease;white-space:nowrap;line-height:1.2;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.25);user-select:none;-webkit-tap-highlight-color:transparent}
+  .topbar-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.7);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .topbar-menu:hover{background:rgba(11,37,69,1)}
+  .topbar-switch:hover{background:rgba(198,40,40,.95);box-shadow:0 4px 16px rgba(198,40,40,.4)}
+  .topbar-btn .tb-icon{font-size:.95rem;line-height:1}
+  .page-nav{display:none !important}
+  .site-header .menu-btn{display:none !important}
+  .site-header .site-nav{display:none !important}
+  .version-switch{display:none !important}
+  @media (max-width:480px){
+    .topbar-actions{top:9px;right:9px;gap:.25rem}
+    .topbar-btn{padding:.34rem .58rem;font-size:.7rem}
+    .topbar-btn .tb-text{display:none}
+    .topbar-btn .tb-icon{font-size:1.05rem}
+  }
+  .drawer-content a.weekly-link{background:linear-gradient(135deg,#fff5f5,#ffebee);color:var(--accent);font-weight:700;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px);position:relative;animation:weeklyLinkBlink 2.2s ease-in-out infinite}
+  .drawer-content a.weekly-link:hover{background:linear-gradient(135deg,#ffebee,#ffcdd2);color:var(--accent-dark,#8e0000)}
+  .drawer-content a.weekly-link::after{content:"NEW";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;padding:.12rem .45rem;border-radius:99px;letter-spacing:.04em}
+  @keyframes weeklyLinkBlink{0%,100%{box-shadow:inset 0 0 0 0 rgba(198,40,40,.0)}50%{box-shadow:inset 4px 0 0 0 rgba(198,40,40,.55)}}
+  @media (prefers-reduced-motion:reduce){.drawer-content a.weekly-link{animation:none}}
+  /* === Interactive widgets === */
+  .ix-wrap{background:linear-gradient(135deg,#f7fbff,#eef4fb);border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.3rem 1.5rem;margin:1.5rem 0;box-shadow:var(--shadow-sm);position:relative}
+  .ix-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-light));padding:.3rem .75rem;border-radius:99px;margin-bottom:.7rem}
+  .ix-title{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;line-height:1.4}
+  .ix-sub{font-size:.85rem;color:var(--muted);margin-bottom:.6rem;line-height:1.65}
+  .ix-svg-frame{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem;margin:.6rem 0}
+  .ix-svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .ix-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
+  .ix-btn{background:#fff;border:2px solid var(--border);color:var(--navy);border-radius:10px;padding:.5rem .85rem;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .18s var(--ease);min-height:42px;display:inline-flex;align-items:center;gap:.35rem;-webkit-tap-highlight-color:transparent}
+  .ix-btn:hover{border-color:var(--accent-light);transform:translateY(-1px)}
+  .ix-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 10px rgba(198,40,40,.28)}
+  .ix-btn.play{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto}
+  .ix-btn.play.active{background:var(--accent);border-color:var(--accent)}
+  .ix-btn:focus-visible,.ix-range:focus-visible{outline:3px solid #1976d2;outline-offset:2px}
+  .flow{stroke-dasharray:7 11;animation:flowMove 1s linear infinite}
+  @keyframes flowMove{to{stroke-dashoffset:-18}}
+  .flow-off{animation:none;opacity:0}
+  .ix-readout{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .ix-chip{flex:1 1 130px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy-light);border-radius:9px;padding:.5rem .7rem}
+  .ix-chip .k{font-size:.68rem;color:var(--muted);font-weight:700}
+  .ix-chip .v{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .ix-phase-desc{background:#fff;border:1px dashed var(--border);border-radius:10px;padding:.7rem .9rem;margin-top:.7rem;font-size:.88rem;color:var(--text);line-height:1.75;min-height:3.4em}
+  .ix-phase-desc b{color:var(--accent)}
+  .ix-step-track{display:flex;gap:.3rem;margin:.4rem 0 .2rem}
+  .ix-step-dot{flex:1;height:6px;border-radius:3px;background:var(--border);transition:background .3s}
+  .ix-step-dot.done{background:var(--accent-light)}
+  .ix-step-dot.cur{background:var(--accent)}
+  .ix-toggle-row{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0 .2rem}
+  .ix-toggle-grp{flex:1 1 210px}
+  .ix-toggle-grp .lbl{font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:.1rem}
+  .ix-slider-row{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}
+  .ix-slider-row label{flex:0 0 7.5em;font-size:.82rem;font-weight:700;color:var(--navy)}
+  .ix-slider-row output{flex:0 0 6.2em;text-align:right;font-weight:800;color:var(--accent);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .ix-range{flex:1;min-width:0;accent-color:var(--accent);height:32px}
+  .ix-note{font-size:.76rem;color:var(--muted);margin-top:.5rem;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  @media (max-width:600px){
+    .ix-btn.play{margin-left:0}
+    .ix-wrap{padding:1rem .75rem 1.2rem}.ix-svg-frame{padding:.3rem}
+    .ix-svg-frame.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ix-svg-frame.scroll svg{min-width:580px;max-width:none}
+    .ix-slider-row{flex-wrap:wrap}.ix-slider-row label{flex:1 1 auto}.ix-range{flex:1 1 100%;order:3}
+  }
+  /* small screens: keep diagrams legible; scroll inside the frame instead of shrinking text */
+  @media (max-width:600px){
+    .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-wrap > svg{min-width:600px}
+    .diagram-wrap::after{content:"← 図は横にスクロールできます →";display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+  }
+  /* --- page-specific --- */
+  .vs-card.mt{border-color:#1565c0}.vs-card.mt h4{color:#1565c0}
+  .vs-card.tr{border-color:#6a1b9a}.vs-card.tr h4{color:#6a1b9a}
+  .vs-card h5{font-size:.86rem;margin:.6rem 0 .2rem;color:var(--navy)}
+  .ix-controls.col1 .ix-btn{flex:1 1 100%;text-align:left}
+  .mt-verdict{border-radius:12px;padding:.9rem 1rem;margin:.7rem 0 .2rem;border:2px solid var(--border);background:#fff}
+  .mt-verdict .who{font-weight:800;font-size:1.05rem;margin-bottom:.3rem}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="menuToggle" class="menu-toggle-input" aria-label="ページメニュー">
+
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <a href="index_v2.html" class="site-logo">
+      <span class="logo-icon">🫀</span>
+      <span class="logo-text">Heart of Medicine</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#summary">違いの要点</a>
+      <a href="#site">入れる場所</a>
+      <a href="#proscons">長所と短所</a>
+      <a href="#choose">使い分け</a>
+      <a href="index_v2.html" class="cta">トップ</a>
+    </nav>
+    <label for="menuToggle" class="menu-btn" role="button" aria-haspopup="dialog" aria-label="メニューを開く">☰</label>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-bg-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ef5350" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="#ef5350" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="280" r="120" fill="none" stroke="#fff" stroke-width="1"/>
+    <circle cx="900" cy="500" r="160" fill="none" stroke="url(#lg1)" stroke-width="1.5"/>
+    <path d="M 100 600 Q 600 200 1100 600" stroke="#fff" stroke-width="1" fill="none"/>
+    <path d="M 200 400 Q 600 100 1000 350" stroke="#ef5350" stroke-width="1" fill="none" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="dot"></span> Perioperative Care · Airway</span>
+    <h1>ミニトラックと気管切開 ― <span class="accent">違いと長所・短所</span></h1>
+    <p class="lead">どちらも首から気管に入れる管ですが、入れる場所も、太さも、目的も違います。図で見比べて、どんな場面でどちらを選ぶのかを整理します。</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎓 <strong>全学年</strong> 対象</span>
+      <span class="hero-chip">📊 <strong>7</strong> セクション</span>
+      <span class="hero-chip">🎚 <strong>3</strong> つの動かせる図</span>
+      <span class="hero-chip">❓ <strong>8</strong> 問クイズ</span>
+    </div>
+  </div>
+  <a href="#summary" class="scroll-indicator" aria-label="下にスクロール">
+    <div class="mouse"></div>
+    <span>SCROLL</span>
+  </a>
+</section>
+
+<nav class="section-nav" aria-label="セクション">
+  <div class="section-nav-inner">
+    <a href="index_v2.html" class="home">🏠 目次</a>
+    <a href="#summary">違いの要点</a>
+    <a href="#site">入れる場所</a>
+    <a href="#shape">入ったあとの形</a>
+    <a href="#size">太さ</a>
+    <a href="#proscons">長所と短所</a>
+    <a href="#choose">使い分け</a>
+    <a href="#complications">合併症</a>
+    <a href="#quiz">クイズ</a>
+    <a href="#glossary">用語</a>
+  </div>
+</nav>
+
+<main>
+<div class="disclaimer reveal" role="note">
+  <div class="disclaimer-icon">⚠️</div>
+  <div class="disclaimer-text">
+    <strong>本ページは学習用の参考資料です</strong>
+    手技の適応や方法は、患者さんの状態と施設の方針によって変わります。<u>実際の診療は、最新のガイドライン・製品の添付文書・指導医の指示に従ってください</u>。
+  </div>
+</div>
+
+<section class="content reveal" id="summary">
+  <h2>1. まず違いの要点</h2>
+  <p><strong>ミニトラック</strong>は、のどぼとけのすぐ下(輪状甲状靱帯)から入れる、内径 4 mm ほどの細い管です。おもな目的は<strong>痰を吸引すること</strong>です。<strong>気管切開</strong>は、それより下の気管(第2〜4気管輪)を開けて入れる、内径 7〜8 mm ほどの太い管です。目的は<strong>気道を確保して、人工呼吸を続けること</strong>です。</p>
+
+  <div class="key-box">ミニトラックは「痰を取るための細い道」。<br>気管切開は「呼吸するための太い道」。</div>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>比べる点</th><th>ミニトラック</th><th>気管切開</th></tr></thead>
+    <tbody>
+      <tr><td><strong>入れる場所</strong></td><td>輪状甲状靱帯(甲状軟骨と輪状軟骨の間)</td><td>第2〜4気管輪</td></tr>
+      <tr><td><strong>管の太さ(内径)</strong></td><td>約4 mm</td><td>約7〜8 mm(成人)</td></tr>
+      <tr><td><strong>カフ</strong></td><td>なし</td><td>あり(カフなしの型もある)</td></tr>
+      <tr><td><strong>おもな目的</strong></td><td>痰の吸引</td><td>気道の確保、長期の人工呼吸</td></tr>
+      <tr><td><strong>人工呼吸</strong></td><td>できない(緊急時に酸素を流す程度)</td><td>できる</td></tr>
+      <tr><td><strong>声</strong></td><td>出せる</td><td>カフをふくらませている間は出せない</td></tr>
+      <tr><td><strong>口から食べること</strong></td><td>できる</td><td>飲みこみにくくなる。評価と訓練が必要</td></tr>
+      <tr><td><strong>誤嚥への備え</strong></td><td>ない</td><td>カフである程度は減らせる(完全には防げない)</td></tr>
+      <tr><td><strong>入れ方</strong></td><td>局所麻酔で、ベッドサイドで数分</td><td>手術で開ける方法と、針とガイドワイヤーで広げる方法がある</td></tr>
+      <tr><td><strong>使う期間</strong></td><td>短期(数日〜数週間)</td><td>数週間〜長期</td></tr>
+      <tr><td><strong>抜いたあと</strong></td><td>小さな孔で、数日でふさがる</td><td>孔が大きく、ふさがるまで日数がかかる。傷あとが残る</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout tip">
+    <strong>💡 名前について:</strong> 「ミニトラック」は、輪状甲状靱帯から入れる細い管のキットの商品名(Mini-Trach)です。同じ目的の製品がほかにもあり、まとめて<strong>輪状甲状靱帯穿刺(せんし)</strong>や<strong>ミニ気管切開</strong>と呼ばれます。輪状甲状靱帯は、臨床では「輪状甲状膜」と呼ぶことも多い場所です。
+  </div>
+</section>
+
+<section class="content reveal" id="site">
+  <h2>2. どこから入れるか ― 首の目印</h2>
+  <p>首の前を上から指でたどると、<strong>甲状軟骨(のどぼとけ)</strong>、その下の<strong>くぼみ</strong>、<strong>輪状軟骨</strong>、そして<strong>気管輪</strong>の順に触れます。このくぼみが輪状甲状靱帯で、ミニトラックを入れる場所です。気管切開は、輪状軟骨よりさらに下の気管輪を開けます。</p>
+
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-label="首を前から見た図。上から舌骨、甲状軟骨、輪状甲状靱帯、輪状軟骨、気管輪が並ぶ。ミニトラックは輪状甲状靱帯から、気管切開は第2から第4気管輪から入れる。甲状腺の峡部が第2から第3気管輪の前にあり、気管の下のほうでは腕頭動脈が前を横切る" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+  <rect width="720" height="460" fill="#fff"/>
+  <text x="360" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#0b2545">首の目印と、2つの管を入れる場所</text>
+  <path d="M124,38 L336,38 L372,452 L88,452 Z" fill="#fbe9dc"/>
+  <path d="M180,60 Q230,84 280,60" fill="none" stroke="#b0bec5" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="172" cy="236" rx="22" ry="58" fill="#c97b63" opacity=".85"/>
+  <ellipse cx="288" cy="236" rx="22" ry="58" fill="#c97b63" opacity=".85"/>
+  <path d="M186,86 L222,98 L230,108 L238,98 L274,86 L270,160 Q230,178 190,160 Z" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>
+  <rect x="205" y="172" width="50" height="20" fill="#ffe082" stroke="#f9a825" stroke-width="1.5"/>
+  <rect x="188" y="194" width="84" height="22" rx="9" fill="#cfd8dc" stroke="#607d8b" stroke-width="1.5"/>
+  <rect x="192" y="216" width="76" height="236" fill="#f1f8ff" stroke="#78909c"/>
+  <g fill="#cfd8dc" stroke="#607d8b"><rect x="192" y="226" width="76" height="13" rx="6"/><rect x="192" y="252" width="76" height="13" rx="6"/><rect x="192" y="278" width="76" height="13" rx="6"/><rect x="192" y="304" width="76" height="13" rx="6"/><rect x="192" y="330" width="76" height="13" rx="6"/><rect x="192" y="356" width="76" height="13" rx="6"/></g>
+  <rect x="170" y="250" width="120" height="40" rx="16" fill="#c97b63" opacity=".6"/>
+  <text x="230" y="236" text-anchor="middle" font-size="10" fill="#37474f">1</text><text x="230" y="262" text-anchor="middle" font-size="10" fill="#37474f">2</text><text x="230" y="288" text-anchor="middle" font-size="10" fill="#37474f">3</text><text x="230" y="314" text-anchor="middle" font-size="10" fill="#37474f">4</text><text x="230" y="340" text-anchor="middle" font-size="10" fill="#37474f">5</text><text x="230" y="366" text-anchor="middle" font-size="10" fill="#37474f">6</text>
+  <path d="M150,412 Q230,386 310,412 L318,452 L142,452 Z" fill="#eceff1" stroke="#90a4ae" stroke-dasharray="5 4"/>
+  <path d="M276,448 Q228,418 180,384" fill="none" stroke="#e53935" stroke-width="15" stroke-linecap="round" opacity=".85"/>
+  <text x="165" y="446" text-anchor="middle" font-size="12" fill="#5a6473">胸骨</text>
+  <circle cx="230" cy="182" r="11" fill="#1565c0" stroke="#fff" stroke-width="2"/><text x="230" y="186.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">A</text>
+  <rect x="216" y="252" width="28" height="64" rx="12" fill="none" stroke="#6a1b9a" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <circle cx="230" cy="296" r="11" fill="#6a1b9a" stroke="#fff" stroke-width="2"/><text x="230" y="300.5" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">B</text>
+  <line x1="284" y1="62" x2="394" y2="62" stroke="#5a6473" stroke-width="1"/><text x="400" y="66" font-size="13" fill="#1f2733" font-weight="400">舌骨</text>
+  <line x1="274" y1="120" x2="394" y2="120" stroke="#5a6473" stroke-width="1"/><text x="400" y="124" font-size="13" fill="#1f2733" font-weight="400">甲状軟骨(のどぼとけ)</text>
+  <line x1="243" y1="182" x2="394" y2="176" stroke="#5a6473" stroke-width="1"/><text x="400" y="180" font-size="13" fill="#1565c0" font-weight="800">A ミニトラック:輪状甲状靱帯</text>
+  <line x1="272" y1="205" x2="394" y2="208" stroke="#5a6473" stroke-width="1"/><text x="400" y="212" font-size="13" fill="#1f2733" font-weight="400">輪状軟骨(全周がつながった唯一の軟骨)</text>
+  <line x1="309" y1="240" x2="394" y2="244" stroke="#5a6473" stroke-width="1"/><text x="400" y="248" font-size="13" fill="#1f2733" font-weight="400">甲状腺(峡部は第2〜3気管輪の前)</text>
+  <line x1="246" y1="290" x2="394" y2="294" stroke="#5a6473" stroke-width="1"/><text x="400" y="298" font-size="13" fill="#6a1b9a" font-weight="800">B 気管切開:第2〜4気管輪</text>
+  <line x1="268" y1="362" x2="394" y2="348" stroke="#5a6473" stroke-width="1"/><text x="400" y="352" font-size="13" fill="#1f2733" font-weight="400">気管輪(前と横は軟骨、後ろは膜)</text>
+  <line x1="280" y1="444" x2="394" y2="408" stroke="#5a6473" stroke-width="1"/><text x="400" y="412" font-size="13" fill="#c62828" font-weight="700">腕頭動脈(気管のすぐ前を横切る)</text>
+  <text x="400" y="448" font-size="12" fill="#5a6473">前から見た図(図の左 = 患者の右)</text>
+</svg>
+    <div class="diagram-caption"><strong>図の読み方:</strong> 首を前から見た図です。A がミニトラックを入れる輪状甲状靱帯、B が気管切開で開ける第2〜4気管輪です。B の前には甲状腺の峡部が重なり、気管の下のほうでは腕頭動脈が前を横切ります。腕頭動脈は、実際には胸骨の裏あたりを通ります。</div>
+  </div>
+
+  <div class="vs-grid">
+    <div class="vs-card mt">
+      <h4>A:輪状甲状靱帯(ミニトラック)</h4>
+      <ul>
+        <li>皮膚のすぐ下にあり、指で触れてわかります。</li>
+        <li>前に甲状腺や太い血管が重なりません。</li>
+        <li>だから、局所麻酔だけでベッドサイドで入れられます。</li>
+        <li>すぐ上(約1 cm)に声帯があります。太い管を長く置くと、声の変化や声門下狭窄の原因になります。</li>
+      </ul>
+    </div>
+    <div class="vs-card tr">
+      <h4>B:第2〜4気管輪(気管切開)</h4>
+      <ul>
+        <li>皮膚から深く、前に筋肉と甲状腺の峡部があります。</li>
+        <li>高すぎると輪状軟骨を傷めます(声門下狭窄)。</li>
+        <li>低すぎると腕頭動脈に近づきます(大出血)。</li>
+        <li>声帯から離れているので、太い管を長く置けます。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>📝 輪状軟骨が大事な理由:</strong> 気管輪は後ろが開いた C の形ですが、輪状軟骨だけは全周がつながった輪です。気道の形を支える土台なので、ここを傷めると気道が狭くなります。気管切開で第1気管輪を避けるのはこのためです。
+  </div>
+</section>
+
+<section class="content reveal" id="shape">
+  <h2>3. 入ったあとの形 ― 横から見る</h2>
+  <p>首を横から切った断面で見ると、2つの管の違いがよくわかります。ミニトラックは声帯のすぐ下に細く入り、気道のほとんどが空いたままです。気管切開チューブは気管をほぼ埋める太さで、カフが気管の壁に密着します。</p>
+
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-label="首を横から見た断面図。左はミニトラックで、声帯のすぐ下の輪状甲状靱帯から細いカフのない管が入っている。右は気管切開で、第2から第4気管輪の高さから太いカフ付きの管が入っている" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+  <rect width="720" height="520" fill="#fff"/>
+  <text x="185" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#1565c0">ミニトラック</text>
+  <text x="185" y="44" text-anchor="middle" font-size="12.5" fill="#3a4150">輪状甲状靱帯から・細い・カフなし</text>
+  <text x="535" y="24" text-anchor="middle" font-size="16" font-weight="800" fill="#6a1b9a">気管切開</text>
+  <text x="535" y="44" text-anchor="middle" font-size="12.5" fill="#3a4150">第2〜4気管輪から・太い・カフあり</text>
+  <line x1="360" y1="14" x2="360" y2="440" stroke="#dfe3ea" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <g transform="translate(20,44)">
+    <path d="M84,30 C84,70 70,100 72,125 C74,150 80,160 80,180 L80,396 L262,396 L262,30 Z" fill="#fbe9dc" stroke="#c9a58a" stroke-width="1.5"/>
+    <rect x="140" y="30" width="50" height="366" fill="#f1f8ff"/>
+    <line x1="140" y1="30" x2="140" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <line x1="190" y1="30" x2="190" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <rect x="195" y="214" width="14" height="182" fill="#f4b6b0" stroke="#d98880"/>
+    <ellipse cx="128" cy="58" rx="7" ry="5" fill="#eceff1" stroke="#607d8b"/>
+    <path d="M140,98 Q150,70 162,48 Q147,64 140,88 Z" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="120,86 131,82 140,162 131,168" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="140,130 170,136 140,143" fill="#ef9a9a" stroke="#c62828"/>
+    <line x1="134.5" y1="168" x2="134" y2="188" stroke="#f9a825" stroke-width="5"/>
+    <rect x="126" y="188" width="16" height="18" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <rect x="188" y="162" width="14" height="50" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <g fill="#cfd8dc" stroke="#607d8b"><ellipse cx="134" cy="224" rx="7" ry="8"/><ellipse cx="134" cy="250" rx="7" ry="8"/><ellipse cx="134" cy="276" rx="7" ry="8"/><ellipse cx="134" cy="302" rx="7" ry="8"/><ellipse cx="134" cy="328" rx="7" ry="8"/><ellipse cx="134" cy="354" rx="7" ry="8"/></g>
+    <path d="M73,175 L128,177 Q162,179 163,212 L163,246" fill="none" stroke="#1565c0" stroke-width="12"/>
+    <path d="M73,175 L128,177 Q162,179 163,212 L163,246" fill="none" stroke="#e3f2fd" stroke-width="6"/>
+    <rect x="66" y="160" width="7" height="30" rx="2" fill="#1565c0"/>
+    <rect x="54" y="168" width="12" height="14" fill="#bbdefb" stroke="#1565c0"/>
+    <circle cx="104" cy="122" r="9" fill="#0b2545"/><text x="104" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="178" cy="116" r="9" fill="#0b2545"/><text x="178" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><line x1="100" y1="148" x2="131" y2="171" stroke="#0b2545" stroke-width="1"/><circle cx="100" cy="148" r="9" fill="#0b2545"/><text x="100" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><line x1="102" y1="206" x2="126" y2="199" stroke="#0b2545" stroke-width="1"/><circle cx="102" cy="206" r="9" fill="#0b2545"/><text x="102" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><line x1="104" y1="234" x2="127" y2="227" stroke="#0b2545" stroke-width="1"/><circle cx="104" cy="234" r="9" fill="#0b2545"/><text x="104" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><line x1="232" y1="300" x2="209" y2="300" stroke="#0b2545" stroke-width="1"/><circle cx="232" cy="300" r="9" fill="#0b2545"/><text x="232" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+    <text x="50" y="50" text-anchor="middle" font-size="12" fill="#5a6473">前</text><text x="282" y="50" text-anchor="middle" font-size="12" fill="#5a6473">後ろ</text><text x="165" y="22" text-anchor="middle" font-size="12" fill="#5a6473">↑ 口・鼻へ</text>
+  </g>
+  <g transform="translate(370,44)">
+    <path d="M84,30 C84,70 70,100 72,125 C74,150 80,160 80,180 L80,396 L262,396 L262,30 Z" fill="#fbe9dc" stroke="#c9a58a" stroke-width="1.5"/>
+    <rect x="140" y="30" width="50" height="366" fill="#f1f8ff"/>
+    <line x1="140" y1="30" x2="140" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <line x1="190" y1="30" x2="190" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <rect x="195" y="214" width="14" height="182" fill="#f4b6b0" stroke="#d98880"/>
+    <ellipse cx="128" cy="58" rx="7" ry="5" fill="#eceff1" stroke="#607d8b"/>
+    <path d="M140,98 Q150,70 162,48 Q147,64 140,88 Z" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="120,86 131,82 140,162 131,168" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="140,130 170,136 140,143" fill="#ef9a9a" stroke="#c62828"/>
+    <line x1="134.5" y1="168" x2="134" y2="188" stroke="#f9a825" stroke-width="5"/>
+    <rect x="126" y="188" width="16" height="18" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <rect x="188" y="162" width="14" height="50" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <g fill="#cfd8dc" stroke="#607d8b"><ellipse cx="134" cy="224" rx="7" ry="8"/><ellipse cx="134" cy="250" rx="7" ry="8"/><ellipse cx="134" cy="302" rx="7" ry="8"/><ellipse cx="134" cy="328" rx="7" ry="8"/><ellipse cx="134" cy="354" rx="7" ry="8"/></g>
+    <ellipse  cx="165" cy="338" rx="25" ry="15" fill="#fdd835" stroke="#f9a825" stroke-width="1.5"/>
+    <path d="M72,276 L132,276 Q165,276 165,308 L165,356" fill="none" stroke="#6a1b9a" stroke-width="26"/>
+    <path d="M72,276 L132,276 Q165,276 165,308 L165,356" fill="none" stroke="#f3e5f5" stroke-width="16"/>
+    <rect x="62" y="248" width="9" height="56" rx="3" fill="#6a1b9a"/>
+    <rect x="44" y="264" width="18" height="24" fill="#e1bee7" stroke="#6a1b9a"/>
+    <circle cx="104" cy="122" r="9" fill="#0b2545"/><text x="104" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="178" cy="116" r="9" fill="#0b2545"/><text x="178" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><line x1="100" y1="148" x2="131" y2="171" stroke="#0b2545" stroke-width="1"/><circle cx="100" cy="148" r="9" fill="#0b2545"/><text x="100" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><line x1="102" y1="206" x2="126" y2="199" stroke="#0b2545" stroke-width="1"/><circle cx="102" cy="206" r="9" fill="#0b2545"/><text x="102" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text><line x1="104" y1="234" x2="127" y2="227" stroke="#0b2545" stroke-width="1"/><circle cx="104" cy="234" r="9" fill="#0b2545"/><text x="104" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text><line x1="232" y1="300" x2="209" y2="300" stroke="#0b2545" stroke-width="1"/><circle cx="232" cy="300" r="9" fill="#0b2545"/><text x="232" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+    <line x1="232" y1="338" x2="191" y2="338" stroke="#0b2545" stroke-width="1"/><circle cx="232" cy="338" r="9" fill="#0b2545"/><text x="232" y="342" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
+    <text x="50" y="50" text-anchor="middle" font-size="12" fill="#5a6473">前</text><text x="282" y="50" text-anchor="middle" font-size="12" fill="#5a6473">後ろ</text><text x="165" y="22" text-anchor="middle" font-size="12" fill="#5a6473">↑ 口・鼻へ</text>
+  </g>
+  <g font-size="13" fill="#1f2733">
+    <text x="30" y="468"><tspan font-weight="700">①</tspan> 甲状軟骨(のどぼとけ)</text>
+    <text x="250" y="468"><tspan font-weight="700">②</tspan> 声帯</text>
+    <text x="400" y="468"><tspan font-weight="700">③</tspan> 輪状甲状靱帯</text>
+    <text x="560" y="468"><tspan font-weight="700">④</tspan> 輪状軟骨</text>
+    <text x="30" y="494"><tspan font-weight="700">⑤</tspan> 気管輪(上から第1・第2…)</text>
+    <text x="250" y="494"><tspan font-weight="700">⑥</tspan> 食道</text>
+    <text x="400" y="494"><tspan font-weight="700">⑦</tspan> カフ(空気でふくらませる風船)</text>
+  </g>
+</svg>
+    <div class="diagram-caption"><strong>図の読み方:</strong> 首を横から見た断面で、左が体の前です。左の図のミニトラック(青)は③の輪状甲状靱帯から入り、気道に広いすき間が残ります。右の図の気管切開チューブ(紫)は⑤の気管輪の高さから入り、⑦のカフ(黄)が気管をふさぎます。</div>
+  </div>
+
+  <div class="ix-wrap" id="mtair">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">空気はどこを通るか ― 声が出る・出ないの理由</div>
+    <div class="ix-sub">3つの状態を切り替えて、空気の通り道(矢印)と声帯の関係を見比べてください。</div>
+    <div class="ix-controls" role="group" aria-label="管の種類">
+      <button class="ix-btn active" type="button" data-m="mt" aria-pressed="true">ミニトラック</button>
+      <button class="ix-btn" type="button" data-m="tr" aria-pressed="false">気管切開(カフあり)</button>
+      <button class="ix-btn" type="button" data-m="sv" aria-pressed="false">気管切開+スピーチバルブ</button>
+    </div>
+    <div class="ix-svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 440 410" width="440" style="max-width:min(460px,100%)" role="img" aria-label="首の断面と空気の通り道" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <defs>
+          <marker id="ma-g" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#2e7d32"/></marker>
+          <marker id="ma-b" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#1565c0"/></marker>
+        </defs>
+        <path d="M84,30 C84,70 70,100 72,125 C74,150 80,160 80,180 L80,396 L262,396 L262,30 Z" fill="#fbe9dc" stroke="#c9a58a" stroke-width="1.5"/>
+    <rect x="140" y="30" width="50" height="366" fill="#f1f8ff"/>
+    <line x1="140" y1="30" x2="140" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <line x1="190" y1="30" x2="190" y2="396" stroke="#78909c" stroke-width="1.5"/>
+    <rect x="195" y="214" width="14" height="182" fill="#f4b6b0" stroke="#d98880"/>
+    <ellipse cx="128" cy="58" rx="7" ry="5" fill="#eceff1" stroke="#607d8b"/>
+    <path d="M140,98 Q150,70 162,48 Q147,64 140,88 Z" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="120,86 131,82 140,162 131,168" fill="#cfd8dc" stroke="#607d8b"/>
+    <polygon points="140,130 170,136 140,143" fill="#ef9a9a" stroke="#c62828"/>
+    <line x1="134.5" y1="168" x2="134" y2="188" stroke="#f9a825" stroke-width="5"/>
+    <rect x="126" y="188" width="16" height="18" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <rect x="188" y="162" width="14" height="50" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+    <g fill="#cfd8dc" stroke="#607d8b"><ellipse cx="134" cy="224" rx="7" ry="8"/><ellipse cx="134" cy="250" rx="7" ry="8"/><ellipse cx="134" cy="276" rx="7" ry="8"/><ellipse cx="134" cy="302" rx="7" ry="8"/><ellipse cx="134" cy="328" rx="7" ry="8"/><ellipse cx="134" cy="354" rx="7" ry="8"/></g>
+        <text x="165" y="22" text-anchor="middle" font-size="12" fill="#5a6473">↑ 口・鼻へ</text>
+        <g id="ma-mt">
+          <path d="M73,175 L128,177 Q162,179 163,212 L163,246" fill="none" stroke="#1565c0" stroke-width="12"/>
+    <path d="M73,175 L128,177 Q162,179 163,212 L163,246" fill="none" stroke="#e3f2fd" stroke-width="6"/>
+    <rect x="66" y="160" width="7" height="30" rx="2" fill="#1565c0"/>
+    <rect x="54" y="168" width="12" height="14" fill="#bbdefb" stroke="#1565c0"/>
+          <path d="M-30,170 L73,175 L128,177 Q162,179 163,212 L163,330" fill="none" stroke="#ef6c00" stroke-width="2.5"/>
+          <g fill="#8d6e63"><circle cx="158" cy="340" r="4"/><circle cx="168" cy="346" r="3.5"/><circle cx="161" cy="352" r="3"/></g>
+          <text x="-56" y="158" font-size="12" font-weight="700" fill="#ef6c00">吸引カテーテル</text>
+          <text x="216" y="350" font-size="12" fill="#6d4c41">← 痰</text>
+          <line x1="180" y1="385" x2="180" y2="48" stroke="#2e7d32" stroke-width="3.5" marker-start="url(#ma-g)" marker-end="url(#ma-g)"/>
+          <text x="216" y="110" font-size="12" font-weight="700" fill="#2e7d32">呼吸は声帯を</text>
+          <text x="216" y="126" font-size="12" font-weight="700" fill="#2e7d32">通る → 声が出る</text>
+        </g>
+        <g id="ma-tr" style="display:none">
+          <rect x="140" y="263" width="50" height="26" fill="#f1f8ff"/>
+          <ellipse id="ma-cuff" cx="165" cy="338" rx="25" ry="15" fill="#fdd835" stroke="#f9a825" stroke-width="1.5"/>
+          
+    <path d="M72,276 L132,276 Q165,276 165,308 L165,356" fill="none" stroke="#6a1b9a" stroke-width="26"/>
+    <path d="M72,276 L132,276 Q165,276 165,308 L165,356" fill="none" stroke="#f3e5f5" stroke-width="16"/>
+    <rect x="62" y="248" width="9" height="56" rx="3" fill="#6a1b9a"/>
+    <rect x="44" y="264" width="18" height="24" fill="#e1bee7" stroke="#6a1b9a"/>
+          <g id="ma-sec" fill="#8d6e63"><circle cx="146" cy="318" r="3.5"/><circle cx="149" cy="311" r="3"/><circle cx="184" cy="319" r="3.5"/><circle cx="182" cy="311" r="3"/></g>
+          <g id="ma-tr-on">
+            <line x1="-48" y1="276" x2="38" y2="276" stroke="#1565c0" stroke-width="3.5" marker-start="url(#ma-b)" marker-end="url(#ma-b)"/>
+            <text x="-56" y="258" font-size="12" font-weight="700" fill="#1565c0">人工呼吸器へ</text>
+            <text x="165" y="126" text-anchor="middle" font-size="26" font-weight="800" fill="#c62828">×</text>
+            <text x="216" y="110" font-size="12" font-weight="700" fill="#c62828">声帯に空気が</text>
+            <text x="216" y="126" font-size="12" font-weight="700" fill="#c62828">通らない</text>
+            <text x="216" y="312" font-size="12" fill="#6d4c41">カフの上に</text>
+            <text x="216" y="328" font-size="12" fill="#6d4c41">分泌物がたまる</text>
+          </g>
+          <g id="ma-sv-on" style="display:none">
+            <rect x="32" y="262" width="12" height="28" rx="2" fill="#2e7d32"/>
+            <line x1="-48" y1="276" x2="26" y2="276" stroke="#1565c0" stroke-width="3.5" marker-end="url(#ma-b)"/>
+            <text x="-56" y="258" font-size="12" font-weight="700" fill="#1565c0">吸う息 →</text>
+            <text x="-56" y="304" font-size="12" font-weight="700" fill="#2e7d32">バルブ(一方向弁)</text>
+            <line x1="184.5" y1="372" x2="184.5" y2="48" stroke="#2e7d32" stroke-width="3.5" marker-end="url(#ma-g)"/>
+            <text x="216" y="110" font-size="12" font-weight="700" fill="#2e7d32">吐く息は声帯を</text>
+            <text x="216" y="126" font-size="12" font-weight="700" fill="#2e7d32">通る → 声が出る</text>
+            <text x="216" y="334" font-size="12" fill="#6d4c41">カフの空気は抜く</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip" style="border-left-color:#2e7d32"><div class="k">声</div><div class="v" id="ma-r1">—</div></div>
+      <div class="ix-chip" style="border-left-color:#1565c0"><div class="k">人工呼吸</div><div class="v" id="ma-r2">—</div></div>
+      <div class="ix-chip" style="border-left-color:#ef6c00"><div class="k">痰の吸引</div><div class="v" id="ma-r3">—</div></div>
+      <div class="ix-chip" style="border-left-color:#f9a825"><div class="k">誤嚥への備え</div><div class="v" id="ma-r4">—</div></div>
+    </div>
+    <div class="ix-phase-desc" id="ma-note" aria-live="polite"></div>
+    <div class="ix-note">※ 断面図は模式図です。気管切開チューブの周りには、実際には左右にすき間があり、スピーチバルブを付けたときの吐く息はそこを通って上がります。</div>
+  </div>
+
+  <h3>カフがあると何が変わるか</h3>
+  <ul>
+    <li><strong>人工呼吸ができる</strong>:送りこんだ空気が口のほうへ逃げないので、肺に圧をかけられます。</li>
+    <li><strong>誤嚥を減らせる</strong>:のどから落ちてきた唾液や逆流した胃の内容が、カフの上で止まります。ただし少しずつすり抜けるので、完全には防げません。カフの上にたまった分泌物を吸引できる管もあります。</li>
+    <li><strong>声が出ない</strong>:吐いた息が声帯を通らなくなるためです。</li>
+    <li><strong>気管の壁を圧迫する</strong>:カフの圧が高すぎると壁の血流が悪くなり、狭窄や瘻孔の原因になります。カフ圧は 20〜30 cmH₂O を目安に、定期的に測ります。</li>
+  </ul>
+</section>
+
+<section class="content reveal" id="size">
+  <h2>4. 太さの違いが、できることを決める</h2>
+  <p>内径 4 mm と 8 mm は、数字では2倍の差です。しかし断面積は<strong>4倍</strong>、空気の通りにくさ(抵抗)は理論上<strong>16倍</strong>違います。ミニトラックで人工呼吸を続けられないのは、カフがないことに加えて、この細さのためです。</p>
+
+  <div class="ix-wrap" id="mtsize">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">管の太さと、空気の通りにくさ</div>
+    <div class="ix-sub">内径を変えると、断面積と抵抗がどう変わるかが出ます。点線の円は内径 8.0 mm の気管切開チューブ、外側の円は成人の気管(約18 mm)です。</div>
+    <div class="ix-slider-row"><label for="ms-d">内径</label><input class="ix-range" type="range" id="ms-d" min="3" max="9" step="0.5" value="4"><output id="ms-d-o" for="ms-d">4.0 mm</output></div>
+    <div class="ix-controls" role="group" aria-label="代表的な太さ">
+      <button class="ix-btn active" type="button" data-d="4" aria-pressed="true">ミニトラック(4.0 mm)</button>
+      <button class="ix-btn" type="button" data-d="8" aria-pressed="false">気管切開チューブ(8.0 mm)</button>
+    </div>
+    <div class="ix-svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" width="360" style="max-width:min(380px,100%)" role="img" aria-label="気管の断面と管の内径の比較" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <circle cx="100" cy="85" r="72" fill="#f1f8ff" stroke="#78909c" stroke-width="2"/>
+        <circle cx="100" cy="85" r="32" fill="none" stroke="#6a1b9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <circle id="ms-c" cx="100" cy="85" r="16" fill="#90caf9" stroke="#1565c0" stroke-width="2.5"/>
+        <text x="100" y="166" text-anchor="middle" font-size="11" fill="#5a6473">気管の断面</text>
+        <rect x="200" y="30" width="150" height="16" rx="8" fill="#eceff1"/>
+        <rect id="ms-bar" x="200" y="30" width="38" height="16" rx="8" fill="#1565c0"/>
+        <text x="200" y="22" font-size="12" fill="#3a4150">断面積(8.0 mm = 100%)</text>
+        <text id="ms-bar-t" x="200" y="66" font-size="14" font-weight="800" fill="#1565c0">25%</text>
+        <text x="200" y="104" font-size="12" fill="#3a4150">空気の通りにくさ(抵抗)</text>
+        <text id="ms-res" x="200" y="134" font-size="26" font-weight="800" fill="#c62828">16倍</text>
+        <text x="200" y="154" font-size="11" fill="#5a6473">8.0 mm を1としたとき</text>
+      </svg>
+    </div>
+    <div class="ix-phase-desc" id="ms-note" aria-live="polite"></div>
+    <div class="ix-note">※ 抵抗は「半径の4乗に反比例する」というポアズイユの法則(流れが層流で、長さが同じ場合)での概算です。実際の流れは乱流が混じるので、細い管ではこれ以上に通りにくくなります。</div>
+  </div>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>ミニトラック(内径 約4 mm)</th><th>気管切開チューブ(内径 約8 mm)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>通せる吸引カテーテル</strong></td><td>10 Fr(外径 約3.3 mm)まで</td><td>12〜14 Fr</td></tr>
+      <tr><td><strong>ねばい痰</strong></td><td>引きにくく、管が詰まることがある</td><td>引きやすい</td></tr>
+      <tr><td><strong>気管支鏡</strong></td><td>通らない</td><td>通る(観察や痰の除去ができる)</td></tr>
+      <tr><td><strong>この管だけで呼吸する</strong></td><td>苦しい(ストローで呼吸するのに近い)</td><td>できる</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="content reveal" id="proscons">
+  <h2>5. 長所と短所</h2>
+  <div class="vs-grid">
+    <div class="vs-card mt">
+      <h4>ミニトラック</h4>
+      <h5>✅ 長所</h5>
+      <ul>
+        <li>局所麻酔で、ベッドサイドで短時間に入れられます。</li>
+        <li>声を出せます。口から食べられます。</li>
+        <li>自分で咳をする力が保たれます(声門を閉じられるため)。</li>
+        <li>痰を気管から直接、くり返し吸引できます。鼻や口からの吸引より苦痛が少なくてすみます。</li>
+        <li>再挿管を避けられることがあります。</li>
+        <li>創が小さく、抜けば数日でふさがります。</li>
+      </ul>
+      <h5>⚠️ 短所</h5>
+      <ul>
+        <li>人工呼吸はできません。</li>
+        <li>カフがないので、誤嚥は防げません。</li>
+        <li>管が細く、ねばい痰は引きにくく、詰まることがあります。</li>
+        <li>入れるときに、出血、皮下気腫、気管の外への迷入、後ろの壁の損傷が起こることがあります。</li>
+        <li>声帯に近いので、長く置くと声の変化や声門下狭窄のおそれがあります。</li>
+        <li>小児には原則として使いません。</li>
+      </ul>
+    </div>
+    <div class="vs-card tr">
+      <h4>気管切開</h4>
+      <h5>✅ 長所</h5>
+      <ul>
+        <li>確実な気道になり、長期の人工呼吸ができます。</li>
+        <li>口から入れる気管チューブと比べて楽で、鎮静薬を減らせます。</li>
+        <li>口の中をきれいに保ちやすくなります。</li>
+        <li>太い吸引カテーテルや気管支鏡が通ります。</li>
+        <li>カフで誤嚥をある程度減らせます。</li>
+        <li>人工呼吸器を外す練習(離脱)を進めやすくなります。</li>
+      </ul>
+      <h5>⚠️ 短所</h5>
+      <ul>
+        <li>ミニトラックより大きな手技で、出血や創の感染が起こりえます。</li>
+        <li>カフをふくらませている間は声が出ません。</li>
+        <li>飲みこみにくくなります(のどぼとけが上がりにくくなるため)。</li>
+        <li>鼻を通らない空気が入るので、加湿が必要です。</li>
+        <li>まれに、気管腕頭動脈瘻による大出血が起こります。</li>
+        <li>入れて1週間ほどは孔が固まっておらず、管が抜けると入れ直しが難しく危険です。</li>
+        <li>抜いたあとに、気管の狭窄や傷あとが残ることがあります。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="choose">
+  <h2>6. どちらを選ぶか</h2>
+  <p>選ぶときの問いは一つです。<strong>「困っているのは、痰を出せないことだけか。それとも、呼吸そのものか」</strong>。</p>
+
+  <div class="ix-wrap" id="mtpick">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">この場面では、どちらを考えるか</div>
+    <div class="ix-sub">場面を選ぶと、考え方が出ます。「何に困っているのか」で選ぶ道具が変わることを確かめてください。</div>
+    <div class="ix-controls col1" role="group" aria-label="場面">
+      <button class="ix-btn active" type="button" data-p="sputum" aria-pressed="true">① 抜管後。呼吸は保てているが、痰を自分で出せない</button>
+      <button class="ix-btn" type="button" data-p="vent" aria-pressed="false">② 人工呼吸器から離れられず、挿管が1〜2週間になった</button>
+      <button class="ix-btn" type="button" data-p="asp" aria-pressed="false">③ 飲みこみが悪く、唾液が気管に流れこんでいる</button>
+      <button class="ix-btn" type="button" data-p="upper" aria-pressed="false">④ のどが狭い(喉頭のむくみ、両側の声帯麻痺)</button>
+      <button class="ix-btn" type="button" data-p="cico" aria-pressed="false">⑤ 挿管もマスク換気もできない緊急事態</button>
+    </div>
+    <div class="mt-verdict" id="mp-box"><div class="who" id="mp-who"></div><div id="mp-why" aria-live="polite"></div></div>
+    <div class="ix-note">※ 考え方をつかむための単純化した例です。実際は、出血のしやすさ、首の形、全身状態、今後の見通しを合わせて、チームで決めます。</div>
+  </div>
+
+  <h3>心臓血管外科でよく出会う場面</h3>
+  <div class="component-grid">
+    <div class="component-card">
+      <h4>術後に痰を出せない</h4>
+      <div class="role">ミニトラックの出番</div>
+      <p>胸骨の創が痛くて強い咳ができない、体力が落ちている、といった理由で痰がたまります。無気肺や肺炎から再挿管になるのを防ぐために使います。</p>
+    </div>
+    <div class="component-card">
+      <h4>反回神経麻痺</h4>
+      <div class="role">弓部大動脈の手術後に多い</div>
+      <p>左の反回神経は大動脈弓をくぐって上がるので、弓部の手術で麻痺することがあります。声がかすれ、声門を閉じられないので咳が弱くなり、むせやすくなります。</p>
+    </div>
+    <div class="component-card">
+      <h4>長期の人工呼吸</h4>
+      <div class="role">気管切開の出番</div>
+      <p>心不全や肺炎、脳の合併症などで人工呼吸器から離れられないときに行います。時期は施設と患者さんの状態によって違います。</p>
+    </div>
+    <div class="component-card">
+      <h4>胸骨の創との距離</h4>
+      <div class="role">気管切開で気をつける点</div>
+      <p>気管切開の孔は、胸骨正中切開の創のすぐ上にあります。痰が創を汚して縦隔炎につながらないように、時期や方法、創の保護を慎重に考えます。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <strong>📝 抗凝固薬にも注意:</strong> 心臓手術のあとは、抗凝固薬や抗血小板薬を使っている患者さんが多くいます。どちらの手技も出血の危険があるので、薬と凝固検査を確かめてから行います。
+  </div>
+  <div class="callout tip">
+    <strong>💡 関連ページ:</strong> <a href="total_arch_replacement_v2.html">弓部大動脈全置換術</a> ・ <a href="anticoagulant_management_v2.html">抗凝固薬の周術期管理</a> ・ <a href="infection_control_v2.html">感染対策</a>
+  </div>
+</section>
+
+<section class="content reveal" id="complications">
+  <h2>7. 合併症と、管理で気をつけること</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>時期</th><th>ミニトラック</th><th>気管切開</th></tr></thead>
+    <tbody>
+      <tr><td><strong>入れるとき</strong></td><td>出血、皮下気腫、気管の外への迷入、後ろの壁や食道の損傷</td><td>出血、気胸、皮下気腫、迷入、低酸素</td></tr>
+      <tr><td><strong>入れて数日〜数週間</strong></td><td>管の閉塞、抜け、声のかすれ、創の感染</td><td>管の閉塞、抜け(最初の1週間はとくに危険)、創の感染、気管腕頭動脈瘻</td></tr>
+      <tr><td><strong>抜いたあと</strong></td><td>声門下狭窄(まれ)</td><td>気管の狭窄、気管軟化、孔がふさがらない、傷あと</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger">
+    <strong>⚠️ 気管切開の孔から血が出たら:</strong> 入れて数日以降の出血は、少量でも<u>気管腕頭動脈瘻の前ぶれ</u>のことがあります。大出血の前に少量の出血が先に起こることが多いので、「少し血がにじんだだけ」で済ませず、すぐに上級医へ伝えます。
+  </div>
+
+  <h3>毎日の観察で見るところ</h3>
+  <ul>
+    <li><strong>管の位置と固定</strong>:抜けかかっていないか、固定のひもがゆるんでいないか。</li>
+    <li><strong>痰の量と性状</strong>:急に引けなくなったら、管の閉塞を考えます。</li>
+    <li><strong>加湿</strong>:乾いた空気は痰を固くして、管を詰まらせます。</li>
+    <li><strong>カフ圧</strong>(気管切開):高すぎても低すぎてもいけません。</li>
+    <li><strong>創のまわり</strong>:赤み、膿、出血、皮下気腫(押すとプチプチした感じ)がないか。</li>
+    <li><strong>声と飲みこみ</strong>:変化があれば記録して伝えます。</li>
+  </ul>
+</section>
+
+<section class="content reveal" id="quiz">
+  <h2>8. 理解度チェック(全8問)</h2>
+  <div class="quiz" id="quizContainer">
+    <div class="progress" id="progress">問題 1 / 8</div>
+    <div class="quiz-q" id="questionText"></div>
+    <div class="quiz-choices" id="choices"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <span class="progress" id="score">得点: 0 / 0</span>
+      <button class="btn" id="nextBtn" disabled>次へ →</button>
+    </div>
+    <div class="score-display" id="scoreDisplay">
+      <div>最終得点</div>
+      <div class="big" id="finalScore">0 / 8</div>
+      <div id="comment"></div>
+      <button class="btn" id="restartBtn" style="margin-top:1rem">もう一度</button>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="glossary">
+  <h2>9. 用語集</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>ミニトラック</td><td>輪状甲状靱帯から入れる、内径 約4 mm のカフなしの管(商品名 Mini-Trach)。おもに痰の吸引に使う</td></tr>
+      <tr><td>輪状甲状靱帯(輪状甲状膜)</td><td>甲状軟骨と輪状軟骨の間をつなぐ膜。皮膚のすぐ下にあり、緊急の気道確保にも使う場所</td></tr>
+      <tr><td>輪状甲状靱帯穿刺・切開</td><td>輪状甲状靱帯から気道に入る手技。針で刺すのが穿刺、メスで切るのが切開</td></tr>
+      <tr><td>気管切開</td><td>気管の前の壁(第2〜4気管輪)を開けて管を入れる手技。Tracheostomy</td></tr>
+      <tr><td>経皮的気管切開</td><td>針とガイドワイヤーを使い、孔を少しずつ広げて管を入れる方法。ベッドサイドで行える</td></tr>
+      <tr><td>甲状軟骨</td><td>のどぼとけを作る軟骨。内側に声帯がある</td></tr>
+      <tr><td>輪状軟骨</td><td>甲状軟骨の下にある、全周がつながった輪の形の軟骨</td></tr>
+      <tr><td>気管輪</td><td>気管を支える C の形の軟骨。後ろは膜でできている</td></tr>
+      <tr><td>カフ</td><td>管の先についた風船。ふくらませると気管の壁に密着する</td></tr>
+      <tr><td>スピーチバルブ</td><td>吸うときだけ開く一方向の弁。吐く息を声帯へ回して、声を出せるようにする</td></tr>
+      <tr><td>声門下狭窄</td><td>声帯のすぐ下(輪状軟骨のあたり)で気道が狭くなること</td></tr>
+      <tr><td>気管腕頭動脈瘻</td><td>気管と腕頭動脈の間に孔があき、気道に大出血する合併症</td></tr>
+      <tr><td>反回神経</td><td>声帯を動かす神経。左は大動脈弓を、右は鎖骨下動脈をくぐって上がる</td></tr>
+      <tr><td>嗄声(させい)</td><td>声がかすれること</td></tr>
+      <tr><td>皮下気腫</td><td>皮膚の下に空気が入った状態。押すとプチプチした感じがする</td></tr>
+      <tr><td>無気肺</td><td>痰などで気管支がふさがり、その先の肺がしぼんだ状態</td></tr>
+      <tr><td>Fr(フレンチ)</td><td>カテーテルの太さの単位。3 Fr = 外径 1 mm</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h4>Heart of Medicine — 医学生のための心臓血管外科</h4>
+    <div class="footer-links">
+      <a href="index_v2.html">トップ(v2)</a>
+      <a href="total_arch_replacement_v2.html">関連:弓部大動脈全置換術</a>
+      <a href="https://github.com/NTATH-git/medical-student-study">GitHub</a>
+    </div>
+    <p style="font-size:.85rem;opacity:.7;max-width:680px;margin:1rem auto 0">本サイトの内容は学習目的の参考資料です。実際の診療判断には必ず最新ガイドラインおよび専門医の指導に従ってください。</p>
+    <div class="copyright">© 2026 Heart of Medicine</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る">↑</button>
+
+<label for="menuToggle" class="drawer-backdrop" aria-hidden="true"></label>
+<aside class="drawer" id="drawer" aria-label="全ページメニュー">
+  <div class="drawer-head">
+    <label for="menuToggle" class="drawer-close" role="button" tabindex="0" aria-label="閉じる">×</label>
+    <h3>📚 全ページメニュー</h3>
+  </div>
+  <div class="drawer-search">
+    <input type="search" id="drawerSearch" placeholder="🔍 ページ名で絞り込み..." aria-label="ドロワー内検索" autocomplete="off">
+  </div>
+  <div class="drawer-content">
+    <div class="drawer-section">
+      <h4>🏠 ホーム</h4>
+      <ul><li><a href="index_v2.html">目次トップ</a></li><li><a href="topics_v2.html" class="weekly-link">📑 今週のトピックス一覧</a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫀 心血管総論</h4>
+      <ul>
+        <li><a href="cardiovascular_surgery_intro_v2.html">心血管外科 総論</a></li>
+        <li><a href="cardiovascular_pressures_v2.html">心血管の圧</a></li>
+        <li><a href="infection_control_v2.html">感染制御の総論</a></li>
+        <li><a href="fr_vs_gauge_v2.html">Fr とゲージの違い</a></li>
+        <li><a href="inhaled_no_v2.html">吸入NO(iNO)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🪡 心臓手術手技</h4>
+      <ul>
+        <li><a href="avr_open_procedure_v2.html">正中切開 AVR の手順</a></li>
+        <li><a href="total_arch_replacement_v2.html">弓部置換術の流れ</a></li>
+        <li><a href="brain_isolation_technique_v2.html">弓部置換 + Brain Isolation</a></li>
+        <li><a href="selective_cerebral_perfusion_v2.html">選択的脳灌流(SACP)</a></li>
+        <li><a href="surgical_knots_v2.html">糸結びの基礎</a></li>
+        <li><a href="surgical_instruments_v2.html">手術器械(心血管外科)</a></li>
+        <li><a href="gowning_technique_v2.html">ガウンテクニック</a></li>
+        <li><a href="clinical_intro_operating_room_skills_v2.html">臨床入門 手術室手技</a></li>
+        <li><a href="clinical_intro_suturing_skills_v2.html">臨床入門 外科手技(縫合)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫶 補助循環(MCS)</h4>
+      <ul>
+        <li><a href="iabp_v2.html">IABP</a></li>
+        <li><a href="va_ecmo_v2.html">VA-ECMO</a></li>
+        <li><a href="vv_ecmo_v2.html">VV-ECMO</a></li>
+        <li><a href="impella_v2.html">Impella</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>⚙️ 体外循環・心筋保護</h4>
+      <ul>
+        <li><a href="cpb_basics_v2.html">人工心肺(CPB)</a></li>
+        <li><a href="myocardial_protection_v2.html">心筋保護</a></li>
+        <li><a href="cpb_simulator_v2.html">CPBシミュレータ</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🩺 血管外科</h4>
+      <ul>
+        <li><a href="evar_endoleak_v2.html">EVAR エンドリーク</a></li>
+        <li><a href="evar_stentgraft_v2.html">EVAR(ステントグラフト・患者さん向け)</a></li>
+        <li><a href="varicose_veins_v2.html">下肢静脈瘤(患者さん向け)</a></li>
+        <li><a href="mesenteric_iliac_collateral_v2.html">腸間膜・腸骨 血流</a></li>
+        <li><a href="spinal_cord_ischemia_v2.html">対麻痺メカニズム</a></li>
+        <li><a href="csf_drainage_v2.html">CSFドレナージ</a></li>
+        <li><a href="marfan_syndrome_v2.html">Marfan症候群</a></li>
+        <li><a href="loeys_dietz_syndrome_v2.html">Loeys-Dietz症候群</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>💊 周術期管理</h4>
+      <ul>
+        <li><a href="cv_catheter_removal_v2.html">CVカテーテル抜去</a></li>
+        <li><a href="drain_removal_v2.html">ドレーン抜去</a></li>
+        <li><a href="npwt_basics_v2.html">NPWT(陰圧療法)</a></li>
+        <li><a href="hit_syndrome_v2.html">HIT</a></li>
+        <li><a href="anticoagulant_management_v2.html">抗凝固薬 周術期管理</a></li>
+        <li><a href="body_fluid_and_infusion_v2.html">体液の分布と輸液・輸血</a></li>
+        <li><a href="minitrach_vs_tracheostomy_v2.html">ミニトラックと気管切開</a></li>
+        <li><a href="antibiotic_dosing_renal_failure_v2.html">腎機能と抗生剤</a></li>
+        <li><a href="contrast_nephropathy_v2.html">造影剤腎症</a></li>
+        <li><a href="hemodialysis_basics_v2.html">血液透析</a></li>
+        <li><a href="dialysis_shunt_surgery_v2.html">内シャント手術(AVF/AVG)</a></li>
+        <li><a href="chylothorax_v2.html">乳び胸</a></li>
+        <li><a href="radiation_protection_v2.html">放射線防御</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>📚 リファレンス</h4>
+      <ul>
+        <li><a href="body_negative_pressure_v2.html">陰圧の生理</a></li>
+        <li><a href="cvs_glossary_v2.html">用語集</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<script>
+const _siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  if(_siteHeader) _siteHeader.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+const _io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      _io.unobserve(e.target);
+    }
+  });
+}, {threshold:.08, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => _io.observe(el));
+
+const _btt = document.getElementById('backToTop');
+if(_btt){
+  _btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  window.addEventListener('scroll', () => _btt.classList.toggle('show', window.scrollY > 600), {passive:true});
+}
+
+const _curP = (location.pathname.split('/').pop() || 'index.html');
+document.querySelectorAll('.drawer-content a').forEach(a => { if(a.getAttribute('href')===_curP) a.classList.add('current'); });
+
+const _ds = document.getElementById('drawerSearch');
+if(_ds){
+  _ds.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.drawer-section').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('a').forEach(a => { const m = q==='' || a.textContent.toLowerCase().includes(q); a.classList.toggle('hidden', !m); if(m) vis++; });
+      sec.classList.toggle('empty', q!=='' && vis===0);
+    });
+  });
+}
+
+document.querySelectorAll('.drawer-content a').forEach(a => {
+  a.addEventListener('click', () => { const t = document.getElementById('menuToggle'); if(t) t.checked = false; });
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const t = document.getElementById('menuToggle'); if(t) t.checked = false; } });
+</script>
+
+
+<script>
+  const questions = [{"q": "ミニトラックを入れる場所はどこか。", "choices": ["甲状軟骨の上(甲状舌骨膜)", "甲状軟骨と輪状軟骨の間(輪状甲状靱帯)", "第2〜4気管輪", "胸骨のすぐ上の気管"], "correct": 1, "explain": "ミニトラックは、甲状軟骨(のどぼとけ)と輪状軟骨の間にある輪状甲状靱帯から入れます。皮膚のすぐ下にあり、太い血管や甲状腺が重ならないので、ベッドサイドで短時間に入れられます。"}, {"q": "気管切開で気管を開ける高さとして標準的なのはどれか。", "choices": ["輪状甲状靱帯", "輪状軟骨", "第2〜4気管輪", "第7〜8気管輪"], "correct": 2, "explain": "標準は第2〜4気管輪です。高すぎると輪状軟骨を傷めて声門下狭窄の原因になり、低すぎると気管のすぐ前を横切る腕頭動脈に近づきます。"}, {"q": "ミニトラックのおもな目的はどれか。", "choices": ["長期の人工呼吸", "痰の吸引", "誤嚥の防止", "栄養の投与"], "correct": 1, "explain": "ミニトラックは内径 4 mm ほどの細い、カフのない管です。おもな目的は気管内の痰を吸引することで、人工呼吸や誤嚥の防止には向きません。"}, {"q": "ミニトラックを入れた患者さんについて正しいのはどれか。", "choices": ["声が出せない", "口から食べられない", "声を出せて、口から食べることもできる", "人工呼吸器をつないで長期管理できる"], "correct": 2, "explain": "ミニトラックは声帯より下に入る細い管なので、呼吸はこれまでどおり声門を通ります。声を出すことも、口から食べることも、自分で咳をすることもできます。"}, {"q": "内径 4 mm の管は、内径 8 mm の管と比べて、空気の通りにくさ(抵抗)が理論上およそ何倍か(流れが層流で、長さが同じ場合)。", "choices": ["2倍", "4倍", "8倍", "16倍"], "correct": 3, "explain": "管の抵抗は半径の4乗に反比例します(ポアズイユの法則)。半径が半分になると、抵抗は 2⁴ = 16倍です。ミニトラックで人工呼吸を続けられない理由の一つです。"}, {"q": "カフ付きの気管切開チューブで、カフをふくらませているときに声が出ない理由はどれか。", "choices": ["声帯が切除されているため", "吐いた息が声帯を通らず、チューブから出ていくため", "反回神経が必ず麻痺するため", "鎮静薬が必要なため"], "correct": 1, "explain": "声は、吐いた息が声帯を振動させて出ます。カフをふくらませるとチューブの周りがふさがるので、息はチューブから出ていき、声帯を通りません。カフの空気を抜いてスピーチバルブを付けると、吐いた息が声帯を通り、声が出せます。"}, {"q": "気管切開の合併症で、チューブの先端やカフが気管の前の壁を圧迫して起こる、命に関わる大出血はどれか。", "choices": ["気管食道瘻", "気管腕頭動脈瘻", "皮下気腫", "声門下狭窄"], "correct": 1, "explain": "腕頭動脈は気管のすぐ前を横切っています。チューブやカフの圧迫で気管の壁と動脈の壁に穴があくと、気管腕頭動脈瘻となり大出血します。まれですが致死的で、少量の出血(前ぶれの出血)を見逃さないことが大切です。"}, {"q": "心臓手術後に抜管した患者さん。意識ははっきりして酸素化も保てているが、創の痛みと嗄声があり、痰を自分で出せない。再挿管を避けるためにまず考える方法はどれか。", "choices": ["ミニトラックを入れて痰を吸引する", "すぐに外科的気管切開を行う", "鎮静して様子を見る", "水分を制限する"], "correct": 0, "explain": "呼吸する力は保たれていて、困っているのが「痰を出せないこと」だけなら、ミニトラックがよい選択肢になります。人工呼吸が必要になった場合や、誤嚥がひどい場合は、気管挿管や気管切開を考えます。"}];
+  let idx=0,score=0,answered=false;
+  const qText=document.getElementById('questionText'),choicesEl=document.getElementById('choices'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),progress=document.getElementById('progress'),scoreEl=document.getElementById('score'),scoreDisplay=document.getElementById('scoreDisplay'),finalScore=document.getElementById('finalScore'),comment=document.getElementById('comment'),restartBtn=document.getElementById('restartBtn');
+  function renderQ(){answered=false;const q=questions[idx];progress.textContent=`問題 ${idx+1} / ${questions.length}`;qText.textContent=q.q;choicesEl.innerHTML='';feedback.classList.remove('show','ok','ng');nextBtn.disabled=true;q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='quiz-choice';b.textContent=`${String.fromCharCode(65+i)}. ${c}`;b.addEventListener('click',()=>selectAnswer(i,b));choicesEl.appendChild(b)})}
+  function selectAnswer(i,btn){if(answered)return;answered=true;const q=questions[idx];const all=choicesEl.querySelectorAll('.quiz-choice');all.forEach(b=>b.disabled=true);if(i===q.correct){btn.classList.add('correct');feedback.className='quiz-feedback show ok';feedback.innerHTML=`<strong>⭕ 正解!</strong> ${q.explain}`;score++}else{btn.classList.add('wrong');all[q.correct].classList.add('correct');feedback.className='quiz-feedback show ng';feedback.innerHTML=`<strong>❌ 不正解。</strong> 正解は <strong>${String.fromCharCode(65+q.correct)}</strong>。 ${q.explain}`}scoreEl.textContent=`得点: ${score} / ${idx+1}`;nextBtn.disabled=false;nextBtn.textContent=idx===questions.length-1?'結果を見る':'次へ →'}
+  nextBtn.addEventListener('click',()=>{if(idx===questions.length-1)showResult();else{idx++;renderQ()}});
+  function showResult(){document.getElementById('questionText').style.display='none';choicesEl.style.display='none';feedback.style.display='none';nextBtn.style.display='none';progress.style.display='none';scoreEl.style.display='none';finalScore.textContent=`${score} / ${questions.length}`;const pct=score/questions.length;comment.textContent=pct===1?'🏆 満点!':pct>=.75?'👏 素晴らしい!':pct>=.5?'💪 良いペース':'📚 復習しましょう';scoreDisplay.classList.add('show')}
+  restartBtn.addEventListener('click',()=>{idx=0;score=0;['questionText','choices','feedback','nextBtn','progress','score'].forEach(id=>document.getElementById(id).style.display='');scoreEl.textContent='得点: 0 / 0';scoreDisplay.classList.remove('show');renderQ()});
+  renderQ();
+</script>
+
+
+<script>
+(function(){
+  if(document.querySelector('.topbar-actions')) return;
+  if(!document.getElementById('menuToggle')) return;
+  var wrap=document.createElement('div');
+  wrap.className='topbar-actions';
+  var mb=document.createElement('label');
+  mb.setAttribute('for','menuToggle');
+  mb.className='topbar-btn topbar-menu';
+  mb.innerHTML='<span class="tb-icon">📚</span><span class="tb-text">メニュー</span>';
+  mb.setAttribute('aria-label','ページメニュー');
+  mb.setAttribute('role','button');
+  mb.setAttribute('tabindex','0');
+  wrap.appendChild(mb);
+  document.body.appendChild(wrap);
+})();
+</script>
+
+<script>
+/* === Interactive widgets (mini-trach vs tracheostomy page) === */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function press(btns, cur){ for(var i=0;i<btns.length;i++){ var on=btns[i]===cur; btns[i].classList.toggle('active',on); btns[i].setAttribute('aria-pressed', on?'true':'false'); } }
+  function show(el,on){ el.style.display=on?'':'none'; }
+
+  /* ---- A: airflow ---- */
+  (function(){
+    var box=$('mtair'); if(!box) return;
+    var M={
+      mt:{r:['出せる','できない','細い管で引ける','なし'],
+          note:'<b>ミニトラック:</b> 細い管が声帯の下に入っているだけなので、呼吸はこれまでどおり鼻・口と声帯を通ります。声が出せて、咳もできます。管は、吸引カテーテルを通して痰を取るための道です。'},
+      tr:{r:['出せない','できる','太い管で引ける','カフである程度'],
+          note:'<b>気管切開(カフあり):</b> カフが気管をふさぐので、空気はチューブだけを通ります。人工呼吸器の圧が肺にしっかり伝わりますが、吐く息が声帯を通らないので声は出ません。のどから落ちてきた分泌物はカフの上にたまります。'},
+      sv:{r:['出せる','外している(自分で呼吸)','太い管で引ける','なし(カフを抜くため)'],
+          note:'<b>スピーチバルブ:</b> カフの空気を抜き、吸うときだけ開く弁を付けます。吸う息はチューブから入り、吐く息はチューブの周りを通って声帯へ抜けるので、声が出ます。<u>カフをふくらませたまま付けると息を吐けなくなる</u>ので、必ずカフを抜いて使います。'}
+    };
+    var btns=box.querySelectorAll('[data-m]');
+    function set(k){
+      show($('ma-mt'),k==='mt'); show($('ma-tr'),k!=='mt');
+      show($('ma-tr-on'),k==='tr'); show($('ma-sv-on'),k==='sv'); show($('ma-sec'),k==='tr');
+      var c=$('ma-cuff'); c.setAttribute('rx',k==='sv'?16:25); c.setAttribute('ry',k==='sv'?9:15);
+      c.setAttribute('fill',k==='sv'?'#fff8e1':'#fdd835');
+      for(var i=0;i<4;i++){ $('ma-r'+(i+1)).textContent=M[k].r[i]; }
+      $('ma-note').innerHTML=M[k].note;
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-m')); }); }
+    set('mt');
+  })();
+
+  /* ---- B: tube size ---- */
+  (function(){
+    var s=$('ms-d'); if(!s) return;
+    var btns=$('mtsize').querySelectorAll('[data-d]');
+    function upd(){
+      var d=+s.value, area=Math.PI*d*d/4, rel=d*d/64, res=Math.pow(8/d,4);
+      $('ms-d-o').textContent=d.toFixed(1)+' mm';
+      $('ms-c').setAttribute('r',(d*4).toFixed(1));
+      $('ms-bar').setAttribute('width',Math.max(8,Math.min(150,150*rel)).toFixed(1));
+      $('ms-bar-t').textContent=Math.round(rel*100)+'%(約 '+Math.round(area)+' mm²)';
+      var rt = res>=10 ? Math.round(res)+'倍' : (res>=0.95&&res<=1.05 ? '1倍' : res.toFixed(1)+'倍');
+      $('ms-res').textContent=rt;
+      var msg;
+      if(d<=4.5) msg='内径 '+d.toFixed(1)+' mm は<b>痰を吸引するための太さ</b>です。この管だけで呼吸を続けるのは苦しく、人工呼吸には向きません。';
+      else if(d<7) msg='内径 '+d.toFixed(1)+' mm は、小柄な人や、声を出す練習を進めたいときに選ぶ細めの気管切開チューブの太さです。';
+      else msg='内径 '+d.toFixed(1)+' mm は、成人の気管切開チューブでよく使う太さです。人工呼吸ができ、太い吸引カテーテルや気管支鏡が通ります。';
+      $('ms-note').innerHTML=msg;
+      for(var i=0;i<btns.length;i++){ var on=(+btns[i].getAttribute('data-d')===d); btns[i].classList.toggle('active',on); btns[i].setAttribute('aria-pressed',on?'true':'false'); }
+    }
+    s.addEventListener('input',upd);
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ s.value=this.getAttribute('data-d'); upd(); }); }
+    upd();
+  })();
+
+  /* ---- C: which one ---- */
+  (function(){
+    var box=$('mtpick'); if(!box) return;
+    var MT='#1565c0', TR='#6a1b9a', EM='#c62828';
+    var P={
+      sputum:{who:'→ ミニトラックを考える', col:MT,
+        why:'呼吸する力は保たれていて、困っているのは「痰を出せないこと」です。ミニトラックなら、声と食事を保ったまま、気管から直接くり返し痰を吸引できます。それでも酸素化が悪くなる、人工呼吸が必要になる、というときは気管挿管や気管切開に切り替えます。'},
+      vent:{who:'→ 気管切開を考える', col:TR,
+        why:'困っているのは「呼吸そのもの」です。人工呼吸にはカフのある太い管が必要なので、ミニトラックでは代わりになりません。口からの気管チューブが長くなると、声帯やのどの傷み、鎮静薬の増加、口の中の汚れが問題になるので、気管切開に切り替えます。'},
+      asp:{who:'→ 気管切開(カフ付き)を考える', col:TR,
+        why:'ミニトラックにはカフがないので、流れこむ唾液を止められません。カフ付きの気管切開チューブなら、流れこむ量を減らし、太いカテーテルで吸引できます。ただしカフでも完全には防げないので、飲みこみの評価と訓練、口の中のケアを合わせて行います。'},
+      upper:{who:'→ 気管切開を考える', col:TR,
+        why:'のどが狭いと、空気はミニトラックの細い管だけを通ることになり、呼吸を保てません。狭い場所より下に、十分に太い道を作る必要があります。'},
+      cico:{who:'→ 輪状甲状靱帯から緊急の気道確保', col:EM,
+        why:'一刻を争う場面では、皮膚のすぐ下にあって早く確実に届く輪状甲状靱帯を使います(ミニトラックと同じ場所です)。気管切開は時間がかかるので、この場面には向きません。ただし十分な換気にはカフ付きの管が必要なので、状態が落ち着いたら、あらためて気管挿管や気管切開に切り替えます。'}
+    };
+    var btns=box.querySelectorAll('[data-p]');
+    function set(k){
+      var p=P[k]; $('mp-who').textContent=p.who; $('mp-who').style.color=p.col; $('mp-box').style.borderColor=p.col; $('mp-why').innerHTML=p.why;
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-p')); }); }
+    set('sputum');
+  })();
+})();
+</script>
+
+</body>
+</html>
