@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>止血の方法 ― 外科総論 ― 医学生のために (v2)</title>
+<meta name="description" content="外科総論の止血法を、体の止血のしくみ、一時的止血、結紮・縫合、電気メス、局所止血剤、全身の止血に分けて、図と動かせる図で整理する">
+<style>
+  :root{
+    --navy:#0b2545;--navy-light:#13315c;--navy-dark:#06182f;
+    --accent:#c62828;--accent-light:#ef5350;--accent-dark:#8e0000;
+    --bg:#f7f8fa;--bg-alt:#eef2f7;--card:#fff;
+    --text:#1a1a1a;--text-light:#3a4150;--muted:#5a6473;--border:#e1e5ea;
+    --success:#2e7d32;--warn:#ef6c00;--danger:#c62828;
+    --shadow-sm:0 2px 8px rgba(11,37,69,.06);
+    --shadow:0 4px 16px rgba(11,37,69,.10);
+    --shadow-lg:0 12px 32px rgba(11,37,69,.18);
+    --shadow-xl:0 20px 48px rgba(11,37,69,.25);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(11,37,69,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:padding .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);padding:.9rem 1.2rem}
+  .site-header.scrolled{padding:.5rem 1.2rem;background:rgba(11,37,69,.96);box-shadow:0 2px 16px rgba(0,0,0,.18)}
+  .site-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .site-logo{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem;transition:font-size .3s var(--ease);line-height:1.3}
+  .site-logo .logo-icon{font-size:1.3rem;line-height:1}
+  .site-logo .logo-text{letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+  .site-header.scrolled .site-logo{font-size:.88rem}
+  .site-nav{display:none;gap:.3rem;align-items:center}
+  @media (min-width:880px){.site-nav{display:flex}}
+  .site-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.83rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s var(--ease);font-weight:500}
+  .site-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  .site-nav a.cta{background:var(--accent);color:#fff}
+  .site-nav a.cta:hover{background:var(--accent-light);box-shadow:0 4px 12px rgba(198,40,40,.4)}
+  .menu-btn{background:rgba(255,255,255,.15);color:#fff;border:none;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .2s;font-family:inherit;line-height:1}
+  .menu-btn:hover{background:rgba(255,255,255,.25)}
+  .hero{position:relative;min-height:72vh;min-height:72dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;padding:7rem 1.2rem 5rem;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 35%,var(--navy-light) 70%,#1a3a6b 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) 1px, transparent 0),radial-gradient(circle at 1px 1px, rgba(239,83,80,.10) 1px, transparent 0);background-size:36px 36px,72px 72px;background-position:0 0,18px 18px;opacity:.45;pointer-events:none}
+  .hero::after{content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:linear-gradient(135deg,transparent 0%,rgba(198,40,40,.18) 50%,transparent 100%);transform:rotate(-12deg);pointer-events:none}
+  .hero-bg-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.10;pointer-events:none;mix-blend-mode:screen}
+  .hero-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;text-align:center;animation:heroIn 1s var(--ease-out) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.22);margin-bottom:1.3rem;font-weight:500}
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-light);box-shadow:0 0 12px var(--accent-light);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+  .hero h1{font-size:clamp(1.6rem,5vw,3rem);font-weight:700;letter-spacing:.02em;margin-bottom:1rem;line-height:1.32;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--accent-light),#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero .lead{font-size:clamp(.92rem,2.2vw,1.1rem);opacity:.94;max-width:680px;margin:0 auto 1.6rem;line-height:1.85;font-weight:400}
+  .hero-meta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .hero-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;padding:.35rem .85rem;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;backdrop-filter:blur(4px)}
+  .hero-chip strong{font-weight:700;color:#ffcdd2}
+  .scroll-indicator{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.7rem;letter-spacing:.25em;text-align:center;animation:fadeIn 1.5s ease 1s both;text-decoration:none}
+  .scroll-indicator .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:13px;margin:0 auto .5rem;position:relative}
+  .scroll-indicator .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:#fff;border-radius:2px;animation:scrollDot 1.8s ease-in-out infinite}
+  @keyframes scrollDot{0%{opacity:1;transform:translate(-50%,0)}80%{opacity:0;transform:translate(-50%,12px)}100%{opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .section-nav{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow-sm)}
+  .section-nav-inner{display:flex;gap:.2rem;padding:.5rem .8rem;min-width:max-content;max-width:1200px;margin:0 auto}
+  .section-nav a{color:var(--text-light);text-decoration:none;font-size:.82rem;padding:.5rem .9rem;border-radius:6px;white-space:nowrap;transition:all .15s var(--ease);font-weight:500}
+  .section-nav a:hover{background:#fff0f0;color:var(--accent)}
+  .section-nav a.home{background:var(--navy);color:#fff}
+  .section-nav a.home:hover{background:var(--navy-light);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:2rem 1.2rem 3rem}
+  section.content{background:#fff;border-radius:14px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);border:1px solid transparent;transition:box-shadow .3s var(--ease)}
+  section.content:hover{box-shadow:var(--shadow-lg)}
+  section.content h2{color:var(--navy);font-size:clamp(1.2rem,3.5vw,1.55rem);font-weight:700;padding:0;margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem;border:none}
+  section.content h2::before{content:"";display:inline-block;width:6px;height:1.6em;background:linear-gradient(180deg,var(--accent),var(--accent-light));border-radius:3px;flex-shrink:0}
+  section.content h3{color:var(--navy-light);font-size:1.05rem;margin:1.4rem 0 .7rem;font-weight:700}
+  section.content p,section.content li{font-size:.95rem;line-height:1.85}
+  section.content ul,section.content ol{padding-left:1.4rem;margin:.6rem 0}
+  section.content a{color:var(--accent)}
+  .disclaimer{background:linear-gradient(135deg,#fff8e1,#ffe082);border-left:5px solid var(--warn);padding:1rem 1.2rem;margin-bottom:1.5rem;border-radius:10px;font-size:.88rem;display:flex;gap:.7rem;align-items:flex-start;box-shadow:var(--shadow-sm)}
+  .disclaimer-icon{font-size:1.5rem;flex-shrink:0;line-height:1.2}
+  .disclaimer-text{color:#5a3000;flex:1}
+  .disclaimer-text strong{color:var(--navy);display:block;margin-bottom:.25rem;font-size:.95rem}
+  .disclaimer-text u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .callout{background:#fff8e1;border-left:4px solid var(--warn);padding:.85rem 1.1rem;border-radius:8px;margin:.9rem 0;font-size:.88rem}
+  .callout.tip{background:#e3f2fd;border-left-color:#1976d2}
+  .callout.danger{background:#ffebee;border-left-color:var(--danger)}
+  .callout.evidence{background:#e8f5e9;border-left-color:var(--success)}
+  .callout strong{color:var(--navy)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);margin:.8rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+  th,td{padding:.75rem .7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfd}
+  .component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+  .component-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .component-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .component-card h4{color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+  .component-card .role{font-size:.76rem;color:var(--accent);margin-bottom:.3rem;font-weight:600}
+  .component-card p{font-size:.85rem}
+  .diagram-wrap{background:#fafbfd;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid var(--border);margin:1.2rem 0}
+  .diagram-wrap svg{max-width:100%;height:auto}
+  .diagram-caption{font-size:.83rem;color:var(--text);margin-top:.7rem;text-align:left;line-height:1.7}
+  .num-highlight{display:inline-block;background:var(--accent);color:#fff;padding:.1rem .5rem;border-radius:5px;font-weight:700;font-size:.95rem}
+  .key-box{background:linear-gradient(135deg,#fff5f5,#ffebee);border:2px solid var(--accent);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0;color:var(--navy);font-weight:600;font-size:1.02rem;text-align:center;box-shadow:var(--shadow)}
+  .vs-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.vs-grid{grid-template-columns:1fr 1fr}}
+  .vs-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .vs-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .vs-card.left{border-color:#1976d2}
+  .vs-card.right{border-color:var(--accent)}
+  .vs-card h4{font-size:1rem;margin-bottom:.5rem}
+  .vs-card.left h4{color:#1976d2}
+  .vs-card.right h4{color:var(--accent)}
+  .vs-card ul{padding-left:1.3rem;font-size:.88rem}
+  .vs-card li{margin-bottom:.25rem;line-height:1.65}
+  .strategy-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.strategy-grid{grid-template-columns:repeat(3,1fr)}}
+  .strategy-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .strategy-card.s1{border-color:#1976d2}
+  .strategy-card.s2{border-color:var(--warn)}
+  .strategy-card.s3{border-color:var(--success)}
+  .strategy-card h4{font-size:.98rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .strategy-card.s1 h4{color:#1976d2}
+  .strategy-card.s2 h4{color:var(--warn)}
+  .strategy-card.s3 h4{color:var(--success)}
+  .strategy-card h4 small{font-size:.78rem;font-weight:500;color:var(--muted)}
+  .strategy-card p,.strategy-card li{font-size:.85rem;line-height:1.7}
+  .strategy-card ul{padding-left:1.2rem;margin:.3rem 0}
+  .badge{display:inline-block;font-size:.7rem;padding:.12rem .5rem;border-radius:99px;background:#eef2f7;color:var(--navy);font-weight:600;margin-right:.3rem;margin-bottom:.2rem}
+  .badge.acp{background:#e8f5e9;color:var(--success)}
+  .badge.dhca{background:#e3f2fd;color:#1976d2}
+  .badge.rcp{background:#fff3e0;color:var(--warn)}
+  .quiz{background:#f5f8fc;border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+  .quiz-q{font-weight:600;margin-bottom:.9rem;color:var(--navy);font-size:1rem}
+  .quiz-choices{display:grid;gap:.55rem}
+  .quiz-choice{background:#fff;border:2px solid var(--border);border-radius:10px;padding:.8rem 1rem;cursor:pointer;text-align:left;font-size:.92rem;font-family:inherit;transition:all .15s var(--ease);min-height:44px}
+  .quiz-choice:hover{border-color:var(--accent-light);transform:translateX(2px)}
+  .quiz-choice.correct{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+  .quiz-choice.wrong{background:#ffebee;border-color:var(--accent);color:var(--accent)}
+  .quiz-choice:disabled{cursor:default}
+  .quiz-feedback{margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;font-size:.88rem;display:none;line-height:1.7}
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{background:#e8f5e9;color:var(--success)}
+  .quiz-feedback.ng{background:#ffebee;color:var(--accent)}
+  .quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+  .btn{background:var(--accent);color:#fff;border:none;padding:.7rem 1.4rem;border-radius:8px;cursor:pointer;font-size:.92rem;font-family:inherit;font-weight:600;transition:all .2s var(--ease);box-shadow:0 2px 8px rgba(198,40,40,.25)}
+  .btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(198,40,40,.35)}
+  .btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+  .progress{font-size:.82rem;color:var(--muted)}
+  .score-display{text-align:center;padding:1.6rem;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:12px;margin-top:1.2rem;display:none}
+  .score-display.show{display:block}
+  .score-display .big{font-size:2.6rem;font-weight:800;margin:.5rem 0}
+  .site-footer{background:var(--navy-dark);color:rgba(255,255,255,.75);padding:3rem 1.2rem 1.5rem;text-align:center;margin-top:2rem}
+  .site-footer .footer-inner{max-width:1100px;margin:0 auto}
+  .site-footer h4{color:#fff;font-size:1rem;margin-bottom:.5rem}
+  .site-footer .copyright{font-size:.78rem;opacity:.55;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+  .site-footer a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+  .site-footer a:hover{color:#fff}
+  .footer-links{display:flex;gap:1.4rem;justify-content:center;margin:1rem 0;flex-wrap:wrap;font-size:.85rem}
+  .back-to-top{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(198,40,40,.4);opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:200;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+  .back-to-top.show{opacity:1;pointer-events:auto}
+  .back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(198,40,40,.55)}
+  .menu-toggle-input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:1500;cursor:pointer}
+  #menuToggle:checked ~ .drawer-backdrop{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;width:min(360px,90vw);height:100vh;height:100dvh;background:#fff;transform:translateX(100%);transition:transform .35s var(--ease-out);z-index:1501;box-shadow:-8px 0 32px rgba(0,0,0,.2);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  #menuToggle:checked ~ .drawer{transform:translateX(0)}
+  .drawer-head{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:flex-start;align-items:center;gap:.6rem;flex-shrink:0}
+  .drawer-head h3{font-size:1.05rem;font-weight:600;margin:0}
+  .drawer-close{background:transparent;border:none;color:#fff;font-size:1.8rem;cursor:pointer;padding:0;line-height:1;font-family:inherit;border-radius:8px;transition:background .15s;display:flex;align-items:center;justify-content:center;width:44px;height:44px;touch-action:manipulation}
+  .drawer-close:hover{background:rgba(255,255,255,.15)}
+  .drawer-search{padding:.7rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;background:#fafbfd}
+  .drawer-search input{width:100%;padding:.6rem .85rem;font-size:.92rem;border:1px solid var(--border);border-radius:8px;font-family:inherit}
+  .drawer-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.4rem 0 2rem}
+  .drawer-section h4{color:var(--navy);font-size:.78rem;padding:1rem 1.2rem .35rem;font-weight:700;background:#f5f8fc;border-top:1px solid var(--border)}
+  .drawer-section:first-child h4{border-top:none}
+  .drawer ul{list-style:none;padding:0;margin:0}
+  .drawer-content a{display:block;padding:.75rem 1.2rem;color:var(--text);text-decoration:none;font-size:.92rem;border-bottom:1px solid #f0f2f6;transition:background .15s;min-height:44px}
+  .drawer-content a:hover{background:#fff0f0;color:var(--accent)}
+  .drawer-content a.current{background:#fff0f0;color:var(--accent);font-weight:600;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px)}
+  .drawer-section.empty{display:none}
+  .drawer-content a.hidden{display:none}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-eyebrow .dot,.scroll-indicator .mouse::after{animation:none}}
+  @media (max-width:480px){
+    main{padding:1.5rem .8rem 3rem}
+    section.content{padding:1.3rem 1rem}
+    .hero{padding:6rem 1rem 4rem;min-height:auto}
+    .key-box{font-size:.95rem;padding:1rem 1.1rem}
+    .site-logo .logo-text{max-width:48vw}
+    .version-switch{bottom:14px;left:14px;padding:.45rem .85rem;font-size:.76rem}
+  }
+  .menu-toggle{display:none}
+  .page-nav-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);font-size:.72rem;min-width:1.6em;height:1.6em;border-radius:999px;padding:0 .35em;font-weight:700}
+  .version-switch:focus-visible{outline:2px solid var(--accent-light, #ef5350);outline-offset:3px}
+  .topbar-actions{position:fixed;top:12px;right:12px;z-index:2000;display:inline-flex;gap:.35rem;align-items:center}
+  .topbar-btn{display:inline-flex;align-items:center;gap:.3rem;background:rgba(11,37,69,.9);color:#fff;padding:.42rem .8rem;border-radius:99px;text-decoration:none;font-size:.76rem;font-weight:600;border:1.5px solid rgba(255,255,255,.45);font-family:inherit;transition:all .2s ease;white-space:nowrap;line-height:1.2;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.25);user-select:none;-webkit-tap-highlight-color:transparent}
+  .topbar-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.7);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .topbar-menu:hover{background:rgba(11,37,69,1)}
+  .topbar-switch:hover{background:rgba(198,40,40,.95);box-shadow:0 4px 16px rgba(198,40,40,.4)}
+  .topbar-btn .tb-icon{font-size:.95rem;line-height:1}
+  .page-nav{display:none !important}
+  .site-header .menu-btn{display:none !important}
+  .site-header .site-nav{display:none !important}
+  .version-switch{display:none !important}
+  @media (max-width:480px){
+    .topbar-actions{top:9px;right:9px;gap:.25rem}
+    .topbar-btn{padding:.34rem .58rem;font-size:.7rem}
+    .topbar-btn .tb-text{display:none}
+    .topbar-btn .tb-icon{font-size:1.05rem}
+  }
+  .drawer-content a.weekly-link{background:linear-gradient(135deg,#fff5f5,#ffebee);color:var(--accent);font-weight:700;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px);position:relative;animation:weeklyLinkBlink 2.2s ease-in-out infinite}
+  .drawer-content a.weekly-link:hover{background:linear-gradient(135deg,#ffebee,#ffcdd2);color:var(--accent-dark,#8e0000)}
+  .drawer-content a.weekly-link::after{content:"NEW";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;padding:.12rem .45rem;border-radius:99px;letter-spacing:.04em}
+  @keyframes weeklyLinkBlink{0%,100%{box-shadow:inset 0 0 0 0 rgba(198,40,40,.0)}50%{box-shadow:inset 4px 0 0 0 rgba(198,40,40,.55)}}
+  @media (prefers-reduced-motion:reduce){.drawer-content a.weekly-link{animation:none}}
+  /* === Interactive widgets === */
+  .ix-wrap{background:linear-gradient(135deg,#f7fbff,#eef4fb);border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.3rem 1.5rem;margin:1.5rem 0;box-shadow:var(--shadow-sm);position:relative}
+  .ix-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-light));padding:.3rem .75rem;border-radius:99px;margin-bottom:.7rem}
+  .ix-title{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;line-height:1.4}
+  .ix-sub{font-size:.85rem;color:var(--muted);margin-bottom:.6rem;line-height:1.65}
+  .ix-svg-frame{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem;margin:.6rem 0}
+  .ix-svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .ix-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
+  .ix-btn{background:#fff;border:2px solid var(--border);color:var(--navy);border-radius:10px;padding:.5rem .85rem;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .18s var(--ease);min-height:42px;display:inline-flex;align-items:center;gap:.35rem;-webkit-tap-highlight-color:transparent}
+  .ix-btn:hover{border-color:var(--accent-light);transform:translateY(-1px)}
+  .ix-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 10px rgba(198,40,40,.28)}
+  .ix-btn.play{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto}
+  .ix-btn.play.active{background:var(--accent);border-color:var(--accent)}
+  .ix-btn:focus-visible,.ix-range:focus-visible{outline:3px solid #1976d2;outline-offset:2px}
+  .flow{stroke-dasharray:7 11;animation:flowMove 1s linear infinite}
+  @keyframes flowMove{to{stroke-dashoffset:-18}}
+  .flow-off{animation:none;opacity:0}
+  .ix-readout{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .ix-chip{flex:1 1 130px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy-light);border-radius:9px;padding:.5rem .7rem}
+  .ix-chip .k{font-size:.68rem;color:var(--muted);font-weight:700}
+  .ix-chip .v{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .ix-phase-desc{background:#fff;border:1px dashed var(--border);border-radius:10px;padding:.7rem .9rem;margin-top:.7rem;font-size:.88rem;color:var(--text);line-height:1.75;min-height:3.4em}
+  .ix-phase-desc b{color:var(--accent)}
+  .ix-step-track{display:flex;gap:.3rem;margin:.4rem 0 .2rem}
+  .ix-step-dot{flex:1;height:6px;border-radius:3px;background:var(--border);transition:background .3s}
+  .ix-step-dot.done{background:var(--accent-light)}
+  .ix-step-dot.cur{background:var(--accent)}
+  .ix-toggle-row{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0 .2rem}
+  .ix-toggle-grp{flex:1 1 210px}
+  .ix-toggle-grp .lbl{font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:.1rem}
+  .ix-slider-row{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}
+  .ix-slider-row label{flex:0 0 7.5em;font-size:.82rem;font-weight:700;color:var(--navy)}
+  .ix-slider-row output{flex:0 0 6.2em;text-align:right;font-weight:800;color:var(--accent);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .ix-range{flex:1;min-width:0;accent-color:var(--accent);height:32px}
+  .ix-note{font-size:.76rem;color:var(--muted);margin-top:.5rem;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  @media (max-width:600px){
+    .ix-btn.play{margin-left:0}
+    .ix-wrap{padding:1rem .75rem 1.2rem}.ix-svg-frame{padding:.3rem}
+    .ix-svg-frame.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ix-svg-frame.scroll svg{min-width:580px;max-width:none}
+    .ix-slider-row{flex-wrap:wrap}.ix-slider-row label{flex:1 1 auto}.ix-range{flex:1 1 100%;order:3}
+  }
+  /* small screens: keep diagrams legible; scroll inside the frame instead of shrinking text */
+  @media (max-width:600px){
+    .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-wrap > svg{min-width:600px}
+    .diagram-wrap::after{content:"← 図は横にスクロールできます →";display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+  }
+  /* --- page-specific --- */
+  .vs-card.mt{border-color:#1565c0}.vs-card.mt h4{color:#1565c0}
+  .vs-card.tr{border-color:#6a1b9a}.vs-card.tr h4{color:#6a1b9a}
+  .vs-card h5{font-size:.86rem;margin:.6rem 0 .2rem;color:var(--navy)}
+  .ix-controls.col1 .ix-btn{flex:1 1 100%;text-align:left}
+  .mt-verdict{border-radius:12px;padding:.9rem 1rem;margin:.7rem 0 .2rem;border:2px solid var(--border);background:#fff}
+  .mt-verdict .who{font-weight:800;font-size:1.05rem;margin-bottom:.3rem}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="menuToggle" class="menu-toggle-input" aria-label="ページメニュー">
+
+
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <a href="index_v2.html" class="site-logo">
+      <span class="logo-icon">🫀</span>
+      <span class="logo-text">Heart of Medicine</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#map">全体像</a>
+      <a href="#physiology">止血のしくみ</a>
+      <a href="#energy">電気メス</a>
+      <a href="#choose">選び方</a>
+      <a href="index_v2.html" class="cta">トップ</a>
+    </nav>
+    <label for="menuToggle" class="menu-btn" role="button" aria-haspopup="dialog" aria-label="メニューを開く">☰</label>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-bg-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ef5350" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="#ef5350" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="280" r="120" fill="none" stroke="#fff" stroke-width="1"/>
+    <circle cx="900" cy="500" r="160" fill="none" stroke="url(#lg1)" stroke-width="1.5"/>
+    <path d="M 100 600 Q 600 200 1100 600" stroke="#fff" stroke-width="1" fill="none"/>
+    <path d="M 200 400 Q 600 100 1000 350" stroke="#ef5350" stroke-width="1" fill="none" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="dot"></span> General Surgery · Hemostasis</span>
+    <h1>止血の方法 ― <span class="accent">外科総論</span></h1>
+    <p class="lead">押さえる、しばる、縫う、焼く、貼る、そして血が固まる力を戻す。手術の止血法を、体が自分で血を止めるしくみと結びつけて整理します。</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎓 <strong>全学年</strong> 対象</span>
+      <span class="hero-chip">📊 <strong>9</strong> セクション</span>
+      <span class="hero-chip">🎚 <strong>3</strong> つの動かせる図</span>
+      <span class="hero-chip">❓ <strong>9</strong> 問クイズ</span>
+    </div>
+  </div>
+  <a href="#map" class="scroll-indicator" aria-label="下にスクロール">
+    <div class="mouse"></div>
+    <span>SCROLL</span>
+  </a>
+</section>
+
+<nav class="section-nav" aria-label="セクション">
+  <div class="section-nav-inner">
+    <a href="index_v2.html" class="home">🏠 目次</a>
+    <a href="#map">全体像</a>
+    <a href="#physiology">止血のしくみ</a>
+    <a href="#temporary">一時的止血</a>
+    <a href="#mechanical">結紮・縫合</a>
+    <a href="#energy">電気メス</a>
+    <a href="#topical">局所止血剤</a>
+    <a href="#systemic">全身の止血</a>
+    <a href="#choose">選び方</a>
+    <a href="#safety">安全</a>
+    <a href="#quiz">クイズ</a>
+    <a href="#glossary">用語</a>
+  </div>
+</nav>
+
+<main>
+<div class="disclaimer reveal" role="note">
+  <div class="disclaimer-icon">⚠️</div>
+  <div class="disclaimer-text">
+    <strong>本ページは学習用の参考資料です</strong>
+    器具の使い方や薬の量は、機種・製品・施設の方針によって変わります。<u>実際の診療は、最新のガイドライン・製品の添付文書・指導医の指示に従ってください</u>。
+  </div>
+</div>
+
+<section class="content reveal" id="map">
+  <h2>1. 止血の全体像</h2>
+  <p>手術の止血法はたくさんありますが、役割で分けると3つにまとまります。<strong>① まず押さえて時間をかせぐ</strong>(一時的止血)、<strong>② 出血している穴を閉じる</strong>(永久的止血)、<strong>③ 血が固まる力そのものを戻す</strong>(全身の止血)です。</p>
+
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="止血の方法の全体像。一時的止血として圧迫、止血帯、血管の遮断、パッキング。永久的止血として糸や器械で閉じる方法、熱で固める方法、薬剤で固める方法。全身の止血として中和、補充、線溶の抑制、体の条件を整えること。全身の止血は他の方法の土台になる" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+  <defs><marker id="hm-ar" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M1,1 L11,6 L1,11 Z" fill="#5a6473"/></marker></defs>
+  <rect width="720" height="400" fill="#fff"/>
+  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#0b2545">止血の方法 ― 3つの役割</text>
+  <rect x="20" y="44" width="210" height="290" rx="12" fill="#f1f6fd" stroke="#1565c0" stroke-width="1.5"/>
+  <rect x="255" y="44" width="210" height="290" rx="12" fill="#fdf2f2" stroke="#c62828" stroke-width="1.5"/>
+  <rect x="490" y="44" width="210" height="290" rx="12" fill="#f1f8f2" stroke="#2e7d32" stroke-width="1.5"/>
+  <rect x="20" y="44" width="210" height="42" rx="12" fill="#1565c0"/><text x="125" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">① 一時的止血:まず押さえる</text>
+  <rect x="255" y="44" width="210" height="42" rx="12" fill="#c62828"/><text x="360" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">② 永久的止血:穴を閉じる</text>
+  <rect x="490" y="44" width="210" height="42" rx="12" fill="#2e7d32"/><text x="595" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">③ 全身:固まる力を戻す</text>
+  <line x1="232" y1="65" x2="251" y2="65" stroke="#5a6473" stroke-width="2" marker-end="url(#hm-ar)"/>
+  <g font-size="14" font-weight="700" fill="#0b2545">
+    <rect x="32" y="100" width="186" height="50" rx="8" fill="#fff" stroke="#bbdefb"/><text x="44" y="121">圧迫</text>
+    <rect x="32" y="158" width="186" height="50" rx="8" fill="#fff" stroke="#bbdefb"/><text x="44" y="179">止血帯</text>
+    <rect x="32" y="216" width="186" height="50" rx="8" fill="#fff" stroke="#bbdefb"/><text x="44" y="237">血管の遮断</text>
+    <rect x="32" y="274" width="186" height="50" rx="8" fill="#fff" stroke="#bbdefb"/><text x="44" y="295">パッキング</text>
+    <rect x="267" y="100" width="186" height="70" rx="8" fill="#fff" stroke="#ffcdd2"/><text x="279" y="121">糸・器械で閉じる</text>
+    <rect x="267" y="178" width="186" height="70" rx="8" fill="#fff" stroke="#ffcdd2"/><text x="279" y="199">熱で固める</text>
+    <rect x="267" y="256" width="186" height="70" rx="8" fill="#fff" stroke="#ffcdd2"/><text x="279" y="277">薬剤で固める</text>
+    <rect x="502" y="100" width="186" height="50" rx="8" fill="#fff" stroke="#c8e6c9"/><text x="514" y="121">中和する</text>
+    <rect x="502" y="158" width="186" height="50" rx="8" fill="#fff" stroke="#c8e6c9"/><text x="514" y="179">足りない材料を補う</text>
+    <rect x="502" y="216" width="186" height="50" rx="8" fill="#fff" stroke="#c8e6c9"/><text x="514" y="237">溶けるのを抑える</text>
+    <rect x="502" y="274" width="186" height="50" rx="8" fill="#fff" stroke="#c8e6c9"/><text x="514" y="295">体の条件を整える</text>
+  </g>
+  <g font-size="12.5" fill="#3a4150">
+    <text x="44" y="140">ガーゼや指で押さえる</text>
+    <text x="44" y="198">手足の付け根でしめる</text>
+    <text x="44" y="256">鉗子・クランプではさむ</text>
+    <text x="44" y="314">ガーゼを詰めて押さえる</text>
+    <text x="279" y="140">結紮・縫合止血・クリップ</text>
+    <text x="279" y="158">ステープラー・骨蝋</text>
+    <text x="279" y="218">電気メス</text>
+    <text x="279" y="236">超音波凝固切開・シーリング</text>
+    <text x="279" y="296">局所止血剤(シート・糊)</text>
+    <text x="279" y="314">血管を縮める薬の局注</text>
+    <text x="514" y="140">ヘパリン → プロタミン</text>
+    <text x="514" y="198">輸血・フィブリノゲン製剤</text>
+    <text x="514" y="256">トラネキサム酸</text>
+    <text x="514" y="314">体温・pH・カルシウム</text>
+  </g>
+  <rect x="20" y="346" width="680" height="40" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="360" y="371" text-anchor="middle" font-size="13" fill="#1b5e20" font-weight="700">③ は ①② の土台です。血が固まる力が落ちていると、どの方法を使っても止まりにくくなります。</text>
+</svg>
+    <div class="diagram-caption"><strong>図の読み方:</strong> 左から右へ、手術中に考える順番に並べています。① で出血を一時的に抑えて視野と時間を作り、② で出血点を確実に閉じます。どこからともなくにじむ出血が続くときは、③ の「固まる力」が足りないことを考えます。</div>
+  </div>
+
+  <div class="key-box">止血の基本は「まず押さえる → 出血点を見つける → 確実に閉じる」。<br>止まらないときは、出血点ではなく「固まる力」を疑う。</div>
+</section>
+
+<section class="content reveal" id="physiology">
+  <h2>2. 体が血を止めるしくみ</h2>
+  <p>外科医の止血法は、どれも体がもともと持っている止血のしくみを手伝うものです。まず、その流れを4つの段階で見ておきます。</p>
+
+  <div class="ix-wrap" id="hmphys">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">血管が傷ついてから、治るまで</div>
+    <div class="ix-sub">ボタンで段階を進めると、血管の中で起きていることと、その段階に関係する検査・薬が出ます。</div>
+    <div class="ix-controls" role="group" aria-label="段階">
+      <button class="ix-btn active" type="button" data-s="0" aria-pressed="true">0 傷ついた直後</button>
+      <button class="ix-btn" type="button" data-s="1" aria-pressed="false">1 血管が縮む</button>
+      <button class="ix-btn" type="button" data-s="2" aria-pressed="false">2 一次止血</button>
+      <button class="ix-btn" type="button" data-s="3" aria-pressed="false">3 二次止血</button>
+      <button class="ix-btn" type="button" data-s="4" aria-pressed="false">4 線溶</button>
+    </div>
+    <div class="ix-step-track" aria-hidden="true"><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div></div>
+    <div class="ix-svg-frame scroll">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="血管を縦に切った模式図。上の壁に傷があり、段階ごとに出血、血管の収縮、血小板の栓、フィブリンの網、血栓が溶けて壁が治る様子が変わる" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <rect width="600" height="300" fill="#fbe9dc"/>
+        <text x="16" y="24" font-size="12" fill="#8d5b4c">血管の外(組織)</text>
+        <rect x="0" y="256" width="600" height="44" fill="#fbe9dc"/>
+        <!-- lumen -->
+        <rect x="0" y="104" width="600" height="132" fill="#fdecea"/>
+        <rect x="262" y="84" width="76" height="20" fill="#fdecea"/>
+        <text x="16" y="226" font-size="12" fill="#b71c1c">血管の中(血液の流れ →)</text>
+        <!-- normal walls -->
+        <g id="hp-wall-n">
+          <rect x="0" y="84" width="262" height="20" fill="#e57373"/>
+          <rect x="338" y="84" width="262" height="20" fill="#e57373"/>
+          <rect x="0" y="236" width="600" height="20" fill="#e57373"/>
+        </g>
+        <!-- constricted walls -->
+        <g id="hp-wall-c" style="display:none">
+          <path d="M0,84 L170,84 Q230,84 262,112 L262,132 Q230,104 170,104 L0,104 Z" fill="#c62828"/>
+          <path d="M600,84 L430,84 Q370,84 338,112 L338,132 Q370,104 430,104 L600,104 Z" fill="#c62828"/>
+          <path d="M0,236 L170,236 Q300,200 430,236 L600,236 L600,256 L0,256 Z" fill="#c62828"/>
+          <rect x="0" y="236" width="600" height="20" fill="#e57373" opacity=".0"/>
+        </g>
+        <!-- exposed collagen at the wound edges -->
+        <g id="hp-col" stroke="#a1887f" stroke-width="2" fill="none">
+          <path d="M262,86 q6,6 0,12 q-6,6 0,12"/><path d="M338,86 q6,6 0,12 q-6,6 0,12"/>
+        </g>
+        <!-- red cells in lumen -->
+        <g fill="#e53935" opacity=".8">
+          <ellipse cx="60" cy="150" rx="9" ry="5"/><ellipse cx="120" cy="190" rx="9" ry="5"/><ellipse cx="190" cy="160" rx="9" ry="5"/><ellipse cx="420" cy="180" rx="9" ry="5"/><ellipse cx="490" cy="150" rx="9" ry="5"/><ellipse cx="550" cy="200" rx="9" ry="5"/><ellipse cx="80" cy="210" rx="9" ry="5"/><ellipse cx="520" cy="215" rx="9" ry="5"/>
+        </g>
+        <!-- bleeding -->
+        <g id="hp-leak">
+          <path d="M300,110 C292,80 270,60 250,40" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round" class="flow"/>
+          <path d="M300,110 C306,78 330,58 352,38" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round" class="flow"/>
+          <path d="M300,110 L300,30" fill="none" stroke="#c62828" stroke-width="6" stroke-linecap="round" class="flow"/>
+        </g>
+        <g id="hp-leak-s" style="display:none">
+          <path d="M300,108 L300,58" fill="none" stroke="#c62828" stroke-width="4" stroke-linecap="round" class="flow"/>
+        </g>
+        <!-- platelets -->
+        <g id="hp-plt" style="display:none" fill="#9575cd" stroke="#5e35b1" stroke-width="1">
+          <ellipse cx="266" cy="92" rx="6" ry="4"/><ellipse cx="334" cy="92" rx="6" ry="4"/><ellipse cx="270" cy="102" rx="6" ry="4"/><ellipse cx="330" cy="102" rx="6" ry="4"/>
+          <ellipse cx="280" cy="88" rx="6" ry="4"/><ellipse cx="320" cy="88" rx="6" ry="4"/><ellipse cx="292" cy="94" rx="6" ry="4"/><ellipse cx="308" cy="94" rx="6" ry="4"/>
+          <ellipse cx="284" cy="100" rx="6" ry="4"/><ellipse cx="316" cy="100" rx="6" ry="4"/><ellipse cx="300" cy="86" rx="6" ry="4"/><ellipse cx="300" cy="102" rx="6" ry="4"/>
+          <ellipse cx="276" cy="110" rx="6" ry="4"/><ellipse cx="324" cy="110" rx="6" ry="4"/>
+        </g>
+        <!-- fibrin -->
+        <g id="hp-fib" style="display:none">
+          <g stroke="#f9a825" stroke-width="2">
+            <line x1="256" y1="80" x2="344" y2="116"/><line x1="256" y1="116" x2="344" y2="80"/><line x1="262" y1="78" x2="300" y2="118"/><line x1="300" y1="78" x2="338" y2="118"/><line x1="256" y1="98" x2="344" y2="98"/><line x1="280" y1="76" x2="320" y2="120"/><line x1="320" y1="76" x2="280" y2="120"/>
+          </g>
+          <g fill="#e53935"><ellipse cx="288" cy="84" rx="7" ry="4"/><ellipse cx="314" cy="108" rx="7" ry="4"/></g>
+        </g>
+        <!-- fibrinolysis + healing -->
+        <g id="hp-lys" style="display:none">
+          <rect x="262" y="88" width="76" height="16" fill="#ef9a9a"/>
+          <rect x="262" y="84" width="76" height="4" fill="#e57373"/>
+          <g stroke="#f9a825" stroke-width="2" stroke-dasharray="3 4" opacity=".7"><line x1="270" y1="80" x2="300" y2="70"/><line x1="310" y1="72" x2="334" y2="80"/></g>
+          <g fill="#00897b"><circle cx="276" cy="66" r="5"/><circle cx="326" cy="64" r="5"/></g>
+        </g>
+        <!-- labels -->
+        <g font-size="13" font-weight="700">
+          <text id="hp-l0" x="352" y="40" fill="#c62828">壁が破れ、血が外へ出る</text>
+          <text id="hp-l1" x="352" y="40" fill="#c62828" style="display:none">平滑筋が縮み、流れこむ血が減る</text>
+          <text id="hp-l2" x="352" y="40" fill="#5e35b1" style="display:none">血小板が集まって栓を作る</text>
+          <text id="hp-l3" x="352" y="40" fill="#e65100" style="display:none">フィブリンの網で栓を補強</text>
+          <text id="hp-l4" x="352" y="40" fill="#00695c" style="display:none">壁が治り、プラスミンが血栓を溶かす</text>
+        </g>
+        <g font-size="12" fill="#5a6473">
+          <text id="hp-c0" x="352" y="60">コラーゲンが血液に触れる = 止血の合図</text>
+          <text id="hp-c2" x="352" y="60" style="display:none">紫 = 血小板(まだもろい栓)</text>
+          <text id="hp-c3" x="352" y="60" style="display:none">黄 = フィブリン、赤 = 取りこまれた赤血球</text>
+          <text id="hp-c4" x="352" y="60" style="display:none">緑 = プラスミン</text>
+        </g>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip" style="border-left-color:#c62828"><div class="k">主役</div><div class="v" id="hp-r1">—</div></div>
+      <div class="ix-chip" style="border-left-color:#1565c0"><div class="k">時間の目安</div><div class="v" id="hp-r2">—</div></div>
+      <div class="ix-chip" style="border-left-color:#6a1b9a"><div class="k">関係する検査</div><div class="v" id="hp-r3">—</div></div>
+      <div class="ix-chip" style="border-left-color:#2e7d32"><div class="k">関係する薬</div><div class="v" id="hp-r4">—</div></div>
+    </div>
+    <div class="ix-phase-desc" id="hp-note" aria-live="polite"></div>
+    <div class="ix-note">※ 実際には、一次止血と二次止血は同時に進み、血小板の表面で凝固反応が強まります。段階に分けたのは理解のための単純化です。</div>
+  </div>
+
+  <div class="callout tip">
+    <strong>💡 外科の止血法とのつながり:</strong> 圧迫は、一次止血と二次止血が仕上がるまで出血を抑えて<strong>時間をかせぐ</strong>方法です。局所止血剤の多くは、この流れの材料(コラーゲン、トロンビン、フィブリノゲン)を<strong>出血点に直接置く</strong>ものです。トラネキサム酸は、4 の線溶を抑えて、できた血栓を溶けにくくします。
+  </div>
+</section>
+
+<section class="content reveal" id="temporary">
+  <h2>3. 一時的止血 ― まず押さえて時間をかせぐ</h2>
+  <p>出血を見たら、最初にすることは<strong>押さえること</strong>です。あわてて見えないまま鉗子ではさむと、神経やまわりの血管を傷つけたり、穴を広げたりします。押さえて出血を抑えている間に、吸引、視野、照明、人手、器械を整えます。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>方法</th><th>やり方</th><th>ポイント・注意</th></tr></thead>
+    <tbody>
+      <tr><td><strong>直接圧迫</strong></td><td>出血点をガーゼや指で直接押さえる</td><td>最も基本で、最も確実。こまめに離して確かめず、<u>数分間はじっと押さえ続ける</u>。静脈や細い血管の出血は、これだけで止まることが多い</td></tr>
+      <tr><td><strong>止血帯(ターニケット)</strong></td><td>手足の付け根に巻いたカフで、動脈の流れを止める</td><td>手足の手術で、血のない視野を作るために使う。神経と筋肉を傷めないよう、時間(一般に2時間以内が目安)と圧を守り、<u>開始時刻を記録する</u>。外傷では、直接圧迫で止まらない手足の大出血に使う</td></tr>
+      <tr><td><strong>挙上</strong></td><td>出血している手足を心臓より高く上げる</td><td>静脈の出血を減らす。圧迫と組み合わせる</td></tr>
+      <tr><td><strong>血管の遮断</strong></td><td>血管鉗子やクランプ、テープで、出血点の手前(と奥)の血管をはさむ</td><td>出血点が見えている、または血管の走り方がわかっているときに行う。血管を傷めにくい遮断鉗子を使う。肝臓の手術では、肝臓へ入る血管をまとめて遮断する方法(Pringle法)がある</td></tr>
+      <tr><td><strong>パッキング</strong></td><td>ガーゼを詰めて、広い範囲を押さえる</td><td>肝臓や骨盤など、出血点を一つずつ閉じられない場所に。重症外傷では、ガーゼを詰めたまま一度手術を終える(ダメージコントロール)</td></tr>
+      <tr><td><strong>バルーンで止める</strong></td><td>血管の中からバルーンをふくらませて流れを止める</td><td>腹部の大出血で大動脈を中から止める方法(REBOA)など。開腹の前に時間をかせぐ</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger">
+    <strong>⚠️ 大きな出血を見たときの順番:</strong> ① 指やガーゼで<strong>直接押さえる</strong> → ② 上級医・麻酔科・看護師に<strong>声に出して伝える</strong>(輸血の準備) → ③ 吸引を2本にし、視野と照明を整える → ④ 出血点の手前と奥を<strong>確保・遮断</strong>してから → ⑤ 縫って閉じる。見えないまま鉗子ではさむのは最後の手段です。
+  </div>
+</section>
+
+<section class="content reveal" id="mechanical">
+  <h2>4. 糸と器械で閉じる ― 結紮・縫合・クリップ</h2>
+  <p>見えている血管や出血点は、<strong>物理的に閉じる</strong>のが最も確実です。血管の太さ、出血している場所の組織、切り株(断端)の長さによって方法を選びます。</p>
+
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-label="糸で血を止める4つの方法。単純結紮は血管のまわりに糸をかけてしばる。刺通結紮は手前を普通に結紮し、さらに血管の壁に針を通してしばる。8の字縫合は出血点のまわりを2回すくって糸を交差させてしばる。プレジェット付き縫合は、フェルトを当てて、もろい壁が裂けないように縫う" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+  <rect width="720" height="540" fill="#fff"/>
+  <line x1="360" y1="10" x2="360" y2="530" stroke="#dfe3ea" stroke-dasharray="5 5"/>
+  <line x1="10" y1="270" x2="710" y2="270" stroke="#dfe3ea" stroke-dasharray="5 5"/>
+
+  <!-- A: simple ligation -->
+  <g transform="translate(0,0)">
+    <text x="180" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">A 単純結紮</text>
+    <path d="M40,94 L160,94 Q178,94 184,106 L190,106 Q196,94 214,98 L250,98 L250,122 L214,122 Q196,126 190,114 L184,114 Q178,126 160,126 L40,126 Z" fill="#ef9a9a" stroke="#c62828" stroke-width="1.5"/>
+    <ellipse cx="250" cy="110" rx="4" ry="12" fill="#c62828" opacity=".55"/>
+    <text x="62" y="115" font-size="12" font-weight="700" fill="#fff">血流 →</text>
+    <rect x="183" y="102" width="8" height="16" rx="2" fill="#37474f"/>
+    <circle cx="187" cy="99" r="4.5" fill="#37474f"/>
+    <line x1="187" y1="99" x2="174" y2="80" stroke="#37474f" stroke-width="2.5"/><line x1="187" y1="99" x2="200" y2="80" stroke="#37474f" stroke-width="2.5"/>
+    <text x="206" y="80" font-size="12.5" fill="#37474f" font-weight="700">結紮糸</text>
+    <text x="232" y="146" text-anchor="middle" font-size="12" fill="#5a6473">切り株(断端)</text>
+    <g font-size="13" fill="#1f2733">
+      <text x="30" y="188">血管のまわりに糸をかけて、しばる。</text>
+      <text x="30" y="208">細い〜中くらいの血管に使う、最も基本の方法。</text>
+      <text x="30" y="228">切る血管は、残す側を2本しばることが多い。</text>
+    </g>
+  </g>
+
+  <!-- B: transfixion -->
+  <g transform="translate(360,0)">
+    <text x="180" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">B 刺通結紮(貫通結紮)</text>
+    <path d="M30,94 L160,94 Q178,94 184,106 L190,106 Q196,94 214,98 L240,98 L240,122 L214,122 Q196,126 190,114 L184,114 Q178,126 160,126 L30,126 Z" fill="#ef9a9a" stroke="#c62828" stroke-width="1.5"/>
+    <ellipse cx="240" cy="110" rx="4" ry="12" fill="#c62828" opacity=".55"/>
+    <text x="40" y="115" font-size="12" font-weight="700" fill="#fff">血流 →</text>
+    <rect x="128" y="92" width="8" height="36" rx="2" fill="#37474f"/>
+    <circle cx="132" cy="89" r="4.5" fill="#37474f"/>
+    <rect x="183" y="102" width="8" height="16" rx="2" fill="#37474f"/>
+    <line x1="187" y1="92" x2="187" y2="128" stroke="#fff" stroke-width="3"/>
+    <line x1="187" y1="92" x2="187" y2="128" stroke="#37474f" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <circle cx="187" cy="99" r="4.5" fill="#37474f"/>
+    <line x1="132" y1="89" x2="112" y2="70" stroke="#37474f" stroke-width="1.2"/><text x="40" y="66" font-size="12.5" fill="#37474f" font-weight="700">① 手前を普通に結紮</text>
+    <line x1="192" y1="96" x2="212" y2="70" stroke="#37474f" stroke-width="1.2"/><text x="170" y="62" font-size="12.5" fill="#37474f" font-weight="700">② 壁に針を通してしばる</text>
+    <text x="187" y="146" text-anchor="middle" font-size="12" fill="#5a6473">点線 = 糸が壁の中を通る</text>
+    <g font-size="13" fill="#1f2733">
+      <text x="20" y="188">糸を血管の壁に通してから、しばる。</text>
+      <text x="20" y="208">血圧で糸が抜けにくい。太い血管や、</text>
+      <text x="20" y="228">切り株が短く、普通の結紮では滑りそうなときに。</text>
+    </g>
+  </g>
+
+  <!-- C: figure-of-eight -->
+  <g transform="translate(0,270)">
+    <text x="180" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">C 8の字縫合(Z縫合)</text>
+    <rect x="40" y="56" width="250" height="100" rx="10" fill="#f8d7cf" stroke="#d7a99c"/>
+    <text x="52" y="74" font-size="12" fill="#8d5b4c">組織(筋肉・脂肪など)</text>
+    <circle cx="165" cy="106" r="15" fill="#e53935" opacity=".35"/>
+    <line x1="135" y1="86" x2="195" y2="86" stroke="#37474f" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="135" y1="126" x2="195" y2="126" stroke="#37474f" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="195" y1="86" x2="135" y2="126" stroke="#37474f" stroke-width="2.5"/>
+    <line x1="135" y1="86" x2="165" y2="106" stroke="#37474f" stroke-width="2.5"/>
+    <line x1="195" y1="126" x2="165" y2="106" stroke="#37474f" stroke-width="2.5"/>
+    <circle cx="165" cy="106" r="5" fill="#37474f"/>
+    <line x1="182" y1="112" x2="230" y2="118" stroke="#5a6473"/><text x="234" y="122" font-size="12.5" fill="#c62828" font-weight="700">出血点</text>
+    <text x="165" y="176" text-anchor="middle" font-size="12" fill="#5a6473">点線 = 組織の中を通る糸、実線 = 表面の糸</text>
+    <g font-size="13" fill="#1f2733">
+      <text x="30" y="208">出血点のまわりを2回すくい、糸を交差させてしばる。</text>
+      <text x="30" y="228">血管を引き出せない、組織に埋もれた出血に。</text>
+      <text x="30" y="248">浅いと止まらず、深すぎると周りを傷める。</text>
+    </g>
+  </g>
+
+  <!-- D: pledgeted suture -->
+  <g transform="translate(360,270)">
+    <text x="180" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">D プレジェット付き縫合</text>
+    <text x="30" y="62" font-size="12" fill="#5a6473">外</text>
+    <rect x="30" y="96" width="128" height="28" fill="#f4c7c3" stroke="#c62828"/>
+    <rect x="172" y="96" width="128" height="28" fill="#f4c7c3" stroke="#c62828"/>
+    <rect x="30" y="124" width="270" height="36" fill="#ffcdd2"/>
+    <text x="40" y="148" font-size="12" fill="#b71c1c">大動脈の中(血液)</text>
+    <path d="M165,124 C162,108 158,96 150,78" fill="none" stroke="#c62828" stroke-width="4" stroke-linecap="round"/>
+    <rect x="112" y="86" width="28" height="10" rx="2" fill="#fff" stroke="#607d8b" stroke-width="1.5"/>
+    <rect x="190" y="86" width="28" height="10" rx="2" fill="#fff" stroke="#607d8b" stroke-width="1.5"/>
+    <line x1="126" y1="96" x2="126" y2="124" stroke="#37474f" stroke-width="2" stroke-dasharray="3 3"/>
+    <line x1="204" y1="96" x2="204" y2="124" stroke="#37474f" stroke-width="2" stroke-dasharray="3 3"/>
+    <line x1="126" y1="126" x2="204" y2="126" stroke="#37474f" stroke-width="2"/>
+    <line x1="126" y1="86" x2="165" y2="68" stroke="#37474f" stroke-width="2.5"/><line x1="204" y1="86" x2="165" y2="68" stroke="#37474f" stroke-width="2.5"/>
+    <circle cx="165" cy="68" r="4.5" fill="#37474f"/>
+    <line x1="218" y1="90" x2="236" y2="78" stroke="#5a6473"/><text x="240" y="76" font-size="12.5" fill="#37474f" font-weight="700">フェルト</text>
+    <text x="240" y="92" font-size="12" fill="#5a6473">(プレジェット)</text>
+    <text x="96" y="74" font-size="12.5" fill="#c62828" font-weight="700">壁の穴</text>
+    <g font-size="13" fill="#1f2733">
+      <text x="20" y="188">糸と壁の間にフェルトの小片をはさんで縫う。</text>
+      <text x="20" y="208">糸の力を面で受けるので、もろい壁が裂けにくい。</text>
+      <text x="20" y="228">大動脈や心臓の壁、吻合部の追加の縫合に。</text>
+    </g>
+  </g>
+</svg>
+    <div class="diagram-caption"><strong>図の読み方:</strong> 黒い線が糸です。B〜D の点線は、糸が血管の壁や組織の中を通っている部分を表します。A・B は血管を「切る前・切ったあと」に閉じる方法、C・D は組織や壁の「穴」を縫って閉じる方法です。</div>
+  </div>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>道具</th><th>使う場面</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td><strong>結紮(糸でしばる)</strong></td><td>見えている血管を切る前後</td><td>結び目がゆるまないよう、糸に合った回数を結ぶ(<a href="surgical_knots_v2.html">糸結びの基礎</a>)。切り株を短くしすぎない</td></tr>
+      <tr><td><strong>縫合止血</strong></td><td>組織に埋もれた出血、血管や心臓の壁の穴</td><td>針を抜く向きは針の曲がりに沿わせる。もろい壁にはプレジェットを使う</td></tr>
+      <tr><td><strong>クリップ</strong></td><td>細い血管(とくに内視鏡・胸腔鏡の手術)</td><td>血管の全幅をはさむ。はさむ前に血管のまわりをはがしておく。外れることがある</td></tr>
+      <tr><td><strong>自動縫合器(ステープラー)</strong></td><td>太い血管の束や、肺・腸を切ると同時に閉じる</td><td>組織の厚さに合ったカートリッジを選ぶ。切ったあとの縁からの出血を確かめる</td></tr>
+      <tr><td><strong>骨蝋(こつろう)</strong></td><td>骨の断面(骨髄)からの出血。胸骨を切ったあとなど</td><td>蝋を押しこんで穴をふさぐ。体に吸収されない異物なので、感染や骨の癒合を妨げないよう<u>最小限</u>に</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="content reveal" id="energy">
+  <h2>5. 熱で固める ― 電気メスとエネルギーデバイス</h2>
+  <p>電気メスは、組織に高い周波数の電流を流して熱を出し、<strong>切る</strong>または<strong>固める(凝固)</strong>道具です。細い血管なら、切ると同時に止血できます。電流がどこを通るかで、<strong>モノポーラ</strong>と<strong>バイポーラ</strong>の2種類に分かれます。</p>
+
+  <div class="ix-wrap" id="hmesu">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">電流はどこを通るか</div>
+    <div class="ix-sub">切り替えると、電流の通り道(オレンジの点線)と、その方式で気をつけることが出ます。</div>
+    <div class="ix-controls" role="group" aria-label="方式">
+      <button class="ix-btn active" type="button" data-e="mono" aria-pressed="true">モノポーラ</button>
+      <button class="ix-btn" type="button" data-e="bi" aria-pressed="false">バイポーラ</button>
+      <button class="ix-btn" type="button" data-e="peel" aria-pressed="false">対極板がはがれかけ</button>
+    </div>
+    <div class="ix-svg-frame scroll">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-label="電気メスの電流の通り道。モノポーラでは、ペン先から体の中を通って対極板へ流れ、本体へ戻る。バイポーラでは、ピンセットの2本の先端の間だけを流れる。対極板がはがれかけると、狭い接触面に電流が集まってやけどになる" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <rect width="600" height="320" fill="#fff"/>
+        <!-- generator -->
+        <rect x="20" y="28" width="120" height="62" rx="8" fill="#eceff1" stroke="#607d8b" stroke-width="1.5"/>
+        <text x="80" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#37474f">電気メス</text>
+        <text x="80" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="#37474f">本体</text>
+        <!-- patient -->
+        <rect x="170" y="150" width="400" height="90" rx="30" fill="#fbe9dc" stroke="#c9a58a" stroke-width="1.5"/>
+        <text x="186" y="232" font-size="12" fill="#8d5b4c">患者さんの体(横から見た模式図)</text>
+        <rect x="222" y="168" width="34" height="22" rx="4" fill="#cfd8dc" stroke="#607d8b"/>
+        <text x="239" y="183" text-anchor="middle" font-size="10" fill="#37474f">PM</text>
+        <text x="239" y="204" text-anchor="middle" font-size="10.5" fill="#5a6473">ペースメーカー</text>
+        <!-- active cable -->
+        <path d="M140,50 C220,40 280,60 300,96" fill="none" stroke="#90a4ae" stroke-width="4"/>
+        <!-- monopolar pen -->
+        <g id="he-pen">
+          <line x1="300" y1="96" x2="300" y2="140" stroke="#455a64" stroke-width="9" stroke-linecap="round"/>
+          <path d="M296,140 L304,140 L300,152 Z" fill="#455a64"/>
+        </g>
+        <!-- bipolar forceps -->
+        <g id="he-bip" style="display:none">
+          <line x1="296" y1="96" x2="290" y2="152" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+          <line x1="304" y1="96" x2="310" y2="152" stroke="#455a64" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <!-- return pad + cable -->
+        <g id="he-pad">
+          <rect x="430" y="240" width="90" height="10" rx="2" fill="#90caf9" stroke="#1565c0"/>
+          <path d="M475,250 L475,292 L60,292 L60,90" fill="none" stroke="#90a4ae" stroke-width="4"/>
+        </g>
+        <g id="he-padpeel" style="display:none">
+          <rect x="496" y="240" width="24" height="10" rx="2" fill="#90caf9" stroke="#1565c0"/>
+          <path d="M496,251 L440,262" stroke="#1565c0" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+          <path d="M508,250 L508,292 L60,292 L60,90" fill="none" stroke="#90a4ae" stroke-width="4"/>
+          <circle cx="508" cy="240" r="16" fill="#ff7043" opacity=".55"/>
+        </g>
+        <!-- current: monopolar -->
+        <g id="he-fl-mono" fill="none" stroke="#ef6c00" stroke-width="3">
+          <path class="flow" d="M300,154 C330,190 410,215 445,240"/>
+          <path class="flow" d="M300,154 C340,200 440,212 475,240"/>
+          <path class="flow" d="M300,154 C320,205 480,208 508,240"/>
+        </g>
+        <g id="he-fl-peel" fill="none" stroke="#ef6c00" stroke-width="3" style="display:none">
+          <path class="flow" d="M300,154 C330,195 470,215 502,240"/>
+          <path class="flow" d="M300,154 C340,200 480,212 508,240"/>
+          <path class="flow" d="M300,154 C320,205 490,210 514,240"/>
+        </g>
+        <g id="he-fl-bi" style="display:none">
+          <path class="flow" d="M291,152 Q300,166 309,152" fill="none" stroke="#ef6c00" stroke-width="3"/>
+        </g>
+        <!-- tip glow -->
+        <circle id="he-tip" cx="300" cy="153" r="7" fill="#ffb300" opacity=".75"/>
+        <!-- labels -->
+        <g font-size="12.5" font-weight="700">
+          <g id="he-lab-mono">
+            <text x="318" y="112" fill="#e65100">① 細い先端に電流が集まる</text>
+            <text x="318" y="129" fill="#e65100">→ 熱で切る・固める</text>
+            <text x="346" y="186" fill="#ef6c00">② 体の中を広がって流れる</text>
+            <text x="425" y="276" text-anchor="end" fill="#1565c0">③ 対極板:広い面で回収 → 熱くならない</text>
+          </g>
+          <g id="he-lab-bi" style="display:none">
+            <text x="322" y="112" fill="#e65100">2本の先端の間だけを流れる</text>
+            <text x="322" y="129" fill="#e65100">→ はさんだ組織だけが固まる</text>
+            <text x="346" y="186" fill="#2e7d32">体の中には流れない</text>
+            <text x="425" y="276" text-anchor="end" fill="#5a6473">対極板はいらない</text>
+          </g>
+          <g id="he-lab-peel" style="display:none">
+            <text x="318" y="112" fill="#e65100">先端はいつもどおり</text>
+            <text x="346" y="186" fill="#ef6c00">体の中を流れて…</text>
+            <text x="490" y="282" text-anchor="end" fill="#c62828">狭い接触面に集中 → 対極板の下がやけど</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip" style="border-left-color:#ef6c00"><div class="k">電流の通り道</div><div class="v" id="he-r1">—</div></div>
+      <div class="ix-chip" style="border-left-color:#1565c0"><div class="k">対極板</div><div class="v" id="he-r2">—</div></div>
+      <div class="ix-chip" style="border-left-color:#6a1b9a"><div class="k">ペースメーカーへの影響</div><div class="v" id="he-r3">—</div></div>
+      <div class="ix-chip" style="border-left-color:#2e7d32"><div class="k">向いている場面</div><div class="v" id="he-r4">—</div></div>
+    </div>
+    <div class="ix-phase-desc" id="he-note" aria-live="polite"></div>
+    <div class="ix-note">※ 模式図です。実際の電流は交流で、体の中では抵抗の低い組織(血液、筋肉)を通って広がります。</div>
+  </div>
+
+  <h3>エネルギーデバイスの比べ方</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>道具</th><th>しくみ</th><th>閉じられる血管の目安</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td><strong>モノポーラ電気メス</strong></td><td>ペン先から対極板へ電流を流す。<br>切開モード:連続した波形で組織を蒸散させる<br>凝固モード:とぎれとぎれの高い電圧で焼き固める</td><td>細い血管(1〜2 mm ほどまで)</td><td>熱がまわりに広がる。神経・腸管のそばで注意。対極板が必要。ペースメーカーに影響しやすい</td></tr>
+      <tr><td><strong>バイポーラ</strong></td><td>ピンセットの2本の先端の間だけに電流を流す</td><td>細い血管(モノポーラより確実)</td><td>脳神経外科、神経のそば、細い血管に。先端に組織がこびりつくので、ふき取りや水をかけながら使う</td></tr>
+      <tr><td><strong>超音波凝固切開装置</strong></td><td>刃を高速で振動させ、その摩擦熱でたんぱく質を固めながら切る</td><td>機種による(多くは 5 mm 前後まで)</td><td>使った直後の刃は高温。すぐにほかの組織に触れない</td></tr>
+      <tr><td><strong>ベッセルシーリング装置</strong></td><td>血管をはさんで圧をかけ、電流を流して壁どうしを溶かし合わせる。装置が組織の状態を見て出力を調節する</td><td>機種による(多くは 7 mm ほどまで)</td><td>はさめる量と厚さに限りがある。太い動脈は結紮と組み合わせることもある</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <strong>📝 「閉じられる太さ」は機種で違う:</strong> 表の数字は目安です。実際には、使う機種の添付文書に書かれた血管径を守ります。動脈硬化の強い血管や、太い動脈には、糸の結紮を選ぶことが多くあります。
+  </div>
+</section>
+
+<section class="content reveal" id="topical">
+  <h2>6. 局所止血剤 ― 出血点に「固まる材料」を置く</h2>
+  <p>針穴からのにじみや、広い面からのじわじわした出血は、糸や熱では閉じきれません。そこで、血が固まるのを助ける材料を<strong>出血している面に直接当てます</strong>。押さえる力と組み合わせて使うのが基本です。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>種類</th><th>しくみ</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td><strong>酸化セルロース</strong>(綿のような布)</td><td>血液を吸って固まりの土台になる。酸性で細菌が増えにくい</td><td>水を吸ってふくらむ。骨の孔や神経のそばに残すと圧迫するので、止まったら必要な分だけ残す</td></tr>
+      <tr><td><strong>ゼラチンスポンジ</strong></td><td>血液を吸ってふくらみ、出血点を押さえる。トロンビン液をしみこませて使うこともある</td><td>ふくらむので、狭い場所での圧迫に注意</td></tr>
+      <tr><td><strong>コラーゲン(粉・綿)</strong></td><td>血小板をくっつけて集める(一次止血を助ける)</td><td>血小板が少ないと効きにくい。自己血回収装置で吸いこまない</td></tr>
+      <tr><td><strong>トロンビン</strong></td><td>フィブリノゲンを直接フィブリンに変える(二次止血の最後の段階)</td><td><u>血管の中に入れてはいけない</u>(全身で血が固まる)。局所に使う専用の薬</td></tr>
+      <tr><td><strong>フィブリン糊</strong></td><td>フィブリノゲンとトロンビンを混ぜて、出血点でフィブリンの膜を作る。血小板や凝固因子が少なくても固まる</td><td>ヒトの血漿から作る製剤なので、使う前に説明と記録が必要</td></tr>
+      <tr><td><strong>止血シート</strong>(フィブリノゲンとトロンビンを塗ったコラーゲンのシート)</td><td>濡れた面に貼り、数分押さえると密着してフィブリンの膜を作る</td><td>乾いたガーゼで押さえるとガーゼにくっつく。湿らせたガーゼで押さえる</td></tr>
+      <tr><td><strong>血管収縮薬の局注</strong></td><td>アドレナリンを薄めて注射し、細い血管を縮める</td><td>皮膚の切開や、粘膜の出血を減らす。心臓に持病のある人では量に注意</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout tip">
+    <strong>💡 心臓血管外科での使いどころ:</strong> 人工血管や吻合部の<strong>針穴からのにじみ</strong>は、プロタミンで凝固が戻ると多くは止まります。それでも続くときに、止血シートやフィブリン糊を当てて押さえます。噴くように出る穴は、局所止血剤では止まらないので、追加の縫合(プレジェット付き)で閉じます。
+  </div>
+</section>
+
+<section class="content reveal" id="systemic">
+  <h2>7. 全身の止血 ― 血が固まる力を戻す</h2>
+  <p>出血点を一つずつ閉じても、術野のあちこちからにじみ続けるときは、<strong>血が固まる力(凝固能)が落ちている</strong>と考えます。原因を調べて、足りないものを補います。</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>原因</th><th>調べる検査</th><th>対応</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ヘパリンが残っている</strong></td><td>ACT、APTT</td><td>プロタミンで中和する(ヘパリン 100 単位におよそ 1 mg)。投与中は血圧低下やアレルギー反応に注意</td></tr>
+      <tr><td><strong>血小板が少ない・働きが悪い</strong></td><td>血小板数(働きは数だけではわからない)</td><td>血小板輸血。抗血小板薬を飲んでいた人や、人工心肺のあとは数が足りていても働きが落ちている</td></tr>
+      <tr><td><strong>凝固因子が足りない</strong></td><td>PT-INR、APTT</td><td>新鮮凍結血漿(FFP)。ワルファリンを飲んでいた人はビタミン K やプロトロンビン複合体製剤</td></tr>
+      <tr><td><strong>フィブリノゲンが足りない</strong></td><td>フィブリノゲン値</td><td>クリオプレシピテートやフィブリノゲン製剤。大量出血では最初に足りなくなりやすい</td></tr>
+      <tr><td><strong>線溶が強すぎる</strong></td><td>Dダイマー、FDP</td><td>トラネキサム酸(抗線溶薬)</td></tr>
+      <tr><td><strong>抗凝固薬(DOAC など)の影響</strong></td><td>薬と最後に飲んだ時刻の確認</td><td>薬ごとの中和薬を考える(<a href="anticoagulant_management_v2.html">抗凝固薬の周術期管理</a>)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger">
+    <strong>⚠️ 致死的三徴(死の三徴):</strong> <strong>低体温・アシドーシス・凝固障害</strong>は、互いを悪くし合います。体が冷えると凝固因子と血小板が働かず、出血が増えてショックになるとアシドーシスが進み、さらに固まらなくなります。輸血や輸液は温めて入れ、体を冷やさないことも止血の一部です。低カルシウム血症(大量輸血で起こる)も加えて考えます。
+  </div>
+
+  <h3>ダメージコントロール手術</h3>
+  <p>重症外傷などで三徴がそろいかけているときは、手術を長引かせるほど悪くなります。<strong>出血と汚染だけを短時間で抑え</strong>(ガーゼのパッキングなど)、いったん手術を終えて集中治療室で体温・凝固・循環を立て直し、状態が戻ってから改めて本来の手術をします。</p>
+
+  <div class="callout">
+    <strong>📝 人工心肺のあとはなぜ止まりにくいか:</strong> ヘパリンを大量に使う、回路で血小板が傷む、輸液で血が薄まる、体温を下げる、と出血しやすい条件が重なるためです。プロタミンでヘパリンを中和し、ACT や血小板数、フィブリノゲン値を見ながら補います(<a href="cpb_basics_v2.html">人工心肺の基本</a>)。
+  </div>
+</section>
+
+<section class="content reveal" id="choose">
+  <h2>8. 場面ごとの選び方</h2>
+  <p>止血法を選ぶときに考えることは3つです。<strong>「どこから(血管か、面か)」「どのくらいの勢いで」「固まる力は保たれているか」</strong>。</p>
+
+  <div class="ix-wrap" id="hmpick">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">この出血には、どの方法を考えるか</div>
+    <div class="ix-sub">場面を選ぶと、考える方法と理由が出ます。色は 1 章の3つの役割(青 = 一時的止血、赤 = 永久的止血、緑 = 全身の止血)に対応しています。</div>
+    <div class="ix-controls col1" role="group" aria-label="出血の場面">
+      <button class="ix-btn active" type="button" data-p="ooze" aria-pressed="true">① 皮膚や脂肪を切ったところから、細かい血管がにじむ</button>
+      <button class="ix-btn" type="button" data-p="vessel" aria-pressed="false">② はがしている途中で、太さ 3 mm ほどの動脈が見えた</button>
+      <button class="ix-btn" type="button" data-p="needle" aria-pressed="false">③ 吻合したばかりの血管の針穴から、にじむように出る</button>
+      <button class="ix-btn" type="button" data-p="bone" aria-pressed="false">④ 胸骨を切った断面(骨髄)から出る</button>
+      <button class="ix-btn" type="button" data-p="spurt" aria-pressed="false">⑤ 太い動脈を傷つけて、噴き出している</button>
+      <button class="ix-btn" type="button" data-p="coag" aria-pressed="false">⑥ 手術の終わりに、術野のあちこちからにじんで止まらない</button>
+      <button class="ix-btn" type="button" data-p="limb" aria-pressed="false">⑦ 病院の外。手足のけがから、脈に合わせて噴き出す</button>
+    </div>
+    <div class="mt-verdict" id="hm-box"><div class="who" id="hm-who"></div><div id="hm-why" aria-live="polite"></div></div>
+    <div class="ix-note">※ 考え方をつかむための単純化した例です。実際は、部位、出血量、患者さんの状態、使える器械を合わせて決めます。</div>
+  </div>
+</section>
+
+<section class="content reveal" id="safety">
+  <h2>9. 安全のための注意</h2>
+  <div class="component-grid">
+    <div class="component-card">
+      <h4>対極板のやけど</h4>
+      <div class="role">モノポーラ電気メス</div>
+      <p>筋肉が多く平らな場所に、全面を密着させて貼ります。毛、傷あと、骨の出っぱり、金属(人工関節など)の上は避けます。体位を変えたら、はがれていないか確かめます。</p>
+    </div>
+    <div class="component-card">
+      <h4>熱の広がり</h4>
+      <div class="role">すべてのエネルギーデバイス</div>
+      <p>先端のまわり数 mm にも熱が伝わります。神経、腸管、尿管のすぐそばでは、出力を下げる、バイポーラにする、糸を使うなどを考えます。腸管の熱損傷は、数日たってから穴があくことがあります。</p>
+    </div>
+    <div class="component-card">
+      <h4>ペースメーカー・ICD</h4>
+      <div class="role">手術前に確認</div>
+      <p>モノポーラの電流は、誤作動や設定の変化を起こすことがあります。手術前に機器の設定を確かめ、必要なら設定を変えます。できるだけバイポーラを使い、対極板は電流が機器の近くを通らない位置に貼ります。</p>
+    </div>
+    <div class="component-card">
+      <h4>手術室の火災</h4>
+      <div class="role">酸素・燃えるもの・火種</div>
+      <p>濃い酸素、アルコールの消毒液、ドレープやガーゼに、電気メスの火花が加わると燃えます。消毒液は乾くまで待ち、顔や首の手術では酸素の濃さに気をつけます。</p>
+    </div>
+    <div class="component-card">
+      <h4>止血帯の時間</h4>
+      <div class="role">神経と筋肉の虚血</div>
+      <p>長くしめると、神経のまひや筋肉の傷みが起こります。開始時刻を記録し、時間がたったら術者に伝えます。ゆるめたあとは、たまっていた代謝物が体に戻ります。</p>
+    </div>
+    <div class="component-card">
+      <h4>局所止血剤の残しすぎ</h4>
+      <div class="role">異物・圧迫・感染</div>
+      <p>ふくらむ材料は、骨の孔や神経のそばで圧迫を起こします。骨蝋や止血材は異物なので、感染の足場にもなります。止まったら、必要な分だけを残します。</p>
+    </div>
+  </div>
+  <div class="callout tip">
+    <strong>💡 関連ページ:</strong> <a href="surgical_knots_v2.html">糸結びの基礎</a> ・ <a href="surgical_instruments_v2.html">手術器械</a> ・ <a href="anticoagulant_management_v2.html">抗凝固薬の周術期管理</a> ・ <a href="body_fluid_and_infusion_v2.html">体液の分布と輸液・輸血</a> ・ <a href="hit_syndrome_v2.html">HIT</a>
+  </div>
+</section>
+
+<section class="content reveal" id="quiz">
+  <h2>10. 理解度チェック(全9問)</h2>
+  <div class="quiz" id="quizContainer">
+    <div class="progress" id="progress">問題 1 / 9</div>
+    <div class="quiz-q" id="questionText"></div>
+    <div class="quiz-choices" id="choices"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <span class="progress" id="score">得点: 0 / 0</span>
+      <button class="btn" id="nextBtn" disabled>次へ →</button>
+    </div>
+    <div class="score-display" id="scoreDisplay">
+      <div>最終得点</div>
+      <div class="big" id="finalScore">0 / 9</div>
+      <div id="comment"></div>
+      <button class="btn" id="restartBtn" style="margin-top:1rem">もう一度</button>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="glossary">
+  <h2>11. 用語集</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>一次止血</td><td>血小板が傷口に集まって、栓(血小板血栓)を作ること</td></tr>
+      <tr><td>二次止血</td><td>凝固因子が働いてフィブリンができ、血小板の栓を補強すること</td></tr>
+      <tr><td>線溶</td><td>プラスミンがフィブリンを溶かして、血栓を片づけること</td></tr>
+      <tr><td>フィブリノゲン / フィブリン</td><td>フィブリノゲンは血漿のたんぱく質。トロンビンによってフィブリンの糸に変わる</td></tr>
+      <tr><td>一時的止血</td><td>圧迫や遮断で、出血を一時的に抑える方法</td></tr>
+      <tr><td>永久的止血</td><td>結紮、縫合、凝固などで、出血点を閉じる方法</td></tr>
+      <tr><td>結紮(けっさつ)</td><td>血管のまわりに糸をかけてしばること</td></tr>
+      <tr><td>刺通結紮(しつうけっさつ)</td><td>糸を血管の壁に通してからしばる方法。抜けにくい。貫通結紮とも</td></tr>
+      <tr><td>8の字縫合(Z縫合)</td><td>出血点のまわりを2回すくい、糸を交差させてしばる縫い方</td></tr>
+      <tr><td>プレジェット</td><td>糸と組織の間にはさむフェルトの小片。もろい壁が裂けるのを防ぐ</td></tr>
+      <tr><td>骨蝋(こつろう)</td><td>骨の断面に押しこんで出血を止める蝋。吸収されない</td></tr>
+      <tr><td>モノポーラ</td><td>ペン先から体を通って対極板へ電流を流す電気メス</td></tr>
+      <tr><td>バイポーラ</td><td>ピンセットの2本の先端の間だけに電流を流す電気メス</td></tr>
+      <tr><td>対極板</td><td>モノポーラの電流を体から回収する、広い面の電極</td></tr>
+      <tr><td>超音波凝固切開装置</td><td>刃の高速振動で組織を固めながら切る道具</td></tr>
+      <tr><td>ベッセルシーリング装置</td><td>血管をはさみ、圧と電流で壁どうしを溶かし合わせて閉じる道具</td></tr>
+      <tr><td>局所止血剤</td><td>出血している面に直接当てて、固まるのを助ける材料</td></tr>
+      <tr><td>止血帯(ターニケット)</td><td>手足を巻いてしめ、動脈の流れを止める道具</td></tr>
+      <tr><td>Pringle法</td><td>肝臓へ入る血管(肝動脈と門脈)をまとめて遮断する方法</td></tr>
+      <tr><td>プロタミン</td><td>ヘパリンと結びついて、その働きを打ち消す薬</td></tr>
+      <tr><td>トラネキサム酸</td><td>線溶を抑えて、血栓を溶けにくくする薬</td></tr>
+      <tr><td>ACT</td><td>活性化凝固時間。ヘパリンの効き具合を手術室ですばやく測る検査</td></tr>
+      <tr><td>致死的三徴</td><td>低体温・アシドーシス・凝固障害。互いを悪くし合う</td></tr>
+      <tr><td>ダメージコントロール手術</td><td>出血と汚染だけを短時間で抑え、全身状態を立て直してから本来の手術をする方針</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h4>Heart of Medicine — 医学生のための心臓血管外科</h4>
+    <div class="footer-links">
+      <a href="index_v2.html">トップ(v2)</a>
+      <a href="surgical_knots_v2.html">関連:糸結びの基礎</a>
+      <a href="https://github.com/NTATH-git/medical-student-study">GitHub</a>
+    </div>
+    <p style="font-size:.85rem;opacity:.7;max-width:680px;margin:1rem auto 0">本サイトの内容は学習目的の参考資料です。実際の診療判断には必ず最新ガイドラインおよび専門医の指導に従ってください。</p>
+    <div class="copyright">© 2026 Heart of Medicine</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る">↑</button>
+
+<label for="menuToggle" class="drawer-backdrop" aria-hidden="true"></label>
+<aside class="drawer" id="drawer" aria-label="全ページメニュー">
+  <div class="drawer-head">
+    <label for="menuToggle" class="drawer-close" role="button" tabindex="0" aria-label="閉じる">×</label>
+    <h3>📚 全ページメニュー</h3>
+  </div>
+  <div class="drawer-search">
+    <input type="search" id="drawerSearch" placeholder="🔍 ページ名で絞り込み..." aria-label="ドロワー内検索" autocomplete="off">
+  </div>
+  <div class="drawer-content">
+    <div class="drawer-section">
+      <h4>🏠 ホーム</h4>
+      <ul><li><a href="index_v2.html">目次トップ</a></li><li><a href="topics_v2.html" class="weekly-link">📑 今週のトピックス一覧</a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫀 心血管総論</h4>
+      <ul>
+        <li><a href="cardiovascular_surgery_intro_v2.html">心血管外科 総論</a></li>
+        <li><a href="cardiovascular_pressures_v2.html">心血管の圧</a></li>
+        <li><a href="infection_control_v2.html">感染制御の総論</a></li>
+        <li><a href="fr_vs_gauge_v2.html">Fr とゲージの違い</a></li>
+        <li><a href="inhaled_no_v2.html">吸入NO(iNO)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🪡 心臓手術手技</h4>
+      <ul>
+        <li><a href="avr_open_procedure_v2.html">正中切開 AVR の手順</a></li>
+        <li><a href="total_arch_replacement_v2.html">弓部置換術の流れ</a></li>
+        <li><a href="brain_isolation_technique_v2.html">弓部置換 + Brain Isolation</a></li>
+        <li><a href="selective_cerebral_perfusion_v2.html">選択的脳灌流(SACP)</a></li>
+        <li><a href="surgical_knots_v2.html">糸結びの基礎</a></li>
+        <li><a href="hemostasis_methods_v2.html">止血の方法(外科総論)</a></li>
+        <li><a href="surgical_instruments_v2.html">手術器械(心血管外科)</a></li>
+        <li><a href="gowning_technique_v2.html">ガウンテクニック</a></li>
+        <li><a href="clinical_intro_operating_room_skills_v2.html">臨床入門 手術室手技</a></li>
+        <li><a href="clinical_intro_suturing_skills_v2.html">臨床入門 外科手技(縫合)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫶 補助循環(MCS)</h4>
+      <ul>
+        <li><a href="iabp_v2.html">IABP</a></li>
+        <li><a href="va_ecmo_v2.html">VA-ECMO</a></li>
+        <li><a href="vv_ecmo_v2.html">VV-ECMO</a></li>
+        <li><a href="impella_v2.html">Impella</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>⚙️ 体外循環・心筋保護</h4>
+      <ul>
+        <li><a href="cpb_basics_v2.html">人工心肺(CPB)</a></li>
+        <li><a href="myocardial_protection_v2.html">心筋保護</a></li>
+        <li><a href="cpb_simulator_v2.html">CPBシミュレータ</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🩺 血管外科</h4>
+      <ul>
+        <li><a href="evar_endoleak_v2.html">EVAR エンドリーク</a></li>
+        <li><a href="evar_stentgraft_v2.html">EVAR(ステントグラフト・患者さん向け)</a></li>
+        <li><a href="varicose_veins_v2.html">下肢静脈瘤(患者さん向け)</a></li>
+        <li><a href="mesenteric_iliac_collateral_v2.html">腸間膜・腸骨 血流</a></li>
+        <li><a href="spinal_cord_ischemia_v2.html">対麻痺メカニズム</a></li>
+        <li><a href="csf_drainage_v2.html">CSFドレナージ</a></li>
+        <li><a href="marfan_syndrome_v2.html">Marfan症候群</a></li>
+        <li><a href="loeys_dietz_syndrome_v2.html">Loeys-Dietz症候群</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>💊 周術期管理</h4>
+      <ul>
+        <li><a href="cv_catheter_removal_v2.html">CVカテーテル抜去</a></li>
+        <li><a href="drain_removal_v2.html">ドレーン抜去</a></li>
+        <li><a href="npwt_basics_v2.html">NPWT(陰圧療法)</a></li>
+        <li><a href="hit_syndrome_v2.html">HIT</a></li>
+        <li><a href="anticoagulant_management_v2.html">抗凝固薬 周術期管理</a></li>
+        <li><a href="body_fluid_and_infusion_v2.html">体液の分布と輸液・輸血</a></li>
+        <li><a href="minitrach_vs_tracheostomy_v2.html">ミニトラックと気管切開</a></li>
+        <li><a href="antibiotic_dosing_renal_failure_v2.html">腎機能と抗生剤</a></li>
+        <li><a href="contrast_nephropathy_v2.html">造影剤腎症</a></li>
+        <li><a href="hemodialysis_basics_v2.html">血液透析</a></li>
+        <li><a href="dialysis_shunt_surgery_v2.html">内シャント手術(AVF/AVG)</a></li>
+        <li><a href="chylothorax_v2.html">乳び胸</a></li>
+        <li><a href="radiation_protection_v2.html">放射線防御</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>📚 リファレンス</h4>
+      <ul>
+        <li><a href="body_negative_pressure_v2.html">陰圧の生理</a></li>
+        <li><a href="cvs_glossary_v2.html">用語集</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<script>
+const _siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  if(_siteHeader) _siteHeader.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+const _io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      _io.unobserve(e.target);
+    }
+  });
+}, {threshold:.08, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => _io.observe(el));
+
+const _btt = document.getElementById('backToTop');
+if(_btt){
+  _btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  window.addEventListener('scroll', () => _btt.classList.toggle('show', window.scrollY > 600), {passive:true});
+}
+
+const _curP = (location.pathname.split('/').pop() || 'index.html');
+document.querySelectorAll('.drawer-content a').forEach(a => { if(a.getAttribute('href')===_curP) a.classList.add('current'); });
+
+const _ds = document.getElementById('drawerSearch');
+if(_ds){
+  _ds.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.drawer-section').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('a').forEach(a => { const m = q==='' || a.textContent.toLowerCase().includes(q); a.classList.toggle('hidden', !m); if(m) vis++; });
+      sec.classList.toggle('empty', q!=='' && vis===0);
+    });
+  });
+}
+
+document.querySelectorAll('.drawer-content a').forEach(a => {
+  a.addEventListener('click', () => { const t = document.getElementById('menuToggle'); if(t) t.checked = false; });
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const t = document.getElementById('menuToggle'); if(t) t.checked = false; } });
+</script>
+
+
+<script>
+  const questions = [{"q": "一次止血の主役はどれか。", "choices": ["フィブリン", "血小板", "プラスミン", "赤血球"], "correct": 1, "explain": "一次止血では、血小板が傷口のコラーゲンにくっつき、集まって栓を作ります。この栓を、二次止血でできるフィブリンが補強します。"}, {"q": "大きな出血を見たとき、最初にすることはどれか。", "choices": ["見えなくても出血している方向を鉗子ではさむ", "指やガーゼで直接押さえる", "すぐに局所止血剤を振りかける", "電気メスの出力を最大にして焼く"], "correct": 1, "explain": "まず直接押さえて出血を抑えます。見えないまま鉗子ではさむと、穴を広げたり、まわりの神経や血管を傷つけたりします。押さえている間に人・吸引・視野・輸血を整えます。"}, {"q": "太い血管や、切り株が短い血管で、糸が抜けないようにする結紮の方法はどれか。", "choices": ["単純結紮", "刺通結紮", "連続縫合", "皮下縫合"], "correct": 1, "explain": "刺通結紮(貫通結紮)は、糸を血管の壁に通してからしばるので、血圧で糸が抜けにくくなります。手前に普通の結紮を置き、その先に刺通結紮をかけることが多くあります。"}, {"q": "モノポーラの電気メスを使うときに、患者さんの体に貼る必要があるのはどれか。", "choices": ["心電図の電極だけ", "対極板", "止血シート", "何もいらない"], "correct": 1, "explain": "モノポーラでは、電流がペン先から体の中を通って対極板へ流れます。対極板は広い面で電流を回収するので熱くなりません。はがれかけて接触面が狭くなると、やけどの原因になります。"}, {"q": "ペースメーカーが入っている患者さんで、できるだけ選びたい電気メスはどれか。", "choices": ["モノポーラの切開モード", "モノポーラの凝固モード", "バイポーラ", "どれでも同じ"], "correct": 2, "explain": "バイポーラは電流がピンセットの2本の先端の間だけを流れるので、体の中を広く流れるモノポーラより機器への影響が少なくなります。手術前に機器の設定を確かめることも必要です。"}, {"q": "胸骨を切った断面(骨髄)からの出血に使うものはどれか。", "choices": ["骨蝋", "トロンビンの静脈注射", "止血帯", "刺通結紮"], "correct": 0, "explain": "骨髄からの出血は糸ではしばれないので、骨蝋を押しこんで穴をふさぎます。骨蝋は吸収されない異物なので、感染や骨の癒合への影響を考えて最小限にします。"}, {"q": "局所止血剤のトロンビンについて正しいのはどれか。", "choices": ["静脈から注射すると全身の止血に効く", "血管の中に入れてはいけない", "血小板を増やす薬である", "ヘパリンを中和する"], "correct": 1, "explain": "トロンビンはフィブリノゲンをフィブリンに変えて血を固めます。血管の中に入ると全身で血が固まり危険なので、出血している面に局所で使う専用の薬です。"}, {"q": "心臓手術の終わりに、術野のあちこちからにじんで止まらない。ACT が延びている。まず考える対応はどれか。", "choices": ["プロタミンでヘパリンを中和する", "トラネキサム酸だけを追加する", "すべての針穴に追加の縫合をかける", "電気メスで術野全体を焼く"], "correct": 0, "explain": "あちこちからのにじみは固まる力が落ちているサインです。ACT が延びていればヘパリンが残っているので、プロタミンで中和します。そのうえで血小板数やフィブリノゲンを見て、足りないものを補います。"}, {"q": "「致死的三徴」に含まれないものはどれか。", "choices": ["低体温", "アシドーシス", "凝固障害", "高血圧"], "correct": 3, "explain": "致死的三徴は低体温・アシドーシス・凝固障害です。互いを悪くし合うので、輸液や輸血を温める、体を冷やさない、ショックを早く直すことが止血の一部になります。"}];
+  let idx=0,score=0,answered=false;
+  const qText=document.getElementById('questionText'),choicesEl=document.getElementById('choices'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),progress=document.getElementById('progress'),scoreEl=document.getElementById('score'),scoreDisplay=document.getElementById('scoreDisplay'),finalScore=document.getElementById('finalScore'),comment=document.getElementById('comment'),restartBtn=document.getElementById('restartBtn');
+  function renderQ(){answered=false;const q=questions[idx];progress.textContent=`問題 ${idx+1} / ${questions.length}`;qText.textContent=q.q;choicesEl.innerHTML='';feedback.classList.remove('show','ok','ng');nextBtn.disabled=true;q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='quiz-choice';b.textContent=`${String.fromCharCode(65+i)}. ${c}`;b.addEventListener('click',()=>selectAnswer(i,b));choicesEl.appendChild(b)})}
+  function selectAnswer(i,btn){if(answered)return;answered=true;const q=questions[idx];const all=choicesEl.querySelectorAll('.quiz-choice');all.forEach(b=>b.disabled=true);if(i===q.correct){btn.classList.add('correct');feedback.className='quiz-feedback show ok';feedback.innerHTML=`<strong>⭕ 正解!</strong> ${q.explain}`;score++}else{btn.classList.add('wrong');all[q.correct].classList.add('correct');feedback.className='quiz-feedback show ng';feedback.innerHTML=`<strong>❌ 不正解。</strong> 正解は <strong>${String.fromCharCode(65+q.correct)}</strong>。 ${q.explain}`}scoreEl.textContent=`得点: ${score} / ${idx+1}`;nextBtn.disabled=false;nextBtn.textContent=idx===questions.length-1?'結果を見る':'次へ →'}
+  nextBtn.addEventListener('click',()=>{if(idx===questions.length-1)showResult();else{idx++;renderQ()}});
+  function showResult(){document.getElementById('questionText').style.display='none';choicesEl.style.display='none';feedback.style.display='none';nextBtn.style.display='none';progress.style.display='none';scoreEl.style.display='none';finalScore.textContent=`${score} / ${questions.length}`;const pct=score/questions.length;comment.textContent=pct===1?'🏆 満点!':pct>=.75?'👏 素晴らしい!':pct>=.5?'💪 良いペース':'📚 復習しましょう';scoreDisplay.classList.add('show')}
+  restartBtn.addEventListener('click',()=>{idx=0;score=0;['questionText','choices','feedback','nextBtn','progress','score'].forEach(id=>document.getElementById(id).style.display='');scoreEl.textContent='得点: 0 / 0';scoreDisplay.classList.remove('show');renderQ()});
+  renderQ();
+</script>
+
+
+<script>
+(function(){
+  if(document.querySelector('.topbar-actions')) return;
+  if(!document.getElementById('menuToggle')) return;
+  var wrap=document.createElement('div');
+  wrap.className='topbar-actions';
+  var mb=document.createElement('label');
+  mb.setAttribute('for','menuToggle');
+  mb.className='topbar-btn topbar-menu';
+  mb.innerHTML='<span class="tb-icon">📚</span><span class="tb-text">メニュー</span>';
+  mb.setAttribute('aria-label','ページメニュー');
+  mb.setAttribute('role','button');
+  mb.setAttribute('tabindex','0');
+  wrap.appendChild(mb);
+  document.body.appendChild(wrap);
+})();
+</script>
+
+<script>
+/* === Interactive widgets (hemostasis page) === */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function press(btns, cur){ for(var i=0;i<btns.length;i++){ var on=btns[i]===cur; btns[i].classList.toggle('active',on); btns[i].setAttribute('aria-pressed', on?'true':'false'); } }
+  function show(el,on){ if(el) el.style.display=on?'':'none'; }
+
+  /* ---- A: physiology stepper ---- */
+  (function(){
+    var box=$('hmphys'); if(!box) return;
+    var S=[
+      {r:['—','0 秒','—','—'],
+       d:'<b>傷ついた直後:</b> 血管の壁が破れると、壁の下にあるコラーゲンが血液に触れます。これが止血のしくみが動き出すスイッチです。この時点では、血は勢いよく外へ出ていきます。'},
+      {r:['血管の平滑筋','数秒〜数分','—','アドレナリンの局注はこの反応を借りる'],
+       d:'<b>血管が縮む:</b> 傷ついた血管はすぐに縮み、流れこむ血液を減らします。ただし数分しか続かないので、これだけでは止まりません。'},
+      {r:['血小板','数分','血小板数','抗血小板薬(アスピリンなど)が弱める'],
+       d:'<b>一次止血:</b> 血小板が、むき出しになったコラーゲンにくっつき(粘着)、仲間を呼んで集まり(凝集)、穴をふさぐ栓を作ります。この栓はまだもろく、血圧で崩れやすい状態です。'},
+      {r:['凝固因子 → トロンビン → フィブリン','数分〜','PT-INR・APTT・ACT・フィブリノゲン','ワルファリン・ヘパリン・DOAC が弱める'],
+       d:'<b>二次止血:</b> 凝固因子が次々に働いてトロンビンができ、トロンビンがフィブリノゲンをフィブリンの糸に変えます。フィブリンの網が血小板の栓を補強し、赤血球も取りこんで、しっかりした血栓になります。'},
+      {r:['プラスミン','数日','Dダイマー・FDP','トラネキサム酸が抑える'],
+       d:'<b>線溶:</b> 血管の壁が治ってくると、プラスミンがフィブリンを溶かして血栓を片づけます。手術中にこの働きが強すぎると、いったんできた血栓が溶けて出血が続きます。'}
+    ];
+    var btns=box.querySelectorAll('[data-s]'), dots=box.querySelectorAll('.ix-step-dot');
+    function set(k){
+      show($('hp-wall-n'),k!==1&&k!==2); show($('hp-wall-c'),k===1||k===2);
+      show($('hp-col'),k<=2);
+      show($('hp-leak'),k===0); show($('hp-leak-s'),k===1);
+      show($('hp-plt'),k===2||k===3); show($('hp-fib'),k===3); show($('hp-lys'),k===4);
+      for(var i=0;i<5;i++){ show($('hp-l'+i),i===k); }
+      show($('hp-c0'),k===0); show($('hp-c2'),k===2); show($('hp-c3'),k===3); show($('hp-c4'),k===4);
+      for(var j=0;j<4;j++){ $('hp-r'+(j+1)).textContent=S[k].r[j]; }
+      $('hp-note').innerHTML=S[k].d;
+      for(var m=0;m<dots.length;m++){ dots[m].classList.toggle('done',m<k); dots[m].classList.toggle('cur',m===k); }
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(+this.getAttribute('data-s')); }); }
+    set(0);
+  })();
+
+  /* ---- B: electrosurgery current path ---- */
+  (function(){
+    var box=$('hmesu'); if(!box) return;
+    var E={
+      mono:{r:['先端 → 体の中 → 対極板','必要','受けやすい','皮膚・脂肪の切開、広い面の凝固'],
+        d:'<b>モノポーラ:</b> 電流はペン先から体の中を通って対極板へ流れ、本体へ戻ります。ペン先は細いので電流が集まって熱くなり、組織を切ったり固めたりできます。対極板は面が広いので電流が散らばり、熱くなりません。'},
+      bi:{r:['2本の先端の間だけ','いらない','受けにくい','神経や脳のそば、細い血管、ペースメーカーのある人'],
+        d:'<b>バイポーラ:</b> ピンセットの2本の先端の間だけに電流が流れます。はさんだ組織だけが固まるので、まわりへの熱の広がりが少なく、対極板もいりません。そのかわり、切ることには向きません。'},
+      peel:{r:['先端 → 体の中 → 狭い接触面','接している面が狭い','受けやすい','—(貼り直す)'],
+        d:'<b>対極板がはがれかけると:</b> 接している面が狭くなり、そこに電流が集まって、対極板の下がやけどになります。体位を変えたあとや、消毒液・汗で濡れたときに起こりやすくなります。多くの装置は接触の悪さを検知して警報を出しますが、貼る場所と密着の確認が基本です。'}
+    };
+    var btns=box.querySelectorAll('[data-e]');
+    function set(k){
+      show($('he-pen'),k!=='bi'); show($('he-bip'),k==='bi');
+      show($('he-pad'),k==='mono'); show($('he-padpeel'),k==='peel');
+      show($('he-fl-mono'),k==='mono'); show($('he-fl-peel'),k==='peel'); show($('he-fl-bi'),k==='bi');
+      show($('he-lab-mono'),k==='mono'); show($('he-lab-bi'),k==='bi'); show($('he-lab-peel'),k==='peel');
+      for(var j=0;j<4;j++){ $('he-r'+(j+1)).textContent=E[k].r[j]; }
+      $('he-note').innerHTML=E[k].d;
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-e')); }); }
+    set('mono');
+  })();
+
+  /* ---- C: which method ---- */
+  (function(){
+    var box=$('hmpick'); if(!box) return;
+    var T='#1565c0', P='#c62828', G='#2e7d32';
+    var M={
+      ooze:{who:'→ 押さえる + 電気メスで凝固', col:P,
+        why:'細い血管からのにじみは、ガーゼで押さえて出血点を見つけ、電気メスで一点ずつ固めます。広い面を焼きすぎると、組織が傷んで傷の治りが悪くなるので、出血点をねらって短く使います。'},
+      vessel:{who:'→ 切る前に結紮・クリップ(またはシーリング装置)', col:P,
+        why:'見えている血管は、切る前に閉じておくのが基本です。糸で結紮するか、クリップをかけるか、太さが機種の範囲内ならシーリング装置で閉じてから切ります。3 mm の動脈は、モノポーラの凝固だけでは確実に止まりません。'},
+      needle:{who:'→ まず押さえる。続けば局所止血剤、それでもなら追加の縫合', col:T,
+        why:'針穴からのにじみは、ヘパリンを中和したあと、しばらく押さえるだけで止まることが多い出血です。続くときは止血シートやフィブリン糊を当てて押さえます。噴くように出る穴は、プレジェット付きの縫合で閉じます。むやみに針を足すと、新しい針穴が増えます。'},
+      bone:{who:'→ 骨蝋(少量)、骨膜は電気メス', col:P,
+        why:'骨の断面(骨髄)からの出血は、糸ではしばれません。骨蝋を薄く押しこんで穴をふさぎ、骨の表面(骨膜)の血管は電気メスで固めます。骨蝋は吸収されない異物なので、骨の癒合や感染への影響を考えて最小限にします。'},
+      spurt:{who:'→ 指で直接押さえる → 準備を整えて → 遮断して縫う', col:T,
+        why:'まず指で穴を押さえます。見えないまま鉗子ではさむと、穴を広げたり、まわりの神経や静脈を傷つけたりします。押さえている間に、人を呼び、吸引を2本にし、輸血を準備し、出血点の手前と奥の血管を確保します。遮断して視野を作ってから、縫って閉じます。'},
+      coag:{who:'→ 全身の止血:固まる力を戻す', col:G,
+        why:'あちこちからにじむのは、出血点の問題ではなく、固まる力が落ちているサインです。ACT、血小板数、PT-INR、フィブリノゲンを調べ、ヘパリンが残っていればプロタミン、足りないものは血小板・FFP・フィブリノゲンで補います。体温を戻し、アシドーシスと低カルシウムも直します。'},
+      limb:{who:'→ 強く直接押さえる。止まらなければ止血帯', col:T,
+        why:'まず傷を強く直接押さえます。それでも止まらない手足の大出血には、傷より心臓に近い側に止血帯を巻き、出血が止まるまでしめます。巻いた時刻を記録して、そのまま病院へ運びます。'}
+    };
+    var btns=box.querySelectorAll('[data-p]');
+    function set(k){
+      var p=M[k]; $('hm-who').textContent=p.who; $('hm-who').style.color=p.col; $('hm-box').style.borderColor=p.col; $('hm-why').innerHTML=p.why;
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-p')); }); }
+    set('ooze');
+  })();
+})();
+</script>
+
+</body>
+</html>
