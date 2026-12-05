@@ -252,6 +252,26 @@
   }
   /* keep the scroll cue below the hero text */
   .hero{padding-bottom:6.5rem}
+  /* fit-figures: on phones show the whole diagram; tap to enlarge */
+  .fz-hint{display:none}
+  @media (max-width:600px){
+    .diagram-wrap,.diagram,.temp-timeline-wrap,.ix-svg-frame.scroll{overflow-x:visible!important}
+    .diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg{min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important}
+    .diagram-wrap::after{content:none!important}
+    .diagram-wrap,.diagram,.temp-timeline-wrap{padding:.5rem!important}.ix-svg-frame.scroll{padding:.2rem!important}
+    .fz-hint{display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+    .fz-tap{cursor:zoom-in}
+  }
+  .fz-ov{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
+  .fz-bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#0b2545;color:#fff;font-size:.85rem}
+  .fz-bar span{flex:1;font-size:.75rem;line-height:1.35;text-align:center}
+  .fz-bar button{white-space:nowrap;flex:none;font:inherit;font-weight:700;border:0;border-radius:8px;padding:.5rem .9rem;background:#fff;color:#0b2545;min-height:40px}
+  .fz-bar .fz-close{background:#c62828;color:#fff}
+  .fz-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.6rem;display:flex;align-items:center}
+  .fz-body.fit{align-items:center}
+  .fz-body svg{flex:none;display:block;height:auto!important;min-width:0!important;max-width:none!important;margin:auto}
+  .fz-body.fit svg{width:100%!important}
+  .fz-body.big svg{width:220%!important}
 </style>
 </head>
 <body>
@@ -890,5 +910,37 @@ const btt = document.getElementById('backToTop');
 })();
 </script>
 
+<script>
+/* fit-figures: tap a diagram on a phone to view it enlarged */
+(function(){
+  var mq=window.matchMedia('(max-width:600px)');
+  var sel='.diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg';
+  var svgs=document.querySelectorAll(sel);
+  for(var i=0;i<svgs.length;i++){(function(svg){
+    var box=svg.parentElement; if(box.querySelector(':scope > .fz-hint')) return;
+    var h=document.createElement('span'); h.className='fz-hint'; h.textContent='🔍 図をタップすると拡大できます';
+    svg.parentNode.insertBefore(h,svg.nextSibling); svg.classList.add('fz-tap');
+    svg.addEventListener('click',function(e){
+      if(!mq.matches) return;
+      if(e.target.closest && e.target.closest('a,button,input,[data-s],[data-e],[data-p],[onclick]')) return;
+      if(getComputedStyle(e.target).cursor==='pointer') return;
+      open(svg);
+    });
+  })(svgs[i]);}
+  function open(svg){
+    var ph=document.createComment('fz'); svg.parentNode.insertBefore(ph,svg);
+    var ov=document.createElement('div'); ov.className='fz-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','拡大した図');
+    ov.innerHTML='<div class="fz-bar"><button type="button" class="fz-zoom">全体を表示</button><span>指でずらして見られます。横向きにすると見やすくなります</span><button type="button" class="fz-close">閉じる ✕</button></div><div class="fz-body big"></div>';
+    var body=ov.querySelector('.fz-body'); body.appendChild(svg);
+    document.body.appendChild(ov); var ofl=document.body.style.overflow; document.body.style.overflow='hidden';
+    var zb=ov.querySelector('.fz-zoom');
+    zb.onclick=function(){var big=body.classList.toggle('big'); body.classList.toggle('fit',!big); zb.textContent=big?'全体を表示':'拡大';};
+    function close(){ ph.parentNode.insertBefore(svg,ph); ph.remove(); ov.remove(); document.body.style.overflow=ofl; document.removeEventListener('keydown',esc); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    ov.querySelector('.fz-close').onclick=close; document.addEventListener('keydown',esc);
+    ov.querySelector('.fz-close').focus();
+  }
+})();
+</script>
 </body>
 </html>
