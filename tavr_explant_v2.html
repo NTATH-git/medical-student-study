@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAVI 弁の摘出 ― 外科的 explant ― 医学生のために (v2)</title>
+<meta name="description" content="だめになった TAVI 弁を外科的に取り出す手術(explant)を、弁の種類の違い、術前評価、手順、枠の縮め方、基部の修復、再 TAVI との選び方に分けて、図と動かせる図で整理する">
+<style>
+  :root{
+    --navy:#0b2545;--navy-light:#13315c;--navy-dark:#06182f;
+    --accent:#c62828;--accent-light:#ef5350;--accent-dark:#8e0000;
+    --bg:#f7f8fa;--bg-alt:#eef2f7;--card:#fff;
+    --text:#1a1a1a;--text-light:#3a4150;--muted:#5a6473;--border:#e1e5ea;
+    --success:#2e7d32;--warn:#ef6c00;--danger:#c62828;
+    --shadow-sm:0 2px 8px rgba(11,37,69,.06);
+    --shadow:0 4px 16px rgba(11,37,69,.10);
+    --shadow-lg:0 12px 32px rgba(11,37,69,.18);
+    --shadow-xl:0 20px 48px rgba(11,37,69,.25);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(11,37,69,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:padding .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);padding:.9rem 1.2rem}
+  .site-header.scrolled{padding:.5rem 1.2rem;background:rgba(11,37,69,.96);box-shadow:0 2px 16px rgba(0,0,0,.18)}
+  .site-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .site-logo{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem;transition:font-size .3s var(--ease);line-height:1.3}
+  .site-logo .logo-icon{font-size:1.3rem;line-height:1}
+  .site-logo .logo-text{letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+  .site-header.scrolled .site-logo{font-size:.88rem}
+  .site-nav{display:none;gap:.3rem;align-items:center}
+  @media (min-width:880px){.site-nav{display:flex}}
+  .site-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.83rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s var(--ease);font-weight:500}
+  .site-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  .site-nav a.cta{background:var(--accent);color:#fff}
+  .site-nav a.cta:hover{background:var(--accent-light);box-shadow:0 4px 12px rgba(198,40,40,.4)}
+  .menu-btn{background:rgba(255,255,255,.15);color:#fff;border:none;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .2s;font-family:inherit;line-height:1}
+  .menu-btn:hover{background:rgba(255,255,255,.25)}
+  .hero{position:relative;min-height:72vh;min-height:72dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;padding:7rem 1.2rem 5rem;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 35%,var(--navy-light) 70%,#1a3a6b 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) 1px, transparent 0),radial-gradient(circle at 1px 1px, rgba(239,83,80,.10) 1px, transparent 0);background-size:36px 36px,72px 72px;background-position:0 0,18px 18px;opacity:.45;pointer-events:none}
+  .hero::after{content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:linear-gradient(135deg,transparent 0%,rgba(198,40,40,.18) 50%,transparent 100%);transform:rotate(-12deg);pointer-events:none}
+  .hero-bg-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.10;pointer-events:none;mix-blend-mode:screen}
+  .hero-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;text-align:center;animation:heroIn 1s var(--ease-out) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.22);margin-bottom:1.3rem;font-weight:500}
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-light);box-shadow:0 0 12px var(--accent-light);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+  .hero h1{font-size:clamp(1.6rem,5vw,3rem);font-weight:700;letter-spacing:.02em;margin-bottom:1rem;line-height:1.32;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--accent-light),#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero .lead{font-size:clamp(.92rem,2.2vw,1.1rem);opacity:.94;max-width:680px;margin:0 auto 1.6rem;line-height:1.85;font-weight:400}
+  .hero-meta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .hero-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;padding:.35rem .85rem;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;backdrop-filter:blur(4px)}
+  .hero-chip strong{font-weight:700;color:#ffcdd2}
+  .scroll-indicator{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.7rem;letter-spacing:.25em;text-align:center;animation:fadeIn 1.5s ease 1s both;text-decoration:none}
+  .scroll-indicator .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:13px;margin:0 auto .5rem;position:relative}
+  .scroll-indicator .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:#fff;border-radius:2px;animation:scrollDot 1.8s ease-in-out infinite}
+  @keyframes scrollDot{0%{opacity:1;transform:translate(-50%,0)}80%{opacity:0;transform:translate(-50%,12px)}100%{opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .section-nav{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow-sm)}
+  .section-nav-inner{display:flex;gap:.2rem;padding:.5rem .8rem;min-width:max-content;max-width:1200px;margin:0 auto}
+  .section-nav a{color:var(--text-light);text-decoration:none;font-size:.82rem;padding:.5rem .9rem;border-radius:6px;white-space:nowrap;transition:all .15s var(--ease);font-weight:500}
+  .section-nav a:hover{background:#fff0f0;color:var(--accent)}
+  .section-nav a.home{background:var(--navy);color:#fff}
+  .section-nav a.home:hover{background:var(--navy-light);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:2rem 1.2rem 3rem}
+  section.content{background:#fff;border-radius:14px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);border:1px solid transparent;transition:box-shadow .3s var(--ease)}
+  section.content:hover{box-shadow:var(--shadow-lg)}
+  section.content h2{color:var(--navy);font-size:clamp(1.2rem,3.5vw,1.55rem);font-weight:700;padding:0;margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem;border:none}
+  section.content h2::before{content:"";display:inline-block;width:6px;height:1.6em;background:linear-gradient(180deg,var(--accent),var(--accent-light));border-radius:3px;flex-shrink:0}
+  section.content h3{color:var(--navy-light);font-size:1.05rem;margin:1.4rem 0 .7rem;font-weight:700}
+  section.content p,section.content li{font-size:.95rem;line-height:1.85}
+  section.content ul,section.content ol{padding-left:1.4rem;margin:.6rem 0}
+  section.content a{color:var(--accent)}
+  .disclaimer{background:linear-gradient(135deg,#fff8e1,#ffe082);border-left:5px solid var(--warn);padding:1rem 1.2rem;margin-bottom:1.5rem;border-radius:10px;font-size:.88rem;display:flex;gap:.7rem;align-items:flex-start;box-shadow:var(--shadow-sm)}
+  .disclaimer-icon{font-size:1.5rem;flex-shrink:0;line-height:1.2}
+  .disclaimer-text{color:#5a3000;flex:1}
+  .disclaimer-text strong{color:var(--navy);display:block;margin-bottom:.25rem;font-size:.95rem}
+  .disclaimer-text u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .callout{background:#fff8e1;border-left:4px solid var(--warn);padding:.85rem 1.1rem;border-radius:8px;margin:.9rem 0;font-size:.88rem}
+  .callout.tip{background:#e3f2fd;border-left-color:#1976d2}
+  .callout.danger{background:#ffebee;border-left-color:var(--danger)}
+  .callout.evidence{background:#e8f5e9;border-left-color:var(--success)}
+  .callout strong{color:var(--navy)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);margin:.8rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+  th,td{padding:.75rem .7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfd}
+  .component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+  .component-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .component-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .component-card h4{color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+  .component-card .role{font-size:.76rem;color:var(--accent);margin-bottom:.3rem;font-weight:600}
+  .component-card p{font-size:.85rem}
+  .diagram-wrap{background:#fafbfd;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid var(--border);margin:1.2rem 0}
+  .diagram-wrap svg{max-width:100%;height:auto}
+  .diagram-caption{font-size:.83rem;color:var(--text);margin-top:.7rem;text-align:left;line-height:1.7}
+  .num-highlight{display:inline-block;background:var(--accent);color:#fff;padding:.1rem .5rem;border-radius:5px;font-weight:700;font-size:.95rem}
+  .key-box{background:linear-gradient(135deg,#fff5f5,#ffebee);border:2px solid var(--accent);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0;color:var(--navy);font-weight:600;font-size:1.02rem;text-align:center;box-shadow:var(--shadow)}
+  .vs-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.vs-grid{grid-template-columns:1fr 1fr}}
+  .vs-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .vs-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .vs-card.left{border-color:#1976d2}
+  .vs-card.right{border-color:var(--accent)}
+  .vs-card h4{font-size:1rem;margin-bottom:.5rem}
+  .vs-card.left h4{color:#1976d2}
+  .vs-card.right h4{color:var(--accent)}
+  .vs-card ul{padding-left:1.3rem;font-size:.88rem}
+  .vs-card li{margin-bottom:.25rem;line-height:1.65}
+  .strategy-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.strategy-grid{grid-template-columns:repeat(3,1fr)}}
+  .strategy-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .strategy-card.s1{border-color:#1976d2}
+  .strategy-card.s2{border-color:var(--warn)}
+  .strategy-card.s3{border-color:var(--success)}
+  .strategy-card h4{font-size:.98rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .strategy-card.s1 h4{color:#1976d2}
+  .strategy-card.s2 h4{color:var(--warn)}
+  .strategy-card.s3 h4{color:var(--success)}
+  .strategy-card h4 small{font-size:.78rem;font-weight:500;color:var(--muted)}
+  .strategy-card p,.strategy-card li{font-size:.85rem;line-height:1.7}
+  .strategy-card ul{padding-left:1.2rem;margin:.3rem 0}
+  .badge{display:inline-block;font-size:.7rem;padding:.12rem .5rem;border-radius:99px;background:#eef2f7;color:var(--navy);font-weight:600;margin-right:.3rem;margin-bottom:.2rem}
+  .badge.acp{background:#e8f5e9;color:var(--success)}
+  .badge.dhca{background:#e3f2fd;color:#1976d2}
+  .badge.rcp{background:#fff3e0;color:var(--warn)}
+  .quiz{background:#f5f8fc;border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+  .quiz-q{font-weight:600;margin-bottom:.9rem;color:var(--navy);font-size:1rem}
+  .quiz-choices{display:grid;gap:.55rem}
+  .quiz-choice{background:#fff;border:2px solid var(--border);border-radius:10px;padding:.8rem 1rem;cursor:pointer;text-align:left;font-size:.92rem;font-family:inherit;transition:all .15s var(--ease);min-height:44px}
+  .quiz-choice:hover{border-color:var(--accent-light);transform:translateX(2px)}
+  .quiz-choice.correct{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+  .quiz-choice.wrong{background:#ffebee;border-color:var(--accent);color:var(--accent)}
+  .quiz-choice:disabled{cursor:default}
+  .quiz-feedback{margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;font-size:.88rem;display:none;line-height:1.7}
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{background:#e8f5e9;color:var(--success)}
+  .quiz-feedback.ng{background:#ffebee;color:var(--accent)}
+  .quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+  .btn{background:var(--accent);color:#fff;border:none;padding:.7rem 1.4rem;border-radius:8px;cursor:pointer;font-size:.92rem;font-family:inherit;font-weight:600;transition:all .2s var(--ease);box-shadow:0 2px 8px rgba(198,40,40,.25)}
+  .btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(198,40,40,.35)}
+  .btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+  .progress{font-size:.82rem;color:var(--muted)}
+  .score-display{text-align:center;padding:1.6rem;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:12px;margin-top:1.2rem;display:none}
+  .score-display.show{display:block}
+  .score-display .big{font-size:2.6rem;font-weight:800;margin:.5rem 0}
+  .site-footer{background:var(--navy-dark);color:rgba(255,255,255,.75);padding:3rem 1.2rem 1.5rem;text-align:center;margin-top:2rem}
+  .site-footer .footer-inner{max-width:1100px;margin:0 auto}
+  .site-footer h4{color:#fff;font-size:1rem;margin-bottom:.5rem}
+  .site-footer .copyright{font-size:.78rem;opacity:.55;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+  .site-footer a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+  .site-footer a:hover{color:#fff}
+  .footer-links{display:flex;gap:1.4rem;justify-content:center;margin:1rem 0;flex-wrap:wrap;font-size:.85rem}
+  .back-to-top{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(198,40,40,.4);opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:200;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+  .back-to-top.show{opacity:1;pointer-events:auto}
+  .back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(198,40,40,.55)}
+  .menu-toggle-input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:1500;cursor:pointer}
+  #menuToggle:checked ~ .drawer-backdrop{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;width:min(360px,90vw);height:100vh;height:100dvh;background:#fff;transform:translateX(100%);transition:transform .35s var(--ease-out);z-index:1501;box-shadow:-8px 0 32px rgba(0,0,0,.2);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  #menuToggle:checked ~ .drawer{transform:translateX(0)}
+  .drawer-head{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:flex-start;align-items:center;gap:.6rem;flex-shrink:0}
+  .drawer-head h3{font-size:1.05rem;font-weight:600;margin:0}
+  .drawer-close{background:transparent;border:none;color:#fff;font-size:1.8rem;cursor:pointer;padding:0;line-height:1;font-family:inherit;border-radius:8px;transition:background .15s;display:flex;align-items:center;justify-content:center;width:44px;height:44px;touch-action:manipulation}
+  .drawer-close:hover{background:rgba(255,255,255,.15)}
+  .drawer-search{padding:.7rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;background:#fafbfd}
+  .drawer-search input{width:100%;padding:.6rem .85rem;font-size:.92rem;border:1px solid var(--border);border-radius:8px;font-family:inherit}
+  .drawer-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.4rem 0 2rem}
+  .drawer-section h4{color:var(--navy);font-size:.78rem;padding:1rem 1.2rem .35rem;font-weight:700;background:#f5f8fc;border-top:1px solid var(--border)}
+  .drawer-section:first-child h4{border-top:none}
+  .drawer ul{list-style:none;padding:0;margin:0}
+  .drawer-content a{display:block;padding:.75rem 1.2rem;color:var(--text);text-decoration:none;font-size:.92rem;border-bottom:1px solid #f0f2f6;transition:background .15s;min-height:44px}
+  .drawer-content a:hover{background:#fff0f0;color:var(--accent)}
+  .drawer-content a.current{background:#fff0f0;color:var(--accent);font-weight:600;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px)}
+  .drawer-section.empty{display:none}
+  .drawer-content a.hidden{display:none}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-eyebrow .dot,.scroll-indicator .mouse::after{animation:none}}
+  @media (max-width:480px){
+    main{padding:1.5rem .8rem 3rem}
+    section.content{padding:1.3rem 1rem}
+    .hero{padding:6rem 1rem 4rem;min-height:auto}
+    .key-box{font-size:.95rem;padding:1rem 1.1rem}
+    .site-logo .logo-text{max-width:48vw}
+    .version-switch{bottom:14px;left:14px;padding:.45rem .85rem;font-size:.76rem}
+  }
+  .menu-toggle{display:none}
+  .page-nav-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);font-size:.72rem;min-width:1.6em;height:1.6em;border-radius:999px;padding:0 .35em;font-weight:700}
+  .version-switch:focus-visible{outline:2px solid var(--accent-light, #ef5350);outline-offset:3px}
+  .topbar-actions{position:fixed;top:12px;right:12px;z-index:2000;display:inline-flex;gap:.35rem;align-items:center}
+  .topbar-btn{display:inline-flex;align-items:center;gap:.3rem;background:rgba(11,37,69,.9);color:#fff;padding:.42rem .8rem;border-radius:99px;text-decoration:none;font-size:.76rem;font-weight:600;border:1.5px solid rgba(255,255,255,.45);font-family:inherit;transition:all .2s ease;white-space:nowrap;line-height:1.2;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.25);user-select:none;-webkit-tap-highlight-color:transparent}
+  .topbar-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.7);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .topbar-menu:hover{background:rgba(11,37,69,1)}
+  .topbar-switch:hover{background:rgba(198,40,40,.95);box-shadow:0 4px 16px rgba(198,40,40,.4)}
+  .topbar-btn .tb-icon{font-size:.95rem;line-height:1}
+  .page-nav{display:none !important}
+  .site-header .menu-btn{display:none !important}
+  .site-header .site-nav{display:none !important}
+  .version-switch{display:none !important}
+  @media (max-width:480px){
+    .topbar-actions{top:9px;right:9px;gap:.25rem}
+    .topbar-btn{padding:.34rem .58rem;font-size:.7rem}
+    .topbar-btn .tb-text{display:none}
+    .topbar-btn .tb-icon{font-size:1.05rem}
+  }
+  .drawer-content a.weekly-link{background:linear-gradient(135deg,#fff5f5,#ffebee);color:var(--accent);font-weight:700;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px);position:relative;animation:weeklyLinkBlink 2.2s ease-in-out infinite}
+  .drawer-content a.weekly-link:hover{background:linear-gradient(135deg,#ffebee,#ffcdd2);color:var(--accent-dark,#8e0000)}
+  .drawer-content a.weekly-link::after{content:"NEW";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;padding:.12rem .45rem;border-radius:99px;letter-spacing:.04em}
+  @keyframes weeklyLinkBlink{0%,100%{box-shadow:inset 0 0 0 0 rgba(198,40,40,.0)}50%{box-shadow:inset 4px 0 0 0 rgba(198,40,40,.55)}}
+  @media (prefers-reduced-motion:reduce){.drawer-content a.weekly-link{animation:none}}
+  /* === Interactive widgets === */
+  .ix-wrap{background:linear-gradient(135deg,#f7fbff,#eef4fb);border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.3rem 1.5rem;margin:1.5rem 0;box-shadow:var(--shadow-sm);position:relative}
+  .ix-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-light));padding:.3rem .75rem;border-radius:99px;margin-bottom:.7rem}
+  .ix-title{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;line-height:1.4}
+  .ix-sub{font-size:.85rem;color:var(--muted);margin-bottom:.6rem;line-height:1.65}
+  .ix-svg-frame{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem;margin:.6rem 0}
+  .ix-svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .ix-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
+  .ix-btn{background:#fff;border:2px solid var(--border);color:var(--navy);border-radius:10px;padding:.5rem .85rem;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .18s var(--ease);min-height:42px;display:inline-flex;align-items:center;gap:.35rem;-webkit-tap-highlight-color:transparent}
+  .ix-btn:hover{border-color:var(--accent-light);transform:translateY(-1px)}
+  .ix-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 10px rgba(198,40,40,.28)}
+  .ix-btn.play{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto}
+  .ix-btn.play.active{background:var(--accent);border-color:var(--accent)}
+  .ix-btn:focus-visible,.ix-range:focus-visible{outline:3px solid #1976d2;outline-offset:2px}
+  .flow{stroke-dasharray:7 11;animation:flowMove 1s linear infinite}
+  @keyframes flowMove{to{stroke-dashoffset:-18}}
+  .flow-off{animation:none;opacity:0}
+  .ix-readout{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .ix-chip{flex:1 1 130px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy-light);border-radius:9px;padding:.5rem .7rem}
+  .ix-chip .k{font-size:.68rem;color:var(--muted);font-weight:700}
+  .ix-chip .v{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .ix-phase-desc{background:#fff;border:1px dashed var(--border);border-radius:10px;padding:.7rem .9rem;margin-top:.7rem;font-size:.88rem;color:var(--text);line-height:1.75;min-height:3.4em}
+  .ix-phase-desc b{color:var(--accent)}
+  .ix-step-track{display:flex;gap:.3rem;margin:.4rem 0 .2rem}
+  .ix-step-dot{flex:1;height:6px;border-radius:3px;background:var(--border);transition:background .3s}
+  .ix-step-dot.done{background:var(--accent-light)}
+  .ix-step-dot.cur{background:var(--accent)}
+  .ix-toggle-row{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0 .2rem}
+  .ix-toggle-grp{flex:1 1 210px}
+  .ix-toggle-grp .lbl{font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:.1rem}
+  .ix-slider-row{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}
+  .ix-slider-row label{flex:0 0 7.5em;font-size:.82rem;font-weight:700;color:var(--navy)}
+  .ix-slider-row output{flex:0 0 6.2em;text-align:right;font-weight:800;color:var(--accent);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .ix-range{flex:1;min-width:0;accent-color:var(--accent);height:32px}
+  .ix-note{font-size:.76rem;color:var(--muted);margin-top:.5rem;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  @media (max-width:600px){
+    .ix-btn.play{margin-left:0}
+    .ix-wrap{padding:1rem .75rem 1.2rem}.ix-svg-frame{padding:.3rem}
+    .ix-svg-frame.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ix-svg-frame.scroll svg{min-width:580px;max-width:none}
+    .ix-slider-row{flex-wrap:wrap}.ix-slider-row label{flex:1 1 auto}.ix-range{flex:1 1 100%;order:3}
+  }
+  /* small screens: keep diagrams legible; scroll inside the frame instead of shrinking text */
+  @media (max-width:600px){
+    .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-wrap > svg{min-width:600px}
+    .diagram-wrap::after{content:"← 図は横にスクロールできます →";display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+  }
+  /* --- page-specific --- */
+  .vs-card.mt{border-color:#1565c0}.vs-card.mt h4{color:#1565c0}
+  .vs-card.tr{border-color:#6a1b9a}.vs-card.tr h4{color:#6a1b9a}
+  .vs-card h5{font-size:.86rem;margin:.6rem 0 .2rem;color:var(--navy)}
+  .ix-controls.col1 .ix-btn{flex:1 1 100%;text-align:left}
+  .mt-verdict{border-radius:12px;padding:.9rem 1rem;margin:.7rem 0 .2rem;border:2px solid var(--border);background:#fff}
+  .mt-verdict .who{font-weight:800;font-size:1.05rem;margin-bottom:.3rem}
+  .tx-chip .v{font-size:.86rem;font-weight:600;line-height:1.5}
+  .tx-chip{flex:1 1 200px}
+  .ref-list{padding-left:1.4rem;font-size:.88rem;line-height:1.7}
+  .ref-list li{margin:.35rem 0}
+  /* keep the scroll cue below the hero text */
+  .hero{padding-bottom:6.5rem}
+  /* fit-figures: on phones show the whole diagram; tap to enlarge */
+  .fz-hint{display:none}
+  @media (max-width:600px){
+    .diagram-wrap,.diagram,.temp-timeline-wrap,.ix-svg-frame.scroll{overflow-x:visible!important}
+    .diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg{min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important}
+    .diagram-wrap::after{content:none!important}
+    .diagram-wrap,.diagram,.temp-timeline-wrap{padding:.5rem!important}.ix-svg-frame.scroll{padding:.2rem!important}
+    .fz-hint{display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+    .fz-tap{cursor:zoom-in}
+  }
+  .fz-ov{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
+  .fz-bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#0b2545;color:#fff;font-size:.85rem}
+  .fz-bar span{flex:1;font-size:.75rem;line-height:1.35;text-align:center}
+  .fz-bar button{white-space:nowrap;flex:none;font:inherit;font-weight:700;border:0;border-radius:8px;padding:.5rem .9rem;background:#fff;color:#0b2545;min-height:40px}
+  .fz-bar .fz-close{background:#c62828;color:#fff}
+  .fz-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.6rem;display:flex;align-items:center}
+  .fz-body.fit{align-items:center}
+  .fz-body svg{flex:none;display:block;height:auto!important;min-width:0!important;max-width:none!important;margin:auto}
+  .fz-body.fit svg{width:100%!important}
+  .fz-body.big svg{width:220%!important}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="menuToggle" class="menu-toggle-input" aria-label="ページメニュー">
+
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <a href="index_v2.html" class="site-logo">
+      <span class="logo-icon">🫀</span>
+      <span class="logo-text">Heart of Medicine</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#devices">弁の違い</a>
+      <a href="#steps">手順</a>
+      <a href="#collapse">縮め方</a>
+      <a href="#choice">摘出か再TAVIか</a>
+      <a href="index_v2.html" class="cta">トップ</a>
+    </nav>
+    <label for="menuToggle" class="menu-btn" role="button" aria-haspopup="dialog" aria-label="メニューを開く">☰</label>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-bg-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ef5350" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="#ef5350" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="280" r="120" fill="none" stroke="#fff" stroke-width="1"/>
+    <circle cx="900" cy="500" r="160" fill="none" stroke="url(#lg1)" stroke-width="1.5"/>
+    <path d="M 100 600 Q 600 200 1100 600" stroke="#fff" stroke-width="1" fill="none"/>
+    <path d="M 200 400 Q 600 100 1000 350" stroke="#ef5350" stroke-width="1" fill="none" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="dot"></span> Cardiac Surgery · TAVR Explant</span>
+    <h1>TAVI 弁の摘出 ― <span class="accent">外科的 explant</span></h1>
+    <p class="lead">カテーテルで入れた弁(TAVI 弁)が悪くなったとき、外科医が開胸して取り出すことがあります。弁の種類で何が違い、どうやって壁から外し、どこで基部の修復が必要になるのかを、図で整理します。</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎓 <strong>高学年</strong> 対象</span>
+      <span class="hero-chip">📊 <strong>10</strong> セクション</span>
+      <span class="hero-chip">🎚 <strong>2</strong> つの動かせる図</span>
+      <span class="hero-chip">❓ <strong>8</strong> 問クイズ</span>
+    </div>
+  </div>
+  <a href="#why" class="scroll-indicator" aria-label="下にスクロール">
+    <div class="mouse"></div>
+    <span>SCROLL</span>
+  </a>
+</section>
+
+<nav class="section-nav" aria-label="セクション">
+  <div class="section-nav-inner">
+    <a href="index_v2.html" class="home">🏠 目次</a>
+    <a href="#why">なぜ摘出するか</a>
+    <a href="#devices">弁の違い</a>
+    <a href="#plan">術前に確かめること</a>
+    <a href="#steps">手順</a>
+    <a href="#collapse">枠の縮め方</a>
+    <a href="#root">基部の修復</a>
+    <a href="#choice">摘出か再TAVIか</a>
+    <a href="#refs">文献と動画</a>
+    <a href="#quiz">クイズ</a>
+    <a href="#glossary">用語</a>
+  </div>
+</nav>
+
+<main>
+<div class="disclaimer reveal" role="note">
+  <div class="disclaimer-icon">⚠️</div>
+  <div class="disclaimer-text">
+    <strong>本ページは学習用の参考資料です</strong>
+    手技は施設や術者、弁の機種によって異なります。図はしくみを伝えるための模式図です。<u>実際の診療は、最新のガイドライン・原著論文・指導医の判断に従ってください</u>。
+  </div>
+</div>
+
+<section class="content reveal" id="why">
+  <h2>1. TAVI 弁を外科的に取り出すのはどんなとき</h2>
+  <p>TAVI(経カテーテル大動脈弁植込み術)は、金属の枠に生体弁を縫いつけた人工弁を、カテーテルで大動脈弁の位置に広げて固定する治療です。古い弁は取らずに、新しい弁で押し広げて壁に押しつけます。若い人や手術リスクの低い人にも広がったため、<strong>入れた弁が将来だめになったときにどうするか</strong>が問題になってきました。</p>
+  <p>だめになった TAVI 弁への対応は、大きく2つです。</p>
+  <div class="vs-grid">
+    <div class="vs-card left">
+      <h4>もう一度 TAVI(redo-TAVI / TAV-in-TAV)</h4>
+      <p>古い TAVI 弁の中に、新しい TAVI 弁を入れます。開胸しないので体への負担は小さくなります。ただし、古い弁の弁尖が押しやられて冠動脈の入口をふさぐおそれがあったり、弁が小さくなりすぎたりして、できない場合があります。</p>
+    </div>
+    <div class="vs-card right">
+      <h4>外科的摘出(explant)+ 外科的弁置換(SAVR)</h4>
+      <p>開胸し、人工心肺を使って心臓を止め、TAVI 弁を取り出してから、外科用の人工弁に替えます。体への負担は大きくなりますが、弁を確実に取り除けて、ほかの手術も同時にできます。</p>
+    </div>
+  </div>
+  <h3>摘出を考える主な理由</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>理由</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>感染性心内膜炎</strong></td><td>弁に細菌が付いた状態。感染した異物は取り除く必要があり、再 TAVI では治せません</td></tr>
+      <tr><td><strong>弁の劣化</strong></td><td>弁尖が硬くなる(狭窄)、破れる・閉じない(逆流)。再 TAVI が難しいときに摘出します</td></tr>
+      <tr><td><strong>弁のまわりからの逆流</strong></td><td>枠と弁輪の間のすき間から血液が漏れる(弁周囲逆流)</td></tr>
+      <tr><td><strong>弁が小さすぎる</strong></td><td>体の大きさに対して弁の開く面積が足りない(患者-人工弁ミスマッチ)。中にもう1つ入れると、さらに狭くなります</td></tr>
+      <tr><td><strong>冠動脈がふさがる危険</strong></td><td>再 TAVI で古い弁尖が冠動脈の入口をふさぐおそれが強い</td></tr>
+      <tr><td><strong>ほかの手術も必要</strong></td><td>僧帽弁の病気、冠動脈の病気、上行大動脈の拡大などを同時に治す必要がある</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip">
+    <strong>💡 生涯の治療計画(lifetime management):</strong> 最初の弁を選ぶ段階から、「将来だめになったとき、再 TAVI と摘出のどちらができるか」を考えておく、という考え方が広まっています。
+  </div>
+</section>
+
+<section class="content reveal" id="devices">
+  <h2>2. 弁の種類で、取り出しやすさが違う</h2>
+  <p>TAVI 弁は、枠の広げ方で大きく2種類に分かれます。摘出の難しさを決めるのは、<strong>枠の高さ</strong>と、<strong>枠が大動脈の壁にくっつく場所</strong>です。</p>
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-label="大動脈基部を縦に切った模式図2枚。左のバルーン拡張型は短い枠が弁輪の高さにあり、冠動脈の入口より下にある。右の自己拡張型は長い枠が上行大動脈まで届き、上端が大動脈の壁に接している" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+      <defs>
+        <pattern id="dvLat" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0,0 L12,12 M12,0 L0,12" stroke="#607d8b" stroke-width="1.3"/></pattern>
+        <pattern id="dvLatN" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0,7 L7,0 L14,7 L7,14 Z" fill="none" stroke="#607d8b" stroke-width="1.3"/></pattern>
+      </defs>
+      <rect width="720" height="400" fill="#fff"/>
+      <line x1="360" y1="14" x2="360" y2="386" stroke="#dfe3ea" stroke-dasharray="5 5"/>
+      <!-- panel A: balloon-expandable -->
+      <g>
+        <text x="180" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">バルーン拡張型(SAPIEN など)</text>
+        <path d="M125,48 L125,140 Q92,185 130,240 L132,310 L228,310 L230,240 Q268,185 235,140 L235,48 Z" fill="#fdecea"/>
+        <path d="M125,48 L125,140 Q92,185 130,240 L132,310" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M235,48 L235,140 Q268,185 230,240 L228,310" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M104,178 L60,166" stroke="#c62828" stroke-width="9" stroke-linecap="round"/>
+        <text x="40" y="154" font-size="12" fill="#5a6473">冠動脈</text>
+        <line x1="96" y1="140" x2="264" y2="140" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="268" y="144" font-size="12" fill="#5a6473">STJ</text>
+        <line x1="112" y1="240" x2="250" y2="240" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="254" y="244" font-size="12" fill="#5a6473">弁輪</text>
+        <rect x="134" y="212" width="92" height="50" fill="url(#dvLat)" stroke="#455a64" stroke-width="2.5"/>
+        <path d="M138,214 Q160,236 180,218 Q200,236 222,214" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+        <text x="180" y="332" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b2545">枠は短く、弁輪の高さにある</text>
+        <text x="180" y="350" text-anchor="middle" font-size="12" fill="#5a6473">材質: コバルトクロム(硬い)</text>
+        <text x="180" y="368" text-anchor="middle" font-size="12" fill="#5a6473">冠動脈の入口より下 → 取り出しやすい</text>
+      </g>
+      <!-- panel B: self-expanding -->
+      <g>
+        <text x="540" y="28" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545">自己拡張型(Evolut など)</text>
+        <path d="M485,48 L485,140 Q452,185 490,240 L492,310 L588,310 L590,240 Q628,185 595,140 L595,48 Z" fill="#fdecea"/>
+        <path d="M485,48 L485,140 Q452,185 490,240 L492,310" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M595,48 L595,140 Q628,185 590,240 L588,310" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M464,178 L420,166" stroke="#c62828" stroke-width="9" stroke-linecap="round"/>
+        <text x="400" y="154" font-size="12" fill="#5a6473">冠動脈</text>
+        <line x1="456" y1="140" x2="624" y2="140" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="628" y="144" font-size="12" fill="#5a6473">STJ</text>
+        <line x1="472" y1="240" x2="610" y2="240" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="614" y="244" font-size="12" fill="#5a6473">弁輪</text>
+        <path d="M494,272 L500,200 Q500,150 489,66 L591,66 Q580,150 580,200 L586,272 Z" fill="url(#dvLatN)" stroke="#455a64" stroke-width="2.5"/>
+        <path d="M502,206 Q522,226 540,210 Q558,226 578,206" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+        <path d="M487,64 L487,112" stroke="#ef6c00" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <path d="M593,64 L593,112" stroke="#ef6c00" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <text x="604" y="84" font-size="12" font-weight="700" fill="#ef6c00">壁に</text>
+        <text x="604" y="100" font-size="12" font-weight="700" fill="#ef6c00">くっつく</text>
+        <text x="540" y="332" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b2545">枠は長く、上行大動脈まで届く</text>
+        <text x="540" y="350" text-anchor="middle" font-size="12" fill="#5a6473">材質: ニチノール(形状記憶合金)</text>
+        <text x="540" y="368" text-anchor="middle" font-size="12" fill="#5a6473">上端が壁に癒着 → 取り出しにくい</text>
+      </g>
+    </svg>
+    <div class="diagram-caption"><strong>図の読み方:</strong> どちらも大動脈基部を縦に切った模式図で、下が左心室、上が上行大動脈です。斜線の網目が TAVI 弁の金属の枠、茶色の線が弁尖です。左のバルーン拡張型は短い枠が弁輪の高さにあります。右の自己拡張型は枠が長く、上端がバルサルバ洞を越えて上行大動脈の壁に接しています(オレンジ)。時間がたつと、この接した部分が新しい内膜で覆われて壁と一体になるため、はがす作業が必要になります。</div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>バルーン拡張型(BEV)</th><th>自己拡張型(SEV)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>代表的な機種</strong></td><td>SAPIEN シリーズ</td><td>Evolut シリーズ(旧 CoreValve)</td></tr>
+      <tr><td><strong>枠の材質</strong></td><td>コバルトクロム。硬く、広げた形のまま保つ</td><td>ニチノール(ニッケルとチタンの合金)。体温で元の形に広がろうとする</td></tr>
+      <tr><td><strong>枠の高さ</strong></td><td>短い。弁輪の高さ</td><td>長い。上行大動脈まで届く</td></tr>
+      <tr><td><strong>弁尖の位置</strong></td><td>弁輪の中(intra-annular)</td><td>弁輪より上(supra-annular)</td></tr>
+      <tr><td><strong>壁にくっつく場所</strong></td><td>主に弁輪</td><td>弁輪と、上行大動脈の壁(枠の上端)</td></tr>
+      <tr><td><strong>摘出の難しさ</strong></td><td>比較的やさしい</td><td>難しいことが多い。上行大動脈の手術が必要になることもある</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip">
+    <strong>💡 時間がたつほど、はがしにくくなる:</strong> 入れてから時間がたつと、枠が新しい内膜(新生内膜)に覆われて壁と一体になります。植込みから早い時期の摘出は比較的簡単で、年単位たつと内膜をはがす作業(内膜摘除に似た操作)が必要になります。
+  </div>
+</section>
+
+<section class="content reveal" id="plan">
+  <h2>3. 手術の前に確かめること</h2>
+  <div class="component-grid">
+    <div class="component-card"><h4>🩻 CT で弁の位置</h4><p>枠の上端が STJ(洞上行大動脈接合部)を越えているか。冠動脈の入口と枠の距離。基部と上行大動脈の太さ。これで、大動脈を切る高さと、基部の修復が必要になりそうかを予想します。</p></div>
+    <div class="component-card"><h4>📅 植込みからの期間</h4><p>時間がたつほど、新生内膜で壁と一体になります。弁の機種と植込み時期を、必ず確認します。</p></div>
+    <div class="component-card"><h4>🦠 感染の有無</h4><p>感染性心内膜炎では、膿瘍や組織の破壊が広がっていることがあり、弁輪や基部の再建まで準備します。</p></div>
+    <div class="component-card"><h4>🫀 送血と遮断の場所</h4><p>自己拡張型では枠の上端より遠位で大動脈を遮断する必要があり、遮断も送血も通常より遠位(上行大動脈の遠位や弓部、腋窩動脈など)になります。</p></div>
+    <div class="component-card"><h4>📏 新しく入れる弁の大きさ</h4><p>取り出したあとの弁輪が小さいときは、弁輪を広げる手術(弁輪拡大)を準備します。</p></div>
+    <div class="component-card"><h4>➕ ほかに治す病気</h4><p>僧帽弁、冠動脈、上行大動脈の拡大など、同時に治すものがあれば手術計画に入れます。</p></div>
+  </div>
+</section>
+
+<section class="content reveal" id="steps">
+  <h2>4. 摘出の手順</h2>
+  <p>大きな流れは、通常の大動脈弁置換術(AVR)と同じです。違うのは、<strong>壁にくっついた金属の枠をはがし、縮めて取り出す</strong>工程が入ることです。弁の種類を切り替えて、それぞれの工程を見てみましょう。</p>
+
+  <div class="ix-wrap" id="txsteps">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">弁の種類 × 手順</div>
+    <div class="ix-sub">上で弁の種類、下で手順を選ぶと、図とコツが変わります。</div>
+    <div class="ix-controls" role="group" aria-label="弁の種類">
+      <button class="ix-btn active" type="button" data-d="bev" aria-pressed="true">バルーン拡張型(SAPIEN など)</button>
+      <button class="ix-btn" type="button" data-d="sev" aria-pressed="false">自己拡張型(Evolut など)</button>
+    </div>
+    <div class="ix-controls" role="group" aria-label="手順">
+      <button class="ix-btn active" type="button" data-s="0" aria-pressed="true">1 遮断</button>
+      <button class="ix-btn" type="button" data-s="1" aria-pressed="false">2 大動脈を切る</button>
+      <button class="ix-btn" type="button" data-s="2" aria-pressed="false">3 はがす</button>
+      <button class="ix-btn" type="button" data-s="3" aria-pressed="false">4 縮める</button>
+      <button class="ix-btn" type="button" data-s="4" aria-pressed="false">5 取り出す</button>
+      <button class="ix-btn" type="button" data-s="5" aria-pressed="false">6 弁を入れる</button>
+    </div>
+    <div class="ix-step-track" aria-hidden="true"><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div><div class="ix-step-dot"></div></div>
+    <div class="ix-svg-frame scroll">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="大動脈基部を縦に切った模式図。選んだ弁の種類と手順に合わせて、遮断鉗子、大動脈切開の線、はがす層、縮めた枠、取り出した枠、新しい外科用の弁が表示される" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <defs>
+          <pattern id="sxLat" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0,0 L12,12 M12,0 L0,12" stroke="#607d8b" stroke-width="1.3"/></pattern>
+          <pattern id="sxLatN" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0,7 L7,0 L14,7 L7,14 Z" fill="none" stroke="#607d8b" stroke-width="1.3"/></pattern>
+          <marker id="sxArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker>
+        </defs>
+        <rect width="600" height="340" fill="#fff"/>
+        <!-- aortic root -->
+        <path d="M175,10 L175,130 Q142,175 180,230 L182,320 L278,320 L280,230 Q318,175 285,130 L285,10 Z" fill="#fdecea"/>
+        <path d="M175,10 L175,130 Q142,175 180,230 L182,320" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M285,10 L285,130 Q318,175 280,230 L278,320" fill="none" stroke="#c62828" stroke-width="5"/>
+        <path d="M154,168 L112,156" stroke="#c62828" stroke-width="9" stroke-linecap="round"/>
+        <text x="80" y="146" font-size="12" fill="#5a6473">冠動脈</text>
+        <line x1="146" y1="130" x2="314" y2="130" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="318" y="134" font-size="12" fill="#5a6473">STJ</text>
+        <line x1="162" y1="230" x2="300" y2="230" stroke="#90a4ae" stroke-dasharray="4 4"/>
+        <text x="304" y="234" font-size="12" fill="#5a6473">弁輪</text>
+        <text x="230" y="336" text-anchor="middle" font-size="12" fill="#5a6473">左心室</text>
+
+        <!-- neointima highlight (step 3) -->
+        <g id="sx-int-bev" style="display:none"><path d="M181,204 L181,254" stroke="#f9a825" stroke-width="7"/><path d="M279,204 L279,254" stroke="#f9a825" stroke-width="7"/></g>
+        <g id="sx-int-sev" style="display:none"><path d="M178,56 L178,110" stroke="#f9a825" stroke-width="7"/><path d="M282,56 L282,110" stroke="#f9a825" stroke-width="7"/><path d="M181,222 L181,262" stroke="#f9a825" stroke-width="7"/><path d="M279,222 L279,262" stroke="#f9a825" stroke-width="7"/></g>
+
+        <!-- full frames -->
+        <g id="sx-bev">
+          <rect x="184" y="202" width="92" height="50" fill="url(#sxLat)" stroke="#455a64" stroke-width="2.5"/>
+          <path d="M188,204 Q210,226 230,208 Q250,226 272,204" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+        </g>
+        <g id="sx-sev" style="display:none">
+          <path d="M184,264 L190,192 Q190,140 179,56 L281,56 Q270,140 270,192 L276,264 Z" fill="url(#sxLatN)" stroke="#455a64" stroke-width="2.5"/>
+          <path d="M192,198 Q212,218 230,202 Q248,218 268,198" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+        </g>
+        <!-- collapsed frames (step 4) -->
+        <g id="sx-bev-c" style="display:none">
+          <path d="M206,202 L254,202 L246,252 L214,252 Z" fill="url(#sxLat)" stroke="#455a64" stroke-width="2.5"/>
+          <path d="M196,190 L262,262 M264,190 L198,262" stroke="#37474f" stroke-width="4" stroke-linecap="round"/>
+          <text x="330" y="196" font-size="12" font-weight="700" fill="#37474f">鉗子で内側に</text>
+          <text x="330" y="212" font-size="12" font-weight="700" fill="#37474f">巻きこんで縮める</text>
+        </g>
+        <g id="sx-sev-c" style="display:none">
+          <path d="M210,264 L214,192 Q214,130 208,70 L252,70 Q246,130 246,192 L250,264 Z" fill="url(#sxLatN)" stroke="#455a64" stroke-width="2.5"/>
+          <path d="M210,72 L224,30 M250,72 L236,30 M230,70 L230,30" stroke="#1565c0" stroke-width="2"/>
+          <rect x="220" y="8" width="20" height="24" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+          <text x="330" y="40" font-size="12" font-weight="700" fill="#1565c0">糸を管に通して</text>
+          <text x="330" y="56" font-size="12" font-weight="700" fill="#1565c0">しめ、枠をすぼめる</text>
+          <text x="330" y="80" font-size="12" fill="#5a6473">冷やすと柔らかくなる</text>
+        </g>
+        <!-- removed (step 5) -->
+        <g id="sx-out" style="display:none">
+          <path d="M60,40 L96,40 L92,96 L64,96 Z" fill="url(#sxLat)" stroke="#455a64" stroke-width="2.5"/>
+          <path d="M170,60 Q130,40 102,54" fill="none" stroke="#1565c0" stroke-width="3" marker-end="url(#sxArr)"/>
+          <text x="40" y="118" font-size="12" font-weight="700" fill="#1565c0">取り出した枠</text>
+        </g>
+        <!-- surgical valve (step 6) -->
+        <g id="sx-new" style="display:none">
+          <rect x="176" y="224" width="108" height="12" rx="6" fill="#2e7d32"/>
+          <path d="M186,226 L194,186 M230,226 L230,182 M274,226 L266,186" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+          <path d="M194,190 Q212,214 230,192 Q248,214 266,190" fill="none" stroke="#6d4c41" stroke-width="2.5"/>
+          <text x="330" y="250" font-size="12" font-weight="700" fill="#2e7d32">外科用の人工弁を</text>
+          <text x="330" y="266" font-size="12" font-weight="700" fill="#2e7d32">弁輪に縫いつける</text>
+        </g>
+        <!-- clamps (step 1) -->
+        <g id="sx-clamp-bev" style="display:none"><rect x="150" y="54" width="160" height="10" rx="5" fill="#37474f"/><text x="330" y="64" font-size="12" font-weight="700" fill="#37474f">遮断鉗子</text></g>
+        <g id="sx-clamp-sev" style="display:none"><rect x="150" y="24" width="160" height="10" rx="5" fill="#37474f"/><text x="330" y="34" font-size="12" font-weight="700" fill="#37474f">枠の上端より遠位で遮断</text></g>
+        <!-- incisions (step 2) -->
+        <g id="sx-inc-bev" style="display:none"><line x1="168" y1="104" x2="292" y2="104" stroke="#c62828" stroke-width="3" stroke-dasharray="8 5"/><text x="330" y="108" font-size="12" font-weight="700" fill="#c62828">STJ の少し上で切る</text></g>
+        <g id="sx-inc-sev" style="display:none"><line x1="168" y1="104" x2="292" y2="104" stroke="#c62828" stroke-width="3" stroke-dasharray="8 5"/><text x="330" y="100" font-size="12" font-weight="700" fill="#c62828">枠の上端は切開より上</text><text x="330" y="116" font-size="12" fill="#c62828">(切る高さは施設で異なる)</text></g>
+        <!-- dissection tool (step 3) -->
+        <g id="sx-tool" style="display:none">
+          <path d="M150,10 L176,96" stroke="#78909c" stroke-width="5" stroke-linecap="round"/>
+          <text x="330" y="150" font-size="12" font-weight="700" fill="#f57f17">黄 = 新生内膜で</text>
+          <text x="330" y="166" font-size="12" font-weight="700" fill="#f57f17">くっついた部分をはがす</text>
+        </g>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip tx-chip" style="border-left-color:#1565c0"><div class="k">この工程の目的</div><div class="v" id="sx-r1">—</div></div>
+      <div class="ix-chip tx-chip" style="border-left-color:#2e7d32"><div class="k">この弁でのコツ</div><div class="v" id="sx-r2">—</div></div>
+      <div class="ix-chip tx-chip" style="border-left-color:#c62828"><div class="k">注意</div><div class="v" id="sx-r3">—</div></div>
+    </div>
+    <div class="ix-note">※ 単純化した模式図です。切る高さ、はがし方、縮め方は術者や施設によって異なり、論文でも複数の方法が報告されています(9章)。</div>
+  </div>
+</section>
+
+<section class="content reveal" id="collapse">
+  <h2>5. 枠を縮めて取り出す方法</h2>
+  <p>TAVI 弁の枠は、外へ広がる力で弁輪に固定されています。そのため、壁からはがしたあとに<strong>枠を内側へすぼめる</strong>と、取り出しやすくなります。報告されている主な方法をまとめます(番号は9章の文献)。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>方法</th><th>やり方</th><th>主に使う弁</th></tr></thead>
+    <tbody>
+      <tr><td><strong>鉗子で巻きこむ(roll 法)</strong></td><td>コッヘル鉗子などで枠の端をはさみ、内側へ巻きこむようにして縮める</td><td>バルーン拡張型 [1][2]</td></tr>
+      <tr><td><strong>鉗子2本で押しつぶす(double Kocher)</strong></td><td>2本の鉗子を直交させて枠をはさみ、すぼめる</td><td>どちらも [2][3]</td></tr>
+      <tr><td><strong>枠を縦に切る</strong></td><td>ワイヤーカッター(ニッパー)で枠を縦に少しずつ切り、広がる力をなくしてから巻き取る</td><td>バルーン拡張型 [4]</td></tr>
+      <tr><td><strong>糸でしめる(tourniquet / lasso / snare)</strong></td><td>枠の上端の網目に太い糸を数本通し、短いチューブに通してしめ、枠の上端をすぼめる。それを持ち手にしてはがしながら引き抜く</td><td>自己拡張型 [5][6][7][8]</td></tr>
+      <tr><td><strong>冷やす</strong></td><td>冷たい生理食塩水や氷で枠を冷やし、ニチノールを柔らかくする</td><td>自己拡張型 [7][9]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="vs-grid">
+    <div class="vs-card left">
+      <h4>❄️ なぜ冷やすと柔らかくなるのか</h4>
+      <p>ニチノールは、温度で性質が変わる合金です。体温では硬く、元の形に広がろうとします。冷やすと柔らかい状態に変わり、形を変えやすくなります。この性質を使って、冷やしてから枠をすぼめる方法が報告されています [7][9]。</p>
+    </div>
+    <div class="vs-card right">
+      <h4>🤔 冷やさなくてもよいという立場</h4>
+      <p>一方で、鉗子で枠をしっかりすぼめれば冷却はいらない、とする報告もあります [3]。どの方法を選ぶかは、弁の機種、植込みからの期間、術者の経験で決まります。</p>
+    </div>
+  </div>
+  <div class="callout danger">
+    <strong>⚠ 気をつけること:</strong> 枠の網目や新生内膜のかけらが残ると、塞栓の原因になります。取り出したあとは、弁輪、冠動脈の入口、左心室の中に残りがないかを確かめ、よく洗います。金属の枠のそばで電気メスを使うと、枠に電流が流れるおそれがあるため、メスや剪刀ではがすことをすすめる報告もあります [4]。
+  </div>
+</section>
+
+<section class="content reveal" id="root">
+  <h2>6. 基部の修復が必要になるとき</h2>
+  <p>枠をはがすと、大動脈の壁が薄くなったり傷んだりすることがあります。そのときは、弁を替えるだけでなく、大動脈基部や上行大動脈の修復も行います。ある施設の報告では、摘出した 26 例のうち約半数(46%)で、基部を広げる手術か基部置換が必要でした [10]。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>状況</th><th>行うこと</th></tr></thead>
+    <tbody>
+      <tr><td>STJ や上行大動脈の壁が、はがしたあとに薄くなった</td><td>パッチで補強する、または上行大動脈を人工血管に置き換える</td></tr>
+      <tr><td>冠動脈の入口のまわりが強くくっついていた・傷んだ</td><td>基部置換(人工血管に替え、冠動脈をつなぎ直す)</td></tr>
+      <tr><td>感染で弁輪や組織が壊れている</td><td>壊れた組織を取り除き、パッチで弁輪を作り直す。範囲が広ければ基部置換</td></tr>
+      <tr><td>取り出したあとの弁輪が小さい</td><td>弁輪拡大(Y字に切って広げる方法など)をして、大きめの弁を入れる</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip">
+    <strong>💡 ここがポイント:</strong> 摘出は「弁を替える手術」ではなく、<strong>「基部まで直すかもしれない手術」</strong>として準備します。自己拡張型や、植込みから時間がたった弁ほど、その可能性を考えます。
+  </div>
+</section>
+
+<section class="content reveal" id="choice">
+  <h2>7. 摘出か、もう一度 TAVI か</h2>
+  <p>だめになった TAVI 弁にどう対応するかは、ハートチーム(循環器内科、心臓血管外科、麻酔科、画像診断など)で話し合って決めます。考え方の例を見てみましょう。</p>
+  <div class="ix-wrap" id="txpick">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">この患者さんでは、どちらを考えるか</div>
+    <div class="ix-sub">場面を選ぶと、考える方針と理由が出ます。</div>
+    <div class="ix-controls col1" role="group" aria-label="場面">
+      <button class="ix-btn active" type="button" data-p="ie" aria-pressed="true">① TAVI 弁に感染性心内膜炎がある</button>
+      <button class="ix-btn" type="button" data-p="old" aria-pressed="false">② 高齢で手術リスクが高い。弁尖が硬くなって狭窄している</button>
+      <button class="ix-btn" type="button" data-p="cor" aria-pressed="false">③ 弁尖が冠動脈の入口に近く、再 TAVI で冠動脈がふさがる危険が高い</button>
+      <button class="ix-btn" type="button" data-p="ppm" aria-pressed="false">④ 若く体が大きいが、入っている弁が小さい</button>
+      <button class="ix-btn" type="button" data-p="mv" aria-pressed="false">⑤ 僧帽弁の逆流と上行大動脈の拡大も治す必要がある</button>
+    </div>
+    <div class="mt-verdict" id="tx-box"><div class="who" id="tx-who"></div><div id="tx-why" aria-live="polite"></div></div>
+    <div class="ix-note">※ 考え方をつかむための単純化した例です。実際は、年齢、全身状態、画像、弁の機種、施設の経験を合わせてハートチームで決めます。</div>
+  </div>
+</section>
+
+<section class="content reveal" id="refs">
+  <h2>8. 図や動画で学べる文献</h2>
+  <p>手技は、文章よりも図や動画で見るほうがわかりやすい分野です。図や動画が付いた主な論文を挙げます(無料で読めるものに <strong>無料</strong> と付けています)。</p>
+  <ol class="ref-list">
+    <li>Simpson MT, et al. TAVR explant and aortomitral curtain reconstruction. <em>Ann Cardiothorac Surg</em> 2025;14(2):165-166. <a href="https://doi.org/10.21037/acs-2024-etavr-0127" target="_blank" rel="noopener">doi</a> ― 動画・無料</li>
+    <li>Brescia AA, Kachroo P, Kaneko T. Transcatheter aortic valve replacement explant various techniques. <em>Ann Cardiothorac Surg</em> 2025;14(2):157-164. <a href="https://doi.org/10.21037/acs-2024-etavr-12" target="_blank" rel="noopener">doi</a> ― 図8枚・無料。弁の種類ごとの手技を図解</li>
+    <li>Fukuhara S. Explanting transcatheter aortic valves: native versus valve-in-valve scenarios. <em>Ann Cardiothorac Surg</em> 2025;14(2):176-178. <a href="https://doi.org/10.21037/acs-2024-etavr-0123" target="_blank" rel="noopener">doi</a> ― 動画・無料</li>
+    <li>Nakazato T, Toda K, Kuratani T, Sawa Y. Redo surgery after transcatheter aortic valve replacement with a balloon-expandable valve. <em>JTCVS Tech</em> 2020;3:72-74. <a href="https://doi.org/10.1016/j.xjtc.2020.06.018" target="_blank" rel="noopener">doi</a> ― 図・動画・無料</li>
+    <li>Qamar F, Reardon MJ, Atkins M. Transcatheter aortic valve replacement explant for self-expandable valves. <em>Ann Cardiothorac Surg</em> 2025;14(2):170-172. <a href="https://doi.org/10.21037/acs-2024-etavr-0148" target="_blank" rel="noopener">doi</a> ― 動画・無料</li>
+    <li>Valdis M, et al. Snaring technique for explantation of transcatheter aortic valve bioprosthesis. <em>Ann Cardiothorac Surg</em> 2020;9(6):534-536. <a href="https://doi.org/10.21037/acs-2020-av-18" target="_blank" rel="noopener">doi</a> ― 動画・無料</li>
+    <li>Saleh I, et al. Surgical aortic valve replacement-level aortotomy for self-expanding transcatheter aortic valve explantation. <em>JTCVS Tech</em> 2026;39:102569. <a href="https://doi.org/10.1016/j.xjtc.2026.102569" target="_blank" rel="noopener">doi</a> ― 図・動画・無料</li>
+    <li>Kim YS, Yoo JS. Easy surgical explantation technique for self-expanding transcatheter aortic valve: 'lasso technique'. <em>Interact Cardiovasc Thorac Surg</em> 2022;34(4):691-693. <a href="https://doi.org/10.1093/icvts/ivab304" target="_blank" rel="noopener">doi</a> ― 図・動画・無料</li>
+    <li>Gillinov LA, et al. Temperature-triggered nitinol manipulation for explantation of self-expanding transcatheter aortic valves: a case report. <em>J Cardiothorac Surg</em> 2026;21:255. <a href="https://doi.org/10.1186/s13019-026-04030-y" target="_blank" rel="noopener">doi</a> ― 図・動画・無料</li>
+    <li>Nissen AP, et al. Impact of aortic root surgery during TAVR explant. <em>JTCVS Struct Endovasc</em> 2024;1-2:100002. <a href="https://doi.org/10.1016/j.xjse.2024.100002" target="_blank" rel="noopener">doi</a></li>
+    <li>Kaneko T, Bapat VN, et al. Transcatheter heart valve explantation for TAVR failure: A Heart Valve Collaboratory expert consensus document on operative techniques. <em>J Thorac Cardiovasc Surg</em> 2025;169(3):878-889. <a href="https://doi.org/10.1016/j.jtcvs.2024.04.025" target="_blank" rel="noopener">doi</a> ― 手技の専門家コンセンサス</li>
+    <li>Fukuhara S, et al. Surgical explantation of transcatheter aortic bioprostheses: Results and clinical implications. <em>J Thorac Cardiovasc Surg</em> 2021;162(2):539-547.e1. <a href="https://doi.org/10.1016/j.jtcvs.2019.11.139" target="_blank" rel="noopener">doi</a> ― 術中写真・動画</li>
+  </ol>
+  <div class="callout evidence">
+    <strong>📚 成績を知りたいとき:</strong> 多施設の登録研究(EXPLANT-TAVR、Bapat VN, et al. <em>JACC Cardiovasc Interv</em> 2021;14:1978-1991)や、米国の STS データベースの解析(Hirji SA, et al. <em>J Am Coll Cardiol</em> 2020;76:1848-1859)があります。摘出の手術リスクは報告によって幅があるため、数字は原著で確かめてください。
+  </div>
+</section>
+
+<section class="content reveal" id="quiz">
+  <h2>9. 理解度チェック(全8問)</h2>
+  <div class="quiz" id="quizContainer">
+    <div class="progress" id="progress">問題 1 / 8</div>
+    <div class="quiz-q" id="questionText"></div>
+    <div class="quiz-choices" id="choices"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <span class="progress" id="score">得点: 0 / 0</span>
+      <button class="btn" id="nextBtn" disabled>次へ →</button>
+    </div>
+    <div class="score-display" id="scoreDisplay">
+      <div>最終得点</div>
+      <div class="big" id="finalScore">0 / 8</div>
+      <div id="comment"></div>
+      <button class="btn" id="restartBtn" style="margin-top:1rem">もう一度</button>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="glossary">
+  <h2>10. 用語集</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>TAVI / TAVR</td><td>経カテーテル大動脈弁植込み術。カテーテルで人工弁を大動脈弁の位置に入れる治療</td></tr>
+      <tr><td>SAVR</td><td>外科的大動脈弁置換術。開胸して弁を取り替える手術</td></tr>
+      <tr><td>explant(摘出)</td><td>体に入れた人工物を、手術で取り出すこと</td></tr>
+      <tr><td>redo-TAVI / TAV-in-TAV</td><td>だめになった TAVI 弁の中に、新しい TAVI 弁を入れること</td></tr>
+      <tr><td>バルーン拡張型(BEV)</td><td>風船で広げて固定する TAVI 弁。枠はコバルトクロムで短い</td></tr>
+      <tr><td>自己拡張型(SEV)</td><td>自分の力で広がる TAVI 弁。枠はニチノールで長い</td></tr>
+      <tr><td>ニチノール</td><td>ニッケルとチタンの合金。温度で硬さが変わり、元の形に戻ろうとする(形状記憶)</td></tr>
+      <tr><td>新生内膜</td><td>入れた人工物の表面を覆うように、あとからできる組織</td></tr>
+      <tr><td>STJ</td><td>洞上行大動脈接合部。バルサルバ洞と上行大動脈の境目</td></tr>
+      <tr><td>弁輪</td><td>弁が付いている根元の輪</td></tr>
+      <tr><td>基部置換</td><td>大動脈基部を人工血管に取り替え、冠動脈をつなぎ直す手術</td></tr>
+      <tr><td>弁輪拡大</td><td>小さい弁輪を切り広げて、大きめの人工弁を入れられるようにする手術</td></tr>
+      <tr><td>患者-人工弁ミスマッチ</td><td>体の大きさに対して、人工弁の開く面積が足りない状態</td></tr>
+      <tr><td>ハートチーム</td><td>循環器内科、心臓血管外科、麻酔科などが一緒に治療方針を決める体制</td></tr>
+      <tr><td>lifetime management</td><td>最初の治療から、将来の再治療まで見越して計画する考え方</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h4>Heart of Medicine — 医学生のための心臓血管外科</h4>
+    <div class="footer-links">
+      <a href="index_v2.html">トップ(v2)</a>
+      <a href="avr_open_procedure_v2.html">関連:正中切開 AVR の手順</a>
+      <a href="https://github.com/NTATH-git/medical-student-study">GitHub</a>
+    </div>
+    <p style="font-size:.85rem;opacity:.7;max-width:680px;margin:1rem auto 0">本サイトの内容は学習目的の参考資料です。実際の診療判断には必ず最新ガイドラインおよび専門医の指導に従ってください。</p>
+    <div class="copyright">© 2026 Heart of Medicine</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る">↑</button>
+
+<label for="menuToggle" class="drawer-backdrop" aria-hidden="true"></label>
+<aside class="drawer" id="drawer" aria-label="全ページメニュー">
+  <div class="drawer-head">
+    <label for="menuToggle" class="drawer-close" role="button" tabindex="0" aria-label="閉じる">×</label>
+    <h3>📚 全ページメニュー</h3>
+  </div>
+  <div class="drawer-search">
+    <input type="search" id="drawerSearch" placeholder="🔍 ページ名で絞り込み..." aria-label="ドロワー内検索" autocomplete="off">
+  </div>
+  <div class="drawer-content">
+    <div class="drawer-section">
+      <h4>🏠 ホーム</h4>
+      <ul><li><a href="index_v2.html">目次トップ</a></li><li><a href="topics_v2.html" class="weekly-link">📑 今週のトピックス一覧</a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫀 心血管総論</h4>
+      <ul>
+        <li><a href="cardiovascular_surgery_intro_v2.html">心血管外科 総論</a></li>
+        <li><a href="cardiovascular_pressures_v2.html">心血管の圧</a></li>
+        <li><a href="infection_control_v2.html">感染制御の総論</a></li>
+        <li><a href="fr_vs_gauge_v2.html">Fr とゲージの違い</a></li>
+        <li><a href="inhaled_no_v2.html">吸入NO(iNO)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🪡 心臓手術手技</h4>
+      <ul>
+        <li><a href="avr_open_procedure_v2.html">正中切開 AVR の手順</a></li>
+        <li><a href="tavr_explant_v2.html">TAVI 弁の摘出</a></li>
+        <li><a href="total_arch_replacement_v2.html">弓部置換術の流れ</a></li>
+        <li><a href="brain_isolation_technique_v2.html">弓部置換 + Brain Isolation</a></li>
+        <li><a href="selective_cerebral_perfusion_v2.html">選択的脳灌流(SACP)</a></li>
+        <li><a href="surgical_knots_v2.html">糸結びの基礎</a></li>
+        <li><a href="hemostasis_methods_v2.html">止血の方法(外科総論)</a></li>
+        <li><a href="surgical_instruments_v2.html">手術器械(心血管外科)</a></li>
+        <li><a href="gowning_technique_v2.html">ガウンテクニック</a></li>
+        <li><a href="clinical_intro_operating_room_skills_v2.html">臨床入門 手術室手技</a></li>
+        <li><a href="clinical_intro_suturing_skills_v2.html">臨床入門 外科手技(縫合)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫶 補助循環(MCS)</h4>
+      <ul>
+        <li><a href="iabp_v2.html">IABP</a></li>
+        <li><a href="va_ecmo_v2.html">VA-ECMO</a></li>
+        <li><a href="vv_ecmo_v2.html">VV-ECMO</a></li>
+        <li><a href="impella_v2.html">Impella</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>⚙️ 体外循環・心筋保護</h4>
+      <ul>
+        <li><a href="cpb_basics_v2.html">人工心肺(CPB)</a></li>
+        <li><a href="myocardial_protection_v2.html">心筋保護</a></li>
+        <li><a href="cpb_simulator_v2.html">CPBシミュレータ</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🩺 血管外科</h4>
+      <ul>
+        <li><a href="evar_endoleak_v2.html">EVAR エンドリーク</a></li>
+        <li><a href="evar_stentgraft_v2.html">EVAR(ステントグラフト・患者さん向け)</a></li>
+        <li><a href="varicose_veins_v2.html">下肢静脈瘤(患者さん向け)</a></li>
+        <li><a href="mesenteric_iliac_collateral_v2.html">腸間膜・腸骨 血流</a></li>
+        <li><a href="spinal_cord_ischemia_v2.html">対麻痺メカニズム</a></li>
+        <li><a href="csf_drainage_v2.html">CSFドレナージ</a></li>
+        <li><a href="marfan_syndrome_v2.html">Marfan症候群</a></li>
+        <li><a href="loeys_dietz_syndrome_v2.html">Loeys-Dietz症候群</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>💊 周術期管理</h4>
+      <ul>
+        <li><a href="cv_catheter_removal_v2.html">CVカテーテル抜去</a></li>
+        <li><a href="drain_removal_v2.html">ドレーン抜去</a></li>
+        <li><a href="npwt_basics_v2.html">NPWT(陰圧療法)</a></li>
+        <li><a href="hit_syndrome_v2.html">HIT</a></li>
+        <li><a href="anticoagulant_management_v2.html">抗凝固薬 周術期管理</a></li>
+        <li><a href="body_fluid_and_infusion_v2.html">体液の分布と輸液・輸血</a></li>
+        <li><a href="minitrach_vs_tracheostomy_v2.html">ミニトラックと気管切開</a></li>
+        <li><a href="antibiotic_dosing_renal_failure_v2.html">腎機能と抗生剤</a></li>
+        <li><a href="contrast_nephropathy_v2.html">造影剤腎症</a></li>
+        <li><a href="hemodialysis_basics_v2.html">血液透析</a></li>
+        <li><a href="dialysis_shunt_surgery_v2.html">内シャント手術(AVF/AVG)</a></li>
+        <li><a href="chylothorax_v2.html">乳び胸</a></li>
+        <li><a href="radiation_protection_v2.html">放射線防御</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>📚 リファレンス</h4>
+      <ul>
+        <li><a href="body_negative_pressure_v2.html">陰圧の生理</a></li>
+        <li><a href="cvs_glossary_v2.html">用語集</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<script>
+const _siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  if(_siteHeader) _siteHeader.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+const _io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      _io.unobserve(e.target);
+    }
+  });
+}, {threshold:.08, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => _io.observe(el));
+
+const _btt = document.getElementById('backToTop');
+if(_btt){
+  _btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  window.addEventListener('scroll', () => _btt.classList.toggle('show', window.scrollY > 600), {passive:true});
+}
+
+const _curP = (location.pathname.split('/').pop() || 'index.html');
+document.querySelectorAll('.drawer-content a').forEach(a => { if(a.getAttribute('href')===_curP) a.classList.add('current'); });
+
+const _ds = document.getElementById('drawerSearch');
+if(_ds){
+  _ds.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.drawer-section').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('a').forEach(a => { const m = q==='' || a.textContent.toLowerCase().includes(q); a.classList.toggle('hidden', !m); if(m) vis++; });
+      sec.classList.toggle('empty', q!=='' && vis===0);
+    });
+  });
+}
+
+document.querySelectorAll('.drawer-content a').forEach(a => {
+  a.addEventListener('click', () => { const t = document.getElementById('menuToggle'); if(t) t.checked = false; });
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const t = document.getElementById('menuToggle'); if(t) t.checked = false; } });
+</script>
+
+
+<script>
+  const questions = [{"q": "自己拡張型の TAVI 弁(Evolut など)の枠の材質はどれか。", "choices": ["コバルトクロム", "ニチノール", "ステンレス", "チタン単体"], "correct": 1, "explain": "自己拡張型の枠はニチノール(ニッケルとチタンの合金)です。体温で元の形に広がろうとする性質を使って、自分の力で広がります。バルーン拡張型の枠はコバルトクロムです。"}, {"q": "自己拡張型の TAVI 弁の摘出が、バルーン拡張型より難しくなりやすい主な理由はどれか。", "choices": ["弁尖が硬いから", "枠が長く、上端が上行大動脈の壁にくっつくから", "枠が小さいから", "心臓の外に出ているから"], "correct": 1, "explain": "自己拡張型の枠は長く、上端が上行大動脈まで届きます。時間がたつと新生内膜で壁と一体になるため、上行大動脈の壁からもはがす必要があります。"}, {"q": "自己拡張型の TAVI 弁を摘出するとき、大動脈を遮断する位置として正しいのはどれか。", "choices": ["弁輪の高さ", "STJ の高さ", "枠の上端より遠位", "遮断はしない"], "correct": 2, "explain": "遮断鉗子で金属の枠をはさまないように、枠の上端より遠位で遮断します。そのため送血も遠位(上行大動脈の遠位、弓部、腋窩動脈など)にします。"}, {"q": "自己拡張型の枠を冷たい生理食塩水や氷で冷やす目的はどれか。", "choices": ["出血を止める", "ニチノールを柔らかくして、枠をすぼめやすくする", "感染を防ぐ", "心筋を保護する"], "correct": 1, "explain": "ニチノールは温度で性質が変わり、冷やすと柔らかく形を変えやすくなります。この性質を使って枠をすぼめる方法が報告されています。一方で、冷却は不要とする報告もあります。"}, {"q": "だめになった TAVI 弁への対応として、外科的摘出を選ぶ理由として最も強いのはどれか。", "choices": ["TAVI 弁の感染性心内膜炎", "高齢で手術リスクが高い", "軽い弁の劣化", "入院期間を短くしたい"], "correct": 0, "explain": "感染した人工弁は、中にもう1つ弁を入れても治りません。TAVI 弁と感染した組織を取り除く必要があるため、外科的摘出を選びます。"}, {"q": "バルーン拡張型の枠をすぼめる方法として報告されているのはどれか。", "choices": ["電気メスで枠を焼き切る", "鉗子で枠の端を内側へ巻きこむ", "バルーンで枠をさらに広げる", "枠をそのまま残す"], "correct": 1, "explain": "鉗子で枠の端をはさんで内側へ巻きこむ方法(roll 法)や、枠をワイヤーカッターで縦に切る方法が報告されています。金属の枠のそばでの電気メスは、枠に電流が流れるおそれがあります。"}, {"q": "枠をはがしたあと、上行大動脈の壁が薄くなっていた。考える対応はどれか。", "choices": ["そのまま閉じる", "パッチでの補強や上行大動脈の置換", "抗凝固薬を増やす", "もう一度 TAVI 弁を入れる"], "correct": 1, "explain": "はがす操作で壁が薄くなったり傷んだりすることがあります。その場合はパッチで補強するか、上行大動脈を人工血管に置き換えます。冠動脈の入口まで傷んでいれば基部置換を考えます。"}, {"q": "再 TAVI で心配される合併症として、特に重要なのはどれか。", "choices": ["古い弁尖が冠動脈の入口をふさぐ", "胸骨の感染", "気胸", "声がかれる"], "correct": 0, "explain": "古い弁の中に新しい弁を広げると、古い弁尖が外へ押しやられて冠動脈の入口をふさぐことがあります。この危険が高いときは、摘出して外科用の弁に替えることを考えます。"}];
+  let idx=0,score=0,answered=false;
+  const qText=document.getElementById('questionText'),choicesEl=document.getElementById('choices'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),progress=document.getElementById('progress'),scoreEl=document.getElementById('score'),scoreDisplay=document.getElementById('scoreDisplay'),finalScore=document.getElementById('finalScore'),comment=document.getElementById('comment'),restartBtn=document.getElementById('restartBtn');
+  function renderQ(){answered=false;const q=questions[idx];progress.textContent=`問題 ${idx+1} / ${questions.length}`;qText.textContent=q.q;choicesEl.innerHTML='';feedback.classList.remove('show','ok','ng');nextBtn.disabled=true;q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='quiz-choice';b.textContent=`${String.fromCharCode(65+i)}. ${c}`;b.addEventListener('click',()=>selectAnswer(i,b));choicesEl.appendChild(b)})}
+  function selectAnswer(i,btn){if(answered)return;answered=true;const q=questions[idx];const all=choicesEl.querySelectorAll('.quiz-choice');all.forEach(b=>b.disabled=true);if(i===q.correct){btn.classList.add('correct');feedback.className='quiz-feedback show ok';feedback.innerHTML=`<strong>⭕ 正解!</strong> ${q.explain}`;score++}else{btn.classList.add('wrong');all[q.correct].classList.add('correct');feedback.className='quiz-feedback show ng';feedback.innerHTML=`<strong>❌ 不正解。</strong> 正解は <strong>${String.fromCharCode(65+q.correct)}</strong>。 ${q.explain}`}scoreEl.textContent=`得点: ${score} / ${idx+1}`;nextBtn.disabled=false;nextBtn.textContent=idx===questions.length-1?'結果を見る':'次へ →'}
+  nextBtn.addEventListener('click',()=>{if(idx===questions.length-1)showResult();else{idx++;renderQ()}});
+  function showResult(){document.getElementById('questionText').style.display='none';choicesEl.style.display='none';feedback.style.display='none';nextBtn.style.display='none';progress.style.display='none';scoreEl.style.display='none';finalScore.textContent=`${score} / ${questions.length}`;const pct=score/questions.length;comment.textContent=pct===1?'🏆 満点!':pct>=.75?'👏 素晴らしい!':pct>=.5?'💪 良いペース':'📚 復習しましょう';scoreDisplay.classList.add('show')}
+  restartBtn.addEventListener('click',()=>{idx=0;score=0;['questionText','choices','feedback','nextBtn','progress','score'].forEach(id=>document.getElementById(id).style.display='');scoreEl.textContent='得点: 0 / 0';scoreDisplay.classList.remove('show');renderQ()});
+  renderQ();
+</script>
+
+
+<script>
+(function(){
+  if(document.querySelector('.topbar-actions')) return;
+  if(!document.getElementById('menuToggle')) return;
+  var wrap=document.createElement('div');
+  wrap.className='topbar-actions';
+  var mb=document.createElement('label');
+  mb.setAttribute('for','menuToggle');
+  mb.className='topbar-btn topbar-menu';
+  mb.innerHTML='<span class="tb-icon">📚</span><span class="tb-text">メニュー</span>';
+  mb.setAttribute('aria-label','ページメニュー');
+  mb.setAttribute('role','button');
+  mb.setAttribute('tabindex','0');
+  wrap.appendChild(mb);
+  document.body.appendChild(wrap);
+})();
+</script>
+
+<script>
+/* === Interactive widgets (TAVR explant page) === */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function press(btns, cur){ for(var i=0;i<btns.length;i++){ var on=btns[i]===cur; btns[i].classList.toggle('active',on); btns[i].setAttribute('aria-pressed', on?'true':'false'); } }
+  function show(el,on){ if(el) el.style.display=on?'':'none'; }
+
+  /* ---- A: device x step ---- */
+  (function(){
+    var box=$('txsteps'); if(!box) return;
+    var S=[
+      {g:'人工心肺につなぎ、大動脈を遮断して心臓を止める',
+       bev:'通常の AVR と同じ位置で遮断できることが多い',
+       sev:'枠の上端より遠位で遮断する。送血も遠位(上行大動脈の遠位、弓部、腋窩動脈など)',
+       w:'遮断鉗子で金属の枠をはさまない。CT で枠の上端の高さを確かめておく'},
+      {g:'大動脈を切り開いて、弁が見えるようにする',
+       bev:'通常の AVR と同じく STJ の少し上で切る',
+       sev:'枠の上端より上で切る方法と、通常の高さで切って枠を下から扱う方法がある',
+       w:'枠の金属に沿って切ると壁が裂けやすい。冠動脈の入口の位置を意識する'},
+      {g:'枠と大動脈の壁の間(新生内膜)をはがす',
+       bev:'主に弁輪の部分をはがす。比較的はがしやすい',
+       sev:'弁輪に加えて、上行大動脈の壁にくっついた枠の上端もはがす',
+       w:'深くはがしすぎると壁が薄くなる。冠動脈の入口のまわりは特に慎重に'},
+      {g:'枠を内側へすぼめて、壁から離す',
+       bev:'鉗子で枠の端を内側へ巻きこむ。硬いときは枠を縦に切る',
+       sev:'枠の上端に糸を通してしめる(tourniquet)。冷やして柔らかくする方法もある',
+       w:'無理に引っぱると、壁や弁輪が裂ける。少しずつ、全周を均等に'},
+      {g:'枠を取り出し、残りがないか確かめる',
+       bev:'すぼめた枠を回しながら引き抜く',
+       sev:'しめた糸を持ち手にして、はがしながら引き抜く',
+       w:'網目や内膜のかけらを残さない。弁輪・冠動脈の入口・左心室の中を洗う'},
+      {g:'弁輪と基部を確かめて、外科用の人工弁を入れる',
+       bev:'弁輪がきれいなら、通常の AVR と同じように弁を縫いつける',
+       sev:'上行大動脈の壁が傷んでいれば、パッチや上行置換、基部置換を加える',
+       w:'弁輪が小さいときは弁輪拡大を考える。感染例では壊れた組織をしっかり取り除く'}
+    ];
+    var dev='bev', step=0;
+    var dbtns=box.querySelectorAll('[data-d]'), sbtns=box.querySelectorAll('[data-s]'), dots=box.querySelectorAll('.ix-step-dot');
+    function render(){
+      var b=dev==='bev';
+      show($('sx-bev'), b && step<=2);
+      show($('sx-sev'), !b && step<=2);
+      show($('sx-bev-c'), b && step===3);
+      show($('sx-sev-c'), !b && step===3);
+      show($('sx-out'), step===4);
+      show($('sx-new'), step===5);
+      show($('sx-clamp-bev'), b && step===0);
+      show($('sx-clamp-sev'), !b && step===0);
+      show($('sx-inc-bev'), b && step===1);
+      show($('sx-inc-sev'), !b && step===1);
+      show($('sx-int-bev'), b && step===2);
+      show($('sx-int-sev'), !b && step===2);
+      show($('sx-tool'), step===2);
+      $('sx-r1').textContent=S[step].g;
+      $('sx-r2').textContent=b?S[step].bev:S[step].sev;
+      $('sx-r3').textContent=S[step].w;
+      for(var m=0;m<dots.length;m++){ dots[m].classList.toggle('done',m<step); dots[m].classList.toggle('cur',m===step); }
+    }
+    for(var i=0;i<dbtns.length;i++){ dbtns[i].addEventListener('click',function(){ press(dbtns,this); dev=this.getAttribute('data-d'); render(); }); }
+    for(var j=0;j<sbtns.length;j++){ sbtns[j].addEventListener('click',function(){ press(sbtns,this); step=+this.getAttribute('data-s'); render(); }); }
+    render();
+  })();
+
+  /* ---- B: explant or redo ---- */
+  (function(){
+    var box=$('txpick'); if(!box) return;
+    var R='#c62828', B='#1565c0', P='#6a1b9a';
+    var M={
+      ie:{who:'→ 外科的摘出', col:R,
+        why:'感染した人工弁は、中にもう1つ弁を入れても治りません。TAVI 弁を取り除き、感染した組織をしっかり取り除いてから、新しい弁を入れます。膿瘍で弁輪が壊れていれば、パッチや基部置換で作り直します。'},
+      old:{who:'→ もう一度 TAVI を優先して考える', col:B,
+        why:'開胸手術のリスクが高い人では、体への負担が小さい再 TAVI がまず候補になります。ただし、冠動脈がふさがる危険や、弁が小さくなりすぎないかを CT で確かめてから決めます。'},
+      cor:{who:'→ 外科的摘出を考える(再 TAVI の工夫も検討)', col:P,
+        why:'再 TAVI では、古い弁の弁尖が外へ押しやられて、冠動脈の入口をふさぐおそれがあります。弁尖を切り裂いてから入れる工夫もありますが、危険が高いと判断すれば、摘出して外科用の弁に替えます。'},
+      ppm:{who:'→ 外科的摘出 + 弁輪拡大を考える', col:R,
+        why:'小さい弁の中にもう1つ入れると、さらに狭くなります。若く活動的な人では、摘出したうえで弁輪を広げ、大きめの弁を入れることを考えます。'},
+      mv:{who:'→ 外科的摘出 + 同時手術', col:R,
+        why:'僧帽弁や上行大動脈も治す必要があるなら、開胸手術で一度にまとめて治すほうが合理的です。TAVI 弁の摘出、僧帽弁の手術、上行大動脈の置換を同時に行います。'}
+    };
+    var btns=box.querySelectorAll('[data-p]');
+    function set(k){ var p=M[k]; $('tx-who').textContent=p.who; $('tx-who').style.color=p.col; $('tx-box').style.borderColor=p.col; $('tx-why').textContent=p.why; }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-p')); }); }
+    set('ie');
+  })();
+})();
+</script>
+
+<script>
+/* fit-figures: tap a diagram on a phone to view it enlarged */
+(function(){
+  var mq=window.matchMedia('(max-width:600px)');
+  var sel='.diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg';
+  var svgs=document.querySelectorAll(sel);
+  for(var i=0;i<svgs.length;i++){(function(svg){
+    var box=svg.parentElement; if(box.querySelector(':scope > .fz-hint')) return;
+    var h=document.createElement('span'); h.className='fz-hint'; h.textContent='🔍 図をタップすると拡大できます';
+    svg.parentNode.insertBefore(h,svg.nextSibling); svg.classList.add('fz-tap');
+    svg.addEventListener('click',function(e){
+      if(!mq.matches) return;
+      if(e.target.closest && e.target.closest('a,button,input,[data-s],[data-e],[data-p],[onclick]')) return;
+      if(getComputedStyle(e.target).cursor==='pointer') return;
+      open(svg);
+    });
+  })(svgs[i]);}
+  function open(svg){
+    var ph=document.createComment('fz'); svg.parentNode.insertBefore(ph,svg);
+    var ov=document.createElement('div'); ov.className='fz-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','拡大した図');
+    ov.innerHTML='<div class="fz-bar"><button type="button" class="fz-zoom">全体を表示</button><span>指でずらして見られます。横向きにすると見やすくなります</span><button type="button" class="fz-close">閉じる ✕</button></div><div class="fz-body big"></div>';
+    var body=ov.querySelector('.fz-body'); body.appendChild(svg);
+    document.body.appendChild(ov); var ofl=document.body.style.overflow; document.body.style.overflow='hidden';
+    var zb=ov.querySelector('.fz-zoom');
+    zb.onclick=function(){var big=body.classList.toggle('big'); body.classList.toggle('fit',!big); zb.textContent=big?'全体を表示':'拡大';};
+    function close(){ ph.parentNode.insertBefore(svg,ph); ph.remove(); ov.remove(); document.body.style.overflow=ofl; document.removeEventListener('keydown',esc); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    ov.querySelector('.fz-close').onclick=close; document.addEventListener('keydown',esc);
+    ov.querySelector('.fz-close').focus();
+  }
+})();
+</script>
+
+</body>
+</html>
