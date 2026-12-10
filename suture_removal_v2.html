@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創部の抜糸 ― 時期・手順・縫い方別の抜き方 ― 医学生のために (v2)</title>
+<meta name="description" content="創部の抜糸の時期(部位別の目安)、準備と抜く前の確認、糸を切る位置と引く向き、縫い方ごとの抜き方、ステープラーの外し方、抜糸のあとの注意、心臓血管外科の創での注意を、シェーマと動かせる図で整理する">
+<style>
+  :root{
+    --navy:#0b2545;--navy-light:#13315c;--navy-dark:#06182f;
+    --accent:#c62828;--accent-light:#ef5350;--accent-dark:#8e0000;
+    --bg:#f7f8fa;--bg-alt:#eef2f7;--card:#fff;
+    --text:#1a1a1a;--text-light:#3a4150;--muted:#5a6473;--border:#e1e5ea;
+    --success:#2e7d32;--warn:#ef6c00;--danger:#c62828;
+    --shadow-sm:0 2px 8px rgba(11,37,69,.06);
+    --shadow:0 4px 16px rgba(11,37,69,.10);
+    --shadow-lg:0 12px 32px rgba(11,37,69,.18);
+    --shadow-xl:0 20px 48px rgba(11,37,69,.25);
+    --ease:cubic-bezier(.4,0,.2,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:hidden}
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(11,37,69,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:padding .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);padding:.9rem 1.2rem}
+  .site-header.scrolled{padding:.5rem 1.2rem;background:rgba(11,37,69,.96);box-shadow:0 2px 16px rgba(0,0,0,.18)}
+  .site-header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .site-logo{color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.5rem;transition:font-size .3s var(--ease);line-height:1.3}
+  .site-logo .logo-icon{font-size:1.3rem;line-height:1}
+  .site-logo .logo-text{letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+  .site-header.scrolled .site-logo{font-size:.88rem}
+  .site-nav{display:none;gap:.3rem;align-items:center}
+  @media (min-width:880px){.site-nav{display:flex}}
+  .site-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.83rem;padding:.4rem .75rem;border-radius:6px;transition:all .2s var(--ease);font-weight:500}
+  .site-nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  .site-nav a.cta{background:var(--accent);color:#fff}
+  .site-nav a.cta:hover{background:var(--accent-light);box-shadow:0 4px 12px rgba(198,40,40,.4)}
+  .menu-btn{background:rgba(255,255,255,.15);color:#fff;border:none;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:background .2s;font-family:inherit;line-height:1}
+  .menu-btn:hover{background:rgba(255,255,255,.25)}
+  .hero{position:relative;min-height:72vh;min-height:72dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;padding:7rem 1.2rem 5rem;background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 35%,var(--navy-light) 70%,#1a3a6b 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.16) 1px, transparent 0),radial-gradient(circle at 1px 1px, rgba(239,83,80,.10) 1px, transparent 0);background-size:36px 36px,72px 72px;background-position:0 0,18px 18px;opacity:.45;pointer-events:none}
+  .hero::after{content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;background:linear-gradient(135deg,transparent 0%,rgba(198,40,40,.18) 50%,transparent 100%);transform:rotate(-12deg);pointer-events:none}
+  .hero-bg-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.10;pointer-events:none;mix-blend-mode:screen}
+  .hero-inner{position:relative;z-index:2;max-width:920px;margin:0 auto;text-align:center;animation:heroIn 1s var(--ease-out) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:99px;border:1px solid rgba(255,255,255,.22);margin-bottom:1.3rem;font-weight:500}
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent-light);box-shadow:0 0 12px var(--accent-light);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.5}}
+  .hero h1{font-size:clamp(1.6rem,5vw,3rem);font-weight:700;letter-spacing:.02em;margin-bottom:1rem;line-height:1.32;text-shadow:0 2px 24px rgba(0,0,0,.3)}
+  .hero h1 .accent{background:linear-gradient(135deg,var(--accent-light),#ff8a80);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero .lead{font-size:clamp(.92rem,2.2vw,1.1rem);opacity:.94;max-width:680px;margin:0 auto 1.6rem;line-height:1.85;font-weight:400}
+  .hero-meta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .hero-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;padding:.35rem .85rem;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:500;backdrop-filter:blur(4px)}
+  .hero-chip strong{font-weight:700;color:#ffcdd2}
+  .scroll-indicator{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.7rem;letter-spacing:.25em;text-align:center;animation:fadeIn 1.5s ease 1s both;text-decoration:none}
+  .scroll-indicator .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,.55);border-radius:13px;margin:0 auto .5rem;position:relative}
+  .scroll-indicator .mouse::after{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:6px;background:#fff;border-radius:2px;animation:scrollDot 1.8s ease-in-out infinite}
+  @keyframes scrollDot{0%{opacity:1;transform:translate(-50%,0)}80%{opacity:0;transform:translate(-50%,12px)}100%{opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .section-nav{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow-sm)}
+  .section-nav-inner{display:flex;gap:.2rem;padding:.5rem .8rem;min-width:max-content;max-width:1200px;margin:0 auto}
+  .section-nav a{color:var(--text-light);text-decoration:none;font-size:.82rem;padding:.5rem .9rem;border-radius:6px;white-space:nowrap;transition:all .15s var(--ease);font-weight:500}
+  .section-nav a:hover{background:#fff0f0;color:var(--accent)}
+  .section-nav a.home{background:var(--navy);color:#fff}
+  .section-nav a.home:hover{background:var(--navy-light);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:2rem 1.2rem 3rem}
+  section.content{background:#fff;border-radius:14px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;box-shadow:var(--shadow);border:1px solid transparent;transition:box-shadow .3s var(--ease)}
+  section.content:hover{box-shadow:var(--shadow-lg)}
+  section.content h2{color:var(--navy);font-size:clamp(1.2rem,3.5vw,1.55rem);font-weight:700;padding:0;margin-bottom:1.2rem;display:flex;align-items:center;gap:.75rem;border:none}
+  section.content h2::before{content:"";display:inline-block;width:6px;height:1.6em;background:linear-gradient(180deg,var(--accent),var(--accent-light));border-radius:3px;flex-shrink:0}
+  section.content h3{color:var(--navy-light);font-size:1.05rem;margin:1.4rem 0 .7rem;font-weight:700}
+  section.content p,section.content li{font-size:.95rem;line-height:1.85}
+  section.content ul,section.content ol{padding-left:1.4rem;margin:.6rem 0}
+  section.content a{color:var(--accent)}
+  .disclaimer{background:linear-gradient(135deg,#fff8e1,#ffe082);border-left:5px solid var(--warn);padding:1rem 1.2rem;margin-bottom:1.5rem;border-radius:10px;font-size:.88rem;display:flex;gap:.7rem;align-items:flex-start;box-shadow:var(--shadow-sm)}
+  .disclaimer-icon{font-size:1.5rem;flex-shrink:0;line-height:1.2}
+  .disclaimer-text{color:#5a3000;flex:1}
+  .disclaimer-text strong{color:var(--navy);display:block;margin-bottom:.25rem;font-size:.95rem}
+  .disclaimer-text u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+  .callout{background:#fff8e1;border-left:4px solid var(--warn);padding:.85rem 1.1rem;border-radius:8px;margin:.9rem 0;font-size:.88rem}
+  .callout.tip{background:#e3f2fd;border-left-color:#1976d2}
+  .callout.danger{background:#ffebee;border-left-color:var(--danger)}
+  .callout.evidence{background:#e8f5e9;border-left-color:var(--success)}
+  .callout strong{color:var(--navy)}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);margin:.8rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+  th,td{padding:.75rem .7rem;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafbfd}
+  .component-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+  .component-card{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:10px;padding:1rem 1.1rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .component-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .component-card h4{color:var(--navy);font-size:.95rem;margin-bottom:.3rem}
+  .component-card .role{font-size:.76rem;color:var(--accent);margin-bottom:.3rem;font-weight:600}
+  .component-card p{font-size:.85rem}
+  .diagram-wrap{background:#fafbfd;border-radius:12px;padding:1.2rem;text-align:center;border:1px solid var(--border);margin:1.2rem 0}
+  .diagram-wrap svg{max-width:100%;height:auto}
+  .diagram-caption{font-size:.83rem;color:var(--text);margin-top:.7rem;text-align:left;line-height:1.7}
+  .num-highlight{display:inline-block;background:var(--accent);color:#fff;padding:.1rem .5rem;border-radius:5px;font-weight:700;font-size:.95rem}
+  .key-box{background:linear-gradient(135deg,#fff5f5,#ffebee);border:2px solid var(--accent);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0;color:var(--navy);font-weight:600;font-size:1.02rem;text-align:center;box-shadow:var(--shadow)}
+  .vs-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.vs-grid{grid-template-columns:1fr 1fr}}
+  .vs-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .vs-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .vs-card.left{border-color:#1976d2}
+  .vs-card.right{border-color:var(--accent)}
+  .vs-card h4{font-size:1rem;margin-bottom:.5rem}
+  .vs-card.left h4{color:#1976d2}
+  .vs-card.right h4{color:var(--accent)}
+  .vs-card ul{padding-left:1.3rem;font-size:.88rem}
+  .vs-card li{margin-bottom:.25rem;line-height:1.65}
+  .strategy-grid{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.8rem}
+  @media (min-width:760px){.strategy-grid{grid-template-columns:repeat(3,1fr)}}
+  .strategy-card{background:#fff;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+  .strategy-card.s1{border-color:#1976d2}
+  .strategy-card.s2{border-color:var(--warn)}
+  .strategy-card.s3{border-color:var(--success)}
+  .strategy-card h4{font-size:.98rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .strategy-card.s1 h4{color:#1976d2}
+  .strategy-card.s2 h4{color:var(--warn)}
+  .strategy-card.s3 h4{color:var(--success)}
+  .strategy-card h4 small{font-size:.78rem;font-weight:500;color:var(--muted)}
+  .strategy-card p,.strategy-card li{font-size:.85rem;line-height:1.7}
+  .strategy-card ul{padding-left:1.2rem;margin:.3rem 0}
+  .badge{display:inline-block;font-size:.7rem;padding:.12rem .5rem;border-radius:99px;background:#eef2f7;color:var(--navy);font-weight:600;margin-right:.3rem;margin-bottom:.2rem}
+  .badge.acp{background:#e8f5e9;color:var(--success)}
+  .badge.dhca{background:#e3f2fd;color:#1976d2}
+  .badge.rcp{background:#fff3e0;color:var(--warn)}
+  .quiz{background:#f5f8fc;border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+  .quiz-q{font-weight:600;margin-bottom:.9rem;color:var(--navy);font-size:1rem}
+  .quiz-choices{display:grid;gap:.55rem}
+  .quiz-choice{background:#fff;border:2px solid var(--border);border-radius:10px;padding:.8rem 1rem;cursor:pointer;text-align:left;font-size:.92rem;font-family:inherit;transition:all .15s var(--ease);min-height:44px}
+  .quiz-choice:hover{border-color:var(--accent-light);transform:translateX(2px)}
+  .quiz-choice.correct{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+  .quiz-choice.wrong{background:#ffebee;border-color:var(--accent);color:var(--accent)}
+  .quiz-choice:disabled{cursor:default}
+  .quiz-feedback{margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;font-size:.88rem;display:none;line-height:1.7}
+  .quiz-feedback.show{display:block}
+  .quiz-feedback.ok{background:#e8f5e9;color:var(--success)}
+  .quiz-feedback.ng{background:#ffebee;color:var(--accent)}
+  .quiz-controls{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+  .btn{background:var(--accent);color:#fff;border:none;padding:.7rem 1.4rem;border-radius:8px;cursor:pointer;font-size:.92rem;font-family:inherit;font-weight:600;transition:all .2s var(--ease);box-shadow:0 2px 8px rgba(198,40,40,.25)}
+  .btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(198,40,40,.35)}
+  .btn:disabled{background:#ccc;cursor:not-allowed;box-shadow:none;transform:none}
+  .progress{font-size:.82rem;color:var(--muted)}
+  .score-display{text-align:center;padding:1.6rem;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;border-radius:12px;margin-top:1.2rem;display:none}
+  .score-display.show{display:block}
+  .score-display .big{font-size:2.6rem;font-weight:800;margin:.5rem 0}
+  .site-footer{background:var(--navy-dark);color:rgba(255,255,255,.75);padding:3rem 1.2rem 1.5rem;text-align:center;margin-top:2rem}
+  .site-footer .footer-inner{max-width:1100px;margin:0 auto}
+  .site-footer h4{color:#fff;font-size:1rem;margin-bottom:.5rem}
+  .site-footer .copyright{font-size:.78rem;opacity:.55;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+  .site-footer a{color:var(--accent-light);text-decoration:none;transition:color .2s}
+  .site-footer a:hover{color:#fff}
+  .footer-links{display:flex;gap:1.4rem;justify-content:center;margin:1rem 0;flex-wrap:wrap;font-size:.85rem}
+  .back-to-top{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(198,40,40,.4);opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:200;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center}
+  .back-to-top.show{opacity:1;pointer-events:auto}
+  .back-to-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(198,40,40,.55)}
+  .menu-toggle-input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);z-index:1500;cursor:pointer}
+  #menuToggle:checked ~ .drawer-backdrop{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;width:min(360px,90vw);height:100vh;height:100dvh;background:#fff;transform:translateX(100%);transition:transform .35s var(--ease-out);z-index:1501;box-shadow:-8px 0 32px rgba(0,0,0,.2);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+  #menuToggle:checked ~ .drawer{transform:translateX(0)}
+  .drawer-head{background:var(--navy);color:#fff;padding:1rem 1.2rem;display:flex;justify-content:flex-start;align-items:center;gap:.6rem;flex-shrink:0}
+  .drawer-head h3{font-size:1.05rem;font-weight:600;margin:0}
+  .drawer-close{background:transparent;border:none;color:#fff;font-size:1.8rem;cursor:pointer;padding:0;line-height:1;font-family:inherit;border-radius:8px;transition:background .15s;display:flex;align-items:center;justify-content:center;width:44px;height:44px;touch-action:manipulation}
+  .drawer-close:hover{background:rgba(255,255,255,.15)}
+  .drawer-search{padding:.7rem 1rem;border-bottom:1px solid var(--border);flex-shrink:0;background:#fafbfd}
+  .drawer-search input{width:100%;padding:.6rem .85rem;font-size:.92rem;border:1px solid var(--border);border-radius:8px;font-family:inherit}
+  .drawer-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:.4rem 0 2rem}
+  .drawer-section h4{color:var(--navy);font-size:.78rem;padding:1rem 1.2rem .35rem;font-weight:700;background:#f5f8fc;border-top:1px solid var(--border)}
+  .drawer-section:first-child h4{border-top:none}
+  .drawer ul{list-style:none;padding:0;margin:0}
+  .drawer-content a{display:block;padding:.75rem 1.2rem;color:var(--text);text-decoration:none;font-size:.92rem;border-bottom:1px solid #f0f2f6;transition:background .15s;min-height:44px}
+  .drawer-content a:hover{background:#fff0f0;color:var(--accent)}
+  .drawer-content a.current{background:#fff0f0;color:var(--accent);font-weight:600;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px)}
+  .drawer-section.empty{display:none}
+  .drawer-content a.hidden{display:none}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-eyebrow .dot,.scroll-indicator .mouse::after{animation:none}}
+  @media (max-width:480px){
+    main{padding:1.5rem .8rem 3rem}
+    section.content{padding:1.3rem 1rem}
+    .hero{padding:6rem 1rem 4rem;min-height:auto}
+    .key-box{font-size:.95rem;padding:1rem 1.1rem}
+    .site-logo .logo-text{max-width:48vw}
+    .version-switch{bottom:14px;left:14px;padding:.45rem .85rem;font-size:.76rem}
+  }
+  .menu-toggle{display:none}
+  .page-nav-badge{display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--accent);font-size:.72rem;min-width:1.6em;height:1.6em;border-radius:999px;padding:0 .35em;font-weight:700}
+  .version-switch:focus-visible{outline:2px solid var(--accent-light, #ef5350);outline-offset:3px}
+  .topbar-actions{position:fixed;top:12px;right:12px;z-index:2000;display:inline-flex;gap:.35rem;align-items:center}
+  .topbar-btn{display:inline-flex;align-items:center;gap:.3rem;background:rgba(11,37,69,.9);color:#fff;padding:.42rem .8rem;border-radius:99px;text-decoration:none;font-size:.76rem;font-weight:600;border:1.5px solid rgba(255,255,255,.45);font-family:inherit;transition:all .2s ease;white-space:nowrap;line-height:1.2;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.25);user-select:none;-webkit-tap-highlight-color:transparent}
+  .topbar-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.7);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .topbar-menu:hover{background:rgba(11,37,69,1)}
+  .topbar-switch:hover{background:rgba(198,40,40,.95);box-shadow:0 4px 16px rgba(198,40,40,.4)}
+  .topbar-btn .tb-icon{font-size:.95rem;line-height:1}
+  .page-nav{display:none !important}
+  .site-header .menu-btn{display:none !important}
+  .site-header .site-nav{display:none !important}
+  .version-switch{display:none !important}
+  @media (max-width:480px){
+    .topbar-actions{top:9px;right:9px;gap:.25rem}
+    .topbar-btn{padding:.34rem .58rem;font-size:.7rem}
+    .topbar-btn .tb-text{display:none}
+    .topbar-btn .tb-icon{font-size:1.05rem}
+  }
+  .drawer-content a.weekly-link{background:linear-gradient(135deg,#fff5f5,#ffebee);color:var(--accent);font-weight:700;border-left:4px solid var(--accent);padding-left:calc(1.2rem - 4px);position:relative;animation:weeklyLinkBlink 2.2s ease-in-out infinite}
+  .drawer-content a.weekly-link:hover{background:linear-gradient(135deg,#ffebee,#ffcdd2);color:var(--accent-dark,#8e0000)}
+  .drawer-content a.weekly-link::after{content:"NEW";position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);background:var(--accent);color:#fff;font-size:.62rem;font-weight:800;padding:.12rem .45rem;border-radius:99px;letter-spacing:.04em}
+  @keyframes weeklyLinkBlink{0%,100%{box-shadow:inset 0 0 0 0 rgba(198,40,40,.0)}50%{box-shadow:inset 4px 0 0 0 rgba(198,40,40,.55)}}
+  @media (prefers-reduced-motion:reduce){.drawer-content a.weekly-link{animation:none}}
+  /* === Interactive widgets === */
+  .ix-wrap{background:linear-gradient(135deg,#f7fbff,#eef4fb);border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.3rem 1.5rem;margin:1.5rem 0;box-shadow:var(--shadow-sm);position:relative}
+  .ix-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;letter-spacing:.1em;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-light));padding:.3rem .75rem;border-radius:99px;margin-bottom:.7rem}
+  .ix-title{font-size:1.08rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;line-height:1.4}
+  .ix-sub{font-size:.85rem;color:var(--muted);margin-bottom:.6rem;line-height:1.65}
+  .ix-svg-frame{background:#fff;border:1px solid var(--border);border-radius:12px;padding:.5rem;margin:.6rem 0}
+  .ix-svg-frame svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .ix-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .2rem}
+  .ix-btn{background:#fff;border:2px solid var(--border);color:var(--navy);border-radius:10px;padding:.5rem .85rem;font-family:inherit;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .18s var(--ease);min-height:42px;display:inline-flex;align-items:center;gap:.35rem;-webkit-tap-highlight-color:transparent}
+  .ix-btn:hover{border-color:var(--accent-light);transform:translateY(-1px)}
+  .ix-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 10px rgba(198,40,40,.28)}
+  .ix-btn.play{background:var(--navy);color:#fff;border-color:var(--navy);margin-left:auto}
+  .ix-btn.play.active{background:var(--accent);border-color:var(--accent)}
+  .ix-btn:focus-visible,.ix-range:focus-visible{outline:3px solid #1976d2;outline-offset:2px}
+  .flow{stroke-dasharray:7 11;animation:flowMove 1s linear infinite}
+  @keyframes flowMove{to{stroke-dashoffset:-18}}
+  .flow-off{animation:none;opacity:0}
+  .ix-readout{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+  .ix-chip{flex:1 1 130px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--navy-light);border-radius:9px;padding:.5rem .7rem}
+  .ix-chip .k{font-size:.68rem;color:var(--muted);font-weight:700}
+  .ix-chip .v{font-size:1rem;font-weight:800;color:var(--navy);line-height:1.3}
+  .ix-phase-desc{background:#fff;border:1px dashed var(--border);border-radius:10px;padding:.7rem .9rem;margin-top:.7rem;font-size:.88rem;color:var(--text);line-height:1.75;min-height:3.4em}
+  .ix-phase-desc b{color:var(--accent)}
+  .ix-step-track{display:flex;gap:.3rem;margin:.4rem 0 .2rem}
+  .ix-step-dot{flex:1;height:6px;border-radius:3px;background:var(--border);transition:background .3s}
+  .ix-step-dot.done{background:var(--accent-light)}
+  .ix-step-dot.cur{background:var(--accent)}
+  .ix-toggle-row{display:flex;flex-wrap:wrap;gap:1rem;margin:.4rem 0 .2rem}
+  .ix-toggle-grp{flex:1 1 210px}
+  .ix-toggle-grp .lbl{font-size:.78rem;font-weight:700;color:var(--navy);margin-bottom:.1rem}
+  .ix-slider-row{display:flex;align-items:center;gap:.7rem;margin:.5rem 0}
+  .ix-slider-row label{flex:0 0 7.5em;font-size:.82rem;font-weight:700;color:var(--navy)}
+  .ix-slider-row output{flex:0 0 6.2em;text-align:right;font-weight:800;color:var(--accent);font-size:.95rem;font-variant-numeric:tabular-nums}
+  .ix-range{flex:1;min-width:0;accent-color:var(--accent);height:32px}
+  .ix-note{font-size:.76rem;color:var(--muted);margin-top:.5rem;line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+  @media (max-width:600px){
+    .ix-btn.play{margin-left:0}
+    .ix-wrap{padding:1rem .75rem 1.2rem}.ix-svg-frame{padding:.3rem}
+    .ix-svg-frame.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ix-svg-frame.scroll svg{min-width:580px;max-width:none}
+    .ix-slider-row{flex-wrap:wrap}.ix-slider-row label{flex:1 1 auto}.ix-range{flex:1 1 100%;order:3}
+  }
+  /* small screens: keep diagrams legible; scroll inside the frame instead of shrinking text */
+  @media (max-width:600px){
+    .diagram-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-wrap > svg{min-width:600px}
+    .diagram-wrap::after{content:"← 図は横にスクロールできます →";display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+  }
+  /* --- page-specific --- */
+  .vs-card.mt{border-color:#1565c0}.vs-card.mt h4{color:#1565c0}
+  .vs-card.tr{border-color:#6a1b9a}.vs-card.tr h4{color:#6a1b9a}
+  .vs-card h5{font-size:.86rem;margin:.6rem 0 .2rem;color:var(--navy)}
+  .ix-controls.col1 .ix-btn{flex:1 1 100%;text-align:left}
+  .mt-verdict{border-radius:12px;padding:.9rem 1rem;margin:.7rem 0 .2rem;border:2px solid var(--border);background:#fff}
+  .mt-verdict .who{font-weight:800;font-size:1.05rem;margin-bottom:.3rem}
+  .tx-chip .v{font-size:.86rem;font-weight:600;line-height:1.5}
+  .tx-chip{flex:1 1 200px}
+  .ref-list{padding-left:1.4rem;font-size:.88rem;line-height:1.7}
+  .ref-list li{margin:.35rem 0}
+  /* keep the scroll cue below the hero text */
+  .hero{padding-bottom:6.5rem}
+  /* fit-figures: on phones show the whole diagram; tap to enlarge */
+  .fz-hint{display:none}
+  @media (max-width:600px){
+    .diagram-wrap,.diagram,.temp-timeline-wrap,.ix-svg-frame.scroll{overflow-x:visible!important}
+    .diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg{min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important}
+    .diagram-wrap::after{content:none!important}
+    .diagram-wrap,.diagram,.temp-timeline-wrap{padding:.5rem!important}.ix-svg-frame.scroll{padding:.2rem!important}
+    .fz-hint{display:block;font-size:.72rem;color:#5a6473;text-align:center;margin-top:.35rem}
+    .fz-tap{cursor:zoom-in}
+  }
+  .fz-ov{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column}
+  .fz-bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.6rem .8rem;background:#0b2545;color:#fff;font-size:.85rem}
+  .fz-bar span{flex:1;font-size:.75rem;line-height:1.35;text-align:center}
+  .fz-bar button{white-space:nowrap;flex:none;font:inherit;font-weight:700;border:0;border-radius:8px;padding:.5rem .9rem;background:#fff;color:#0b2545;min-height:40px}
+  .fz-bar .fz-close{background:#c62828;color:#fff}
+  .fz-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:.6rem;display:flex;align-items:center}
+  .fz-body.fit{align-items:center}
+  .fz-body svg{flex:none;display:block;height:auto!important;min-width:0!important;max-width:none!important;margin:auto}
+  .fz-body.fit svg{width:100%!important}
+  .fz-body.big svg{width:220%!important}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="menuToggle" class="menu-toggle-input" aria-label="ページメニュー">
+
+<header class="site-header" id="siteHeader">
+  <div class="site-header-inner">
+    <a href="index_v2.html" class="site-logo">
+      <span class="logo-icon">🫀</span>
+      <span class="logo-text">Heart of Medicine</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#timing">時期</a>
+      <a href="#steps">手順</a>
+      <a href="#types">縫い方別</a>
+      <a href="#cvs">心臓外科の創</a>
+      <a href="index_v2.html" class="cta">トップ</a>
+    </nav>
+    <label for="menuToggle" class="menu-btn" role="button" aria-haspopup="dialog" aria-label="メニューを開く">☰</label>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-bg-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ef5350" stop-opacity=".8"/>
+        <stop offset="100%" stop-color="#ef5350" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <circle cx="300" cy="280" r="120" fill="none" stroke="#fff" stroke-width="1"/>
+    <circle cx="900" cy="500" r="160" fill="none" stroke="url(#lg1)" stroke-width="1.5"/>
+    <path d="M 100 600 Q 600 200 1100 600" stroke="#fff" stroke-width="1" fill="none"/>
+    <path d="M 200 400 Q 600 100 1000 350" stroke="#ef5350" stroke-width="1" fill="none" opacity=".6"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-eyebrow"><span class="dot"></span> Clinical Skills · Wound Care</span>
+    <h1>創部の抜糸 ― <span class="accent">いつ・どう抜くか</span></h1>
+    <p class="lead">抜糸は、病棟や外来で研修医が最初に任される処置のひとつです。抜く時期の目安、糸を切る位置と引く向き、縫い方ごとの抜き方、ステープラーの外し方、抜いてはいけないサインを、シェーマで確かめます。</p>
+    <div class="hero-meta">
+      <span class="hero-chip">🎓 <strong>全学年</strong> 対象</span>
+      <span class="hero-chip">📊 <strong>10</strong> セクション</span>
+      <span class="hero-chip">🎚 <strong>2</strong> つの動かせる図</span>
+      <span class="hero-chip">❓ <strong>8</strong> 問クイズ</span>
+    </div>
+  </div>
+  <a href="#why" class="scroll-indicator" aria-label="下にスクロール">
+    <div class="mouse"></div>
+    <span>SCROLL</span>
+  </a>
+</section>
+
+<nav class="section-nav" aria-label="セクション">
+  <div class="section-nav-inner">
+    <a href="index_v2.html" class="home">🏠 目次</a>
+    <a href="#why">抜糸とは</a>
+    <a href="#timing">時期</a>
+    <a href="#prep">準備</a>
+    <a href="#steps">手順</a>
+    <a href="#types">縫い方別</a>
+    <a href="#after">抜糸のあと</a>
+    <a href="#cvs">心臓外科の創</a>
+    <a href="#refs">参考</a>
+    <a href="#quiz">クイズ</a>
+    <a href="#glossary">用語</a>
+  </div>
+</nav>
+
+<main>
+<div class="disclaimer reveal" role="note">
+  <div class="disclaimer-icon">⚠️</div>
+  <div class="disclaimer-text">
+    <strong>本ページは学習用の参考資料です</strong>
+    抜糸の時期や方法は、創の状態・患者さん・施設の方針で変わります。<u>実際の処置は、指導医の確認のもとで行ってください</u>。
+  </div>
+</div>
+
+<section class="content reveal" id="why">
+  <h2>1. 抜糸とは ― 何を、なぜ抜くのか</h2>
+  <p><strong>抜糸</strong>とは、創が閉じたあとに、皮膚を縫い合わせていた糸(またはステープラー)を取り除く処置です。抜くのは、<strong>皮膚の外に出ている、溶けない糸(非吸収糸)</strong>とステープラーです。</p>
+  <div class="diagram-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-label="皮膚の断面図。単結節縫合の糸が創をまたいで皮膚の中を通り、皮膚の外で結ばれている。皮膚の外に出ている部分は汚れており、皮膚の中の部分はきれいである" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+      <rect width="620" height="300" fill="#fff"/>
+      <rect x="40" y="110" width="540" height="22" fill="#f6cdb5"/>
+      <rect x="40" y="132" width="540" height="88" fill="#fbe3d6"/>
+      <rect x="40" y="220" width="540" height="62" fill="#fff3c4"/>
+      <g font-size="12" fill="#6d4c41"><text x="48" y="126">表皮</text><text x="48" y="180">真皮</text><text x="48" y="256">皮下組織</text></g>
+      <path d="M310,110 L310,214" stroke="#b71c1c" stroke-width="2"/>
+      <text x="318" y="270" font-size="12" fill="#b71c1c">← 創(きず)</text>
+      <path d="M230,110 Q230,204 310,204 Q390,204 390,110" fill="none" stroke="#00897b" stroke-width="4"/>
+      <path d="M230,110 Q300,62 384,76" fill="none" stroke="#8d6e63" stroke-width="4"/>
+      <path d="M390,110 L390,84" stroke="#8d6e63" stroke-width="4"/>
+      <circle cx="388" cy="78" r="8" fill="#5d4037"/>
+      <path d="M394,74 L428,56 M396,80 L432,74" stroke="#8d6e63" stroke-width="3"/>
+      <g font-size="12.5">
+        <text x="440" y="62" fill="#5d4037" font-weight="700">結び目</text>
+        <text x="150" y="58" fill="#6d4c41">皮膚の外の部分(汚れている)</text>
+        <text x="400" y="196" fill="#00695c" font-weight="700">皮膚の中の部分(きれい)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="vs-grid">
+    <div class="vs-card left"><h4>✂ 抜くもの</h4><p>皮膚の外で結んだナイロンなどの<strong>非吸収糸</strong>、<strong>ステープラー(医療用ホチキス)</strong>、ドレーンを固定していた糸。</p></div>
+    <div class="vs-card right"><h4>🙅 抜かないもの</h4><p>皮膚の下に埋めた<strong>吸収糸(埋没縫合)</strong>や、皮膚接着剤・テープで閉じた創。吸収糸は体の中で分解されます。</p></div>
+  </div>
+  <div class="key-box">抜糸のいちばん大切な原則:<u>皮膚の外に出ていた汚れた部分を、皮膚の中に通さない</u>こと。そのために、<u>皮膚ぎわで切り、結び目を持って引き抜き</u>ます。</div>
+</section>
+
+<section class="content reveal" id="timing">
+  <h2>2. いつ抜くか ― 部位で変わる</h2>
+  <p>抜糸の時期は、<strong>早すぎると創が開き、遅すぎると糸の跡(縫合痕)や感染が残ります</strong>。血流がよく緊張の少ない顔は早く、血流が少なく動きや体重がかかる脚や関節は遅くします。</p>
+  <div class="ix-wrap" id="srsite">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">部位ごとの抜糸の目安</div>
+    <div class="ix-sub">部位を選ぶと、その場所(オレンジ)と、抜糸の目安・理由・注意点が出ます。</div>
+    <div class="ix-controls" role="group" aria-label="部位">
+      <button class="ix-btn active" type="button" data-p="face" aria-pressed="true">顔</button>
+      <button class="ix-btn" type="button" data-p="scalp" aria-pressed="false">頭</button>
+      <button class="ix-btn" type="button" data-p="neck" aria-pressed="false">首</button>
+      <button class="ix-btn" type="button" data-p="trunk" aria-pressed="false">胸・おなか・背中</button>
+      <button class="ix-btn" type="button" data-p="arm" aria-pressed="false">腕・手</button>
+      <button class="ix-btn" type="button" data-p="leg" aria-pressed="false">脚</button>
+      <button class="ix-btn" type="button" data-p="joint" aria-pressed="false">関節の伸び側</button>
+      <button class="ix-btn" type="button" data-p="sole" aria-pressed="false">手のひら・足の裏</button>
+    </div>
+    <div class="ix-svg-frame">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-label="人の体の正面の模式図。選んだ部位がオレンジで強調される" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <rect width="360" height="420" fill="#fff"/>
+        <g fill="#eceff1" stroke="#90a4ae" stroke-width="2">
+          <circle cx="180" cy="52" r="34"/>
+          <rect x="166" y="84" width="28" height="20" rx="4"/>
+          <path d="M126,104 L234,104 Q246,106 246,120 L240,236 L120,236 L114,120 Q114,106 126,104 Z"/>
+          <path d="M114,112 L86,220 L72,282 L90,286 L106,226 L128,140 Z"/>
+          <path d="M246,112 L274,220 L288,282 L270,286 L254,226 L232,140 Z"/>
+          <path d="M122,236 L178,236 L172,396 L146,396 Z"/>
+          <path d="M182,236 L238,236 L214,396 L188,396 Z"/>
+          <ellipse cx="80" cy="298" rx="13" ry="16"/>
+          <ellipse cx="280" cy="298" rx="13" ry="16"/>
+          <path d="M142,396 L174,396 L176,412 L130,412 Z"/>
+          <path d="M186,396 L218,396 L230,412 L184,412 Z"/>
+        </g>
+        <g fill="#ffcc80" stroke="#ef6c00" stroke-width="3">
+          <path id="rg-face" d="M156,48 Q180,40 204,48 L202,70 Q180,86 158,70 Z"/>
+          <path id="rg-scalp" d="M148,44 Q150,16 180,16 Q210,16 212,44 Q180,30 148,44 Z"/>
+          <rect id="rg-neck" x="166" y="84" width="28" height="20" rx="4"/>
+          <path id="rg-trunk" d="M126,104 L234,104 Q246,106 246,120 L240,236 L120,236 L114,120 Q114,106 126,104 Z"/>
+          <g id="rg-arm"><path d="M114,112 L86,220 L72,282 L90,286 L106,226 L128,140 Z"/><path d="M246,112 L274,220 L288,282 L270,286 L254,226 L232,140 Z"/><ellipse cx="80" cy="298" rx="13" ry="16"/><ellipse cx="280" cy="298" rx="13" ry="16"/></g>
+          <g id="rg-leg"><path d="M122,236 L178,236 L172,396 L146,396 Z"/><path d="M182,236 L238,236 L214,396 L188,396 Z"/></g>
+          <g id="rg-joint"><ellipse cx="160" cy="318" rx="16" ry="12"/><ellipse cx="203" cy="318" rx="16" ry="12"/><ellipse cx="97" cy="222" rx="11" ry="10"/><ellipse cx="263" cy="222" rx="11" ry="10"/></g>
+          <g id="rg-sole"><ellipse cx="80" cy="298" rx="13" ry="16"/><ellipse cx="280" cy="298" rx="13" ry="16"/><path d="M142,396 L174,396 L176,412 L130,412 Z"/><path d="M186,396 L218,396 L230,412 L184,412 Z"/></g>
+        </g>
+        <text id="rg-days" x="180" y="176" text-anchor="middle" font-size="22" font-weight="800" fill="#0b2545">3〜5日</text>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip tx-chip" style="border-left-color:#ef6c00"><div class="k">抜糸の目安</div><div class="v" id="ss-r1">—</div></div>
+      <div class="ix-chip tx-chip" style="border-left-color:#1565c0"><div class="k">理由</div><div class="v" id="ss-r2">—</div></div>
+      <div class="ix-chip tx-chip" style="border-left-color:#2e7d32"><div class="k">注意</div><div class="v" id="ss-r3">—</div></div>
+    </div>
+    <div class="ix-note">※ 日数は一般的な目安で、教科書や施設によって幅があります。最終的には、創の状態をみて決めます。</div>
+  </div>
+  <h3>抜糸を遅らせる、または分けて抜くとき</h3>
+  <div class="component-grid">
+    <div class="component-card"><h4>🩸 治りにくい体</h4><p>糖尿病、ステロイドや免疫抑制薬、低栄養、高齢、肥満、透析、放射線照射を受けた皮膚。</p></div>
+    <div class="component-card"><h4>↔ 引っ張られる創</h4><p>緊張の強い創、関節の上、むくみが強い脚、咳や体動で引っ張られる場所。</p></div>
+    <div class="component-card"><h4>🔀 1本おきに抜く</h4><p>治りに不安があるときは、まず<strong>1本おきに抜き</strong>(分割抜糸)、創が開かなければ数日後に残りを抜きます。</p></div>
+  </div>
+</section>
+
+<section class="content reveal" id="prep">
+  <h2>3. 準備と、抜く前の確認</h2>
+  <div class="vs-grid">
+    <div class="vs-card left"><h4>🧰 準備するもの</h4><p>手袋、<strong>抜糸剪刀</strong>(先が細く、糸の下に入れやすいはさみ)または尖刃刀、<strong>鑷子</strong>、消毒薬と綿球、ガーゼ、ステープラーには<strong>ステープラーリムーバー</strong>、テープ(皮膚用テープ)、ゴミ入れ。明るい照明。</p></div>
+    <div class="vs-card right"><h4>👀 抜く前に確かめる</h4><p>創が<strong>きちんとくっついているか</strong>(段差やすき間がない)、<strong>赤み・腫れ・熱・痛み・膿</strong>がないか、糸の本数(記録と合わせる)。患者さんに説明し、楽な姿勢をとってもらいます。</p></div>
+  </div>
+  <div class="callout danger">
+    <strong>⚠ 抜糸を止めて指導医に相談するサイン:</strong> 創の離開(すき間が開いている)、<u>膿や濁った浸出液、広がる赤み</u>、強い痛み、発熱。抜糸すると創が大きく開くことがあります。感染が疑われる場合は、抜糸ではなく創を開いて洗う処置が必要になることもあります。
+  </div>
+</section>
+
+<section class="content reveal" id="steps">
+  <h2>4. 抜糸の手順 ― 切る位置と引く向き</h2>
+  <p>単結節縫合(1針ずつ結んだ縫合)を例に、手順を確かめます。<strong>正しいやり方と、よくある間違い</strong>を切り替えて比べてください。</p>
+  <div class="ix-wrap" id="srcut">
+    <span class="ix-tag">🎚 動かして確かめる</span>
+    <div class="ix-title">糸を切る位置と、引く向き</div>
+    <div class="ix-sub">手順を選ぶと、図と説明が変わります。✕ はよくある間違いです。</div>
+    <div class="ix-controls" role="group" aria-label="抜糸の手順">
+      <button class="ix-btn active" type="button" data-s="lift" aria-pressed="true">① 結び目を持ち上げる</button>
+      <button class="ix-btn" type="button" data-s="cutok" aria-pressed="false">② 皮膚ぎわで切る ○</button>
+      <button class="ix-btn" type="button" data-s="cutng" aria-pressed="false">② 離れた所で切る ✕</button>
+      <button class="ix-btn" type="button" data-s="pullok" aria-pressed="false">③ 創をまたいで引く ○</button>
+      <button class="ix-btn" type="button" data-s="pullng" aria-pressed="false">③ 創から離れる向きに引く ✕</button>
+    </div>
+    <div class="ix-svg-frame scroll">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" role="img" aria-label="抜糸の手順を示す皮膚の断面図。結び目を鑷子で持ち上げ、皮膚ぎわで糸を切り、創をまたぐ向きに引き抜く。間違った方法では汚れた糸が皮膚の中を通ったり、創が開いたりする" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <defs>
+          <marker id="srG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+          <marker id="srR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+        </defs>
+        <rect width="620" height="340" fill="#fff"/>
+        <rect x="40" y="120" width="540" height="22" fill="#f6cdb5"/>
+        <rect x="40" y="142" width="540" height="88" fill="#fbe3d6"/>
+        <rect x="40" y="230" width="540" height="62" fill="#fff3c4"/>
+        <g font-size="12" fill="#6d4c41"><text x="48" y="136">表皮</text><text x="48" y="190">真皮</text><text x="48" y="266">皮下組織</text></g>
+        <path id="sr-gap" d="M310,120 L310,224" stroke="#b71c1c" stroke-width="2"/>
+        <path id="sr-gapwide" d="M292,120 L328,120 L312,224 L308,224 Z" fill="#fff" stroke="#b71c1c" stroke-width="2"/>
+        <path d="M230,120 Q230,214 310,214 Q390,214 390,120" fill="none" stroke="#00897b" stroke-width="4"/>
+        <path d="M230,120 Q300,72 384,70" fill="none" stroke="#8d6e63" stroke-width="4"/>
+        <path d="M390,120 L390,104" stroke="#00897b" stroke-width="5"/>
+        <path d="M390,104 L390,78" stroke="#8d6e63" stroke-width="4"/>
+        <circle cx="389" cy="70" r="8" fill="#5d4037"/>
+        <path d="M395,66 L424,50 M397,72 L428,66" stroke="#8d6e63" stroke-width="3"/>
+        <g stroke="#607d8b" stroke-width="5" stroke-linecap="round"><path d="M392,62 L470,18"/><path d="M399,67 L478,26"/></g>
+        <text x="484" y="30" font-size="12" fill="#455a64">鑷子</text>
+        <text x="322" y="52" font-size="12" fill="#5d4037" font-weight="700">結び目</text>
+        <text x="398" y="136" font-size="11.5" fill="#00695c" font-weight="700">← 皮膚の中にあった部分(きれい)</text>
+        <g id="sr-cutok">
+          <path d="M376,108 L404,108" stroke="#c62828" stroke-width="3"/>
+          <text x="408" y="104" font-size="20" fill="#c62828">✂</text>
+          <text x="432" y="102" font-size="12" fill="#c62828" font-weight="700">ここで切る</text>
+        </g>
+        <g id="sr-cutng">
+          <path d="M268,74 L290,94" stroke="#c62828" stroke-width="3"/>
+          <text x="246" y="70" font-size="20" fill="#c62828">✂</text>
+          <path d="M230,120 Q252,97 279,84" fill="none" stroke="#d84315" stroke-width="7" stroke-linecap="round"/>
+          <path d="M228,128 Q230,206 310,206 Q384,206 386,130" fill="none" stroke="#c62828" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#srR)"/>
+        </g>
+        <g id="sr-pullok">
+          <path d="M382,58 Q320,10 236,34" fill="none" stroke="#2e7d32" stroke-width="3.5" marker-end="url(#srG)"/>
+          <text x="60" y="40" font-size="12.5" fill="#2e7d32" font-weight="700">創をまたいで反対側へ</text>
+        </g>
+        <g id="sr-pullng">
+          <path d="M404,76 L560,66" fill="none" stroke="#c62828" stroke-width="3.5" marker-end="url(#srR)"/>
+          <path d="M294,152 L256,152" stroke="#c62828" stroke-width="3" marker-end="url(#srR)"/>
+          <path d="M326,152 L364,152" stroke="#c62828" stroke-width="3" marker-end="url(#srR)"/>
+        </g>
+        <text id="sr-cap" x="310" y="322" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0b2545">—</text>
+      </svg>
+    </div>
+    <div class="ix-readout">
+      <div class="ix-chip tx-chip" style="border-left-color:#1565c0"><div class="k">すること</div><div class="v" id="sc-r1">—</div></div>
+      <div class="ix-chip tx-chip" style="border-left-color:#ef6c00"><div class="k">なぜ</div><div class="v" id="sc-r2">—</div></div>
+    </div>
+  </div>
+  <h3>手順のまとめ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>順番</th><th>すること</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. 消毒</strong></td><td>創と糸を消毒する(施設の方針に従う)。乾いたかさぶたや血のりで糸が見えないときは、生理食塩水で湿らせて取る</td></tr>
+      <tr><td><strong>2. 持ち上げる</strong></td><td>鑷子で結び目をつまみ、そっと持ち上げる。皮膚の中にあった糸が少し引き出される</td></tr>
+      <tr><td><strong>3. 切る</strong></td><td>結び目の下、<u>皮膚にいちばん近いところ</u>で片側の糸を切る。はさみの先で皮膚を傷つけない</td></tr>
+      <tr><td><strong>4. 引き抜く</strong></td><td>結び目を持ったまま、<u>創をまたぐ向き</u>にゆっくり引き抜く</td></tr>
+      <tr><td><strong>5. 確かめる</strong></td><td>抜いた糸の本数を数え、糸が残っていないか確かめる。創が開いていないか確かめる</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="content reveal" id="types">
+  <h2>5. 縫い方ごとの抜き方</h2>
+  <p>上から見た図です。<span style="color:#c62828;font-weight:700">赤い線</span>が切る場所、<span style="color:#2e7d32;font-weight:700">緑の矢印</span>が引く向きです。共通する原則は、<strong>皮膚ぎわで切り、皮膚の外の部分を中に通さない</strong>ことです。</p>
+  <div class="component-grid">
+    <div class="component-card">
+      <h4>単結節縫合</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="単結節縫合を上から見た図。結び目の下の皮膚ぎわで切り、創をまたいで引く" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fbe3d6" rx="8"/>
+        <path d="M100,8 L100,112" stroke="#b71c1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="64" cy="70" r="3.5" fill="#5d4037"/><circle cx="136" cy="70" r="3.5" fill="#5d4037"/>
+        <path d="M64,70 L128,70" stroke="#5d4037" stroke-width="3"/>
+        <circle cx="130" cy="70" r="6" fill="#5d4037"/>
+        <path d="M134,66 L152,54 M135,72 L156,70" stroke="#5d4037" stroke-width="2"/>
+        <path d="M128,80 L144,80" stroke="#c62828" stroke-width="3"/>
+        <path d="M124,46 Q100,30 72,42" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#srG)"/>
+      </svg>
+      <p>結び目を持ち上げ、<strong>結び目の下の皮膚ぎわ</strong>で切る。結び目を持って、創をまたぐ向きに引く。</p>
+    </div>
+    <div class="component-card">
+      <h4>垂直マットレス縫合</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="垂直マットレス縫合を上から見た図。結び目と反対側に見える小さなループを、皮膚ぎわで両端とも切ってから、結び目を持って引く" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fbe3d6" rx="8"/>
+        <path d="M100,8 L100,112" stroke="#b71c1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="44" cy="70" r="3.5" fill="#5d4037"/><circle cx="76" cy="70" r="3.5" fill="#5d4037"/>
+        <circle cx="124" cy="70" r="3.5" fill="#5d4037"/><circle cx="156" cy="70" r="3.5" fill="#5d4037"/>
+        <path d="M44,70 Q60,58 76,70" fill="none" stroke="#5d4037" stroke-width="3"/>
+        <circle cx="60" cy="62" r="6" fill="#5d4037"/>
+        <path d="M124,70 Q140,82 156,70" fill="none" stroke="#5d4037" stroke-width="3"/>
+        <path d="M120,84 L132,76 M160,84 L148,76" stroke="#c62828" stroke-width="3"/>
+        <path d="M56,48 Q40,32 22,40" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#srG)"/>
+      </svg>
+      <p>結び目と<strong>反対側に見える小さなループ</strong>を、皮膚ぎわで<strong>両端とも</strong>切って取り除く。そのあと結び目を持って引き抜く。</p>
+    </div>
+    <div class="component-card">
+      <h4>水平マットレス縫合</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="水平マットレス縫合を上から見た図。結び目と反対側で創と平行に渡っている糸を、皮膚ぎわで両端とも切ってから、結び目を持って引く" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fbe3d6" rx="8"/>
+        <path d="M100,8 L100,112" stroke="#b71c1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <circle cx="64" cy="36" r="3.5" fill="#5d4037"/><circle cx="64" cy="84" r="3.5" fill="#5d4037"/>
+        <circle cx="136" cy="36" r="3.5" fill="#5d4037"/><circle cx="136" cy="84" r="3.5" fill="#5d4037"/>
+        <path d="M64,36 Q54,60 64,84" fill="none" stroke="#5d4037" stroke-width="3"/>
+        <circle cx="57" cy="60" r="6" fill="#5d4037"/>
+        <path d="M136,36 L136,84" stroke="#5d4037" stroke-width="3"/>
+        <path d="M128,44 L144,44 M128,76 L144,76" stroke="#c62828" stroke-width="3"/>
+        <path d="M50,52 Q34,40 18,48" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#srG)"/>
+      </svg>
+      <p>結び目と<strong>反対側で、創と平行に渡っている糸</strong>を、皮膚ぎわで両端とも切って取り除く。結び目を持って引き抜く。</p>
+    </div>
+    <div class="component-card">
+      <h4>連続縫合</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="連続縫合を上から見た図。創をまたぐ糸を、同じ側の皮膚ぎわで1本ずつ切り、反対側から1本ずつ引き抜く" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fbe3d6" rx="8"/>
+        <path d="M100,8 L100,112" stroke="#b71c1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <g stroke="#5d4037" stroke-width="3">
+          <path d="M64,18 L136,28"/><path d="M64,44 L136,54"/><path d="M64,70 L136,80"/><path d="M64,96 L136,106"/>
+        </g>
+        <g fill="#5d4037"><circle cx="64" cy="18" r="3.5"/><circle cx="136" cy="28" r="3.5"/><circle cx="64" cy="44" r="3.5"/><circle cx="136" cy="54" r="3.5"/><circle cx="64" cy="70" r="3.5"/><circle cx="136" cy="80" r="3.5"/><circle cx="64" cy="96" r="3.5"/><circle cx="136" cy="106" r="3.5"/></g>
+        <g stroke="#c62828" stroke-width="3"><path d="M128,20 L136,36"/><path d="M128,46 L136,62"/><path d="M128,72 L136,88"/><path d="M128,98 L134,112"/></g>
+        <path d="M84,56 L40,54" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#srG)"/>
+      </svg>
+      <p>創をまたぐ糸を、<strong>同じ側の皮膚ぎわで1本ずつ</strong>切る。反対側から1本ずつ引き抜く。最初と最後の結び目も忘れずに。</p>
+    </div>
+    <div class="component-card">
+      <h4>ステープラー</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="ステープラーを横から見た図。リムーバーの下の刃を針の真ん中の下に入れて握ると、針がM字に曲がり、両脚が皮膚から抜ける" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fff" rx="8"/>
+        <rect x="6" y="70" width="88" height="40" fill="#fbe3d6"/><rect x="106" y="70" width="88" height="40" fill="#fbe3d6"/>
+        <path d="M50,70 L50,110 M150,70 L150,110" stroke="#b71c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M30,84 L30,62 L70,62 L70,84" fill="none" stroke="#546e7a" stroke-width="3.5"/>
+        <path d="M38,70 L62,70 L58,64 L42,64 Z" fill="#c62828" opacity=".85"/>
+        <text x="50" y="20" text-anchor="middle" font-size="11" fill="#263238">前</text>
+        <path d="M128,64 L134,46 L150,60 L166,46 L172,64" fill="none" stroke="#546e7a" stroke-width="3.5"/>
+        <path d="M150,56 L150,42" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#srG)"/>
+        <text x="150" y="20" text-anchor="middle" font-size="11" fill="#263238">握ったあと(M字)</text>
+        <path d="M86,40 L114,40" stroke="#90a4ae" stroke-width="2" marker-end="url(#srG)"/>
+      </svg>
+      <p>リムーバーの<strong>下の刃を針の真ん中の下</strong>に入れ、最後まで握る。針がM字に曲がって両脚が浮くので、<strong>まっすぐ上へ</strong>外す。ひねらない。</p>
+    </div>
+    <div class="component-card">
+      <h4>埋没縫合・皮膚接着剤</h4>
+      <svg viewBox="0 0 200 120" role="img" aria-label="埋没縫合の断面図。吸収糸が皮膚の下で結ばれ、皮膚の外には糸が出ていない" style="width:100%;height:auto;display:block;margin:.3rem 0">
+        <rect width="200" height="120" fill="#fff" rx="8"/>
+        <rect x="6" y="30" width="188" height="12" fill="#f6cdb5"/><rect x="6" y="42" width="188" height="70" fill="#fbe3d6"/>
+        <path d="M100,30 L100,100" stroke="#b71c1c" stroke-width="1.5"/>
+        <path d="M70,48 Q70,96 100,96 Q130,96 130,48 Q100,42 70,48" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+        <circle cx="100" cy="96" r="5" fill="#7b1fa2"/>
+        <text x="100" y="22" text-anchor="middle" font-size="11" fill="#263238">糸は皮膚の外に出ていない</text>
+      </svg>
+      <p><strong>抜糸は不要</strong>。吸収糸は体の中で分解される。皮膚から糸の端が顔を出してきたら(糸の露出)、皮膚ぎわで切る。</p>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="after">
+  <h2>6. 抜糸のあと</h2>
+  <div class="component-grid">
+    <div class="component-card"><h4>🩹 テープで補強</h4><p>抜糸直後の創は、まだ完全な強さではありません。<strong>皮膚用テープ</strong>を創と直角に貼り、引っ張られないように補強することがあります。</p></div>
+    <div class="component-card"><h4>🚿 シャワー</h4><p>多くの場合、抜糸のあとはシャワーで洗ってかまいません。こすらず、泡で洗って流します(施設の指示に従う)。</p></div>
+    <div class="component-card"><h4>📝 記録</h4><p>抜いた本数、創の状態(離開・発赤・浸出液の有無)、残した糸があればその場所と、次に抜く予定日を書きます。</p></div>
+    <div class="component-card"><h4>📢 患者さんへの説明</h4><p>創が開く、赤く腫れる、膿が出る、熱が出るときは連絡するように伝えます。</p></div>
+  </div>
+  <h3>抜糸のトラブル</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>トラブル</th><th>原因</th><th>対応</th></tr></thead>
+    <tbody>
+      <tr><td><strong>創が開いた(離開)</strong></td><td>抜糸が早すぎた、緊張が強い、感染、治りにくい体</td><td>抜糸を止める。テープで寄せる、または指導医に相談して再縫合を考える。感染があれば創を開いて洗う</td></tr>
+      <tr><td><strong>糸が残った</strong></td><td>本数を数えていない、かさぶたに隠れていた</td><td>本数を記録と照らし合わせる。残った糸は感染の原因になるので取り除く</td></tr>
+      <tr><td><strong>糸の跡が残る</strong></td><td>抜糸が遅すぎた、きつく縛りすぎた</td><td>顔などは早めに抜き、テープで補強する</td></tr>
+      <tr><td><strong>糸が皮膚に食いこんで見えない</strong></td><td>むくみ、糸の上に皮膚がかぶさった</td><td>皮膚を少し押し下げて結び目を出す。無理に掘らず、指導医に相談</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="content reveal" id="cvs">
+  <h2>7. 心臓血管外科の創で気をつけること</h2>
+  <div class="vs-grid">
+    <div class="vs-card left"><h4>🫀 胸骨正中切開の創</h4><p>皮膚は<strong>埋没縫合(吸収糸)や皮膚接着剤</strong>で閉じて抜糸しない施設が多く、ステープラーや非吸収糸の場合は術後1〜2週ごろに抜きます(施設で異なる)。抜く前に、<strong>赤み・浸出液・創の離開</strong>に加えて、<u>胸骨が動いてクリック音がしないか</u>も確かめます。縦隔炎(深い創の感染)の始まりのことがあります。</p></div>
+    <div class="vs-card right"><h4>🦵 大伏在静脈を採った脚の創</h4><p>脚は血流が少なく、むくみやすく、糖尿病の人も多いので、<strong>治りが遅い場所</strong>です。抜糸はゆっくりめ(10〜14日ごろ)にし、心配なら1本おきに抜きます。足を高くしてむくみを減らします。</p></div>
+  </div>
+  <div class="vs-grid">
+    <div class="vs-card left"><h4>🔧 ドレーンを抜いた跡の糸</h4><p>ドレーンを抜いたときに穴を閉じた糸(巾着縫合など)は、穴がふさがったのを確かめて、数日〜1週間ほどで抜きます(施設で異なる)。抜去の手技は<a href="drain_removal_v2.html">ドレーン抜去</a>のページを参照してください。</p></div>
+    <div class="vs-card right"><h4>💉 カテーテルの固定糸</h4><p>中心静脈カテーテルなどの固定糸は、カテーテルを抜くときに切ります。<a href="cv_catheter_removal_v2.html">CVカテーテル抜去</a>のページも参照してください。</p></div>
+  </div>
+  <p>関連ページ:<a href="clinical_intro_suturing_skills_v2.html">臨床入門 外科手技(縫合)</a> / <a href="surgical_knots_v2.html">外科結び</a> / <a href="npwt_basics_v2.html">陰圧閉鎖療法(NPWT)</a></p>
+</section>
+
+<section class="content reveal" id="refs">
+  <h2>8. 参考</h2>
+  <ul>
+    <li>Forsch RT. Essentials of skin laceration repair. <i>Am Fam Physician</i> 2008;78(8):945-951.</li>
+    <li>Forsch RT, Little SH, Williams C. Laceration repair: a practical approach. <i>Am Fam Physician</i> 2017;95(10):628-636.</li>
+  </ul>
+  <p style="font-size:.85rem;color:var(--muted)">抜糸の日数は報告や施設によって幅があります。実際の時期は、創の状態をみて指導医と決めてください。</p>
+</section>
+
+<section class="content reveal" id="quiz">
+  <h2>9. 理解度チェック(全8問)</h2>
+  <div class="quiz" id="quizContainer">
+    <div class="progress" id="progress">問題 1 / 8</div>
+    <div class="quiz-q" id="questionText"></div>
+    <div class="quiz-choices" id="choices"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+    <div class="quiz-controls">
+      <span class="progress" id="score">得点: 0 / 0</span>
+      <button class="btn" id="nextBtn" disabled>次へ →</button>
+    </div>
+    <div class="score-display" id="scoreDisplay">
+      <div>最終得点</div>
+      <div class="big" id="finalScore">0 / 8</div>
+      <div id="comment"></div>
+      <button class="btn" id="restartBtn" style="margin-top:1rem">もう一度</button>
+    </div>
+  </div>
+</section>
+
+<section class="content reveal" id="glossary">
+  <h2>10. 用語集</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>用語</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>抜糸</td><td>創が閉じたあとに、皮膚を縫い合わせていた糸やステープラーを取り除く処置</td></tr>
+      <tr><td>非吸収糸 / 吸収糸</td><td>非吸収糸(ナイロンなど)は体の中で分解されず、抜く必要がある。吸収糸は体の中で分解される</td></tr>
+      <tr><td>単結節縫合</td><td>1針ごとに結んで切る縫い方</td></tr>
+      <tr><td>マットレス縫合</td><td>1針で2回皮膚を通し、創の縁を合わせる力を強くした縫い方。垂直と水平がある</td></tr>
+      <tr><td>連続縫合</td><td>1本の糸で、結ばずに続けて縫う方法</td></tr>
+      <tr><td>埋没縫合</td><td>皮膚の下で吸収糸を結び、糸を皮膚の外に出さない縫い方。抜糸は不要</td></tr>
+      <tr><td>ステープラー</td><td>金属の針で皮膚を留める道具。専用のリムーバーで外す</td></tr>
+      <tr><td>分割抜糸</td><td>治りに不安があるとき、まず1本おきに抜き、残りを後日抜く方法</td></tr>
+      <tr><td>創離開</td><td>閉じていた創が開くこと</td></tr>
+      <tr><td>縫合痕</td><td>糸の跡が線路のように残ること。抜糸が遅いと残りやすい</td></tr>
+      <tr><td>抜糸剪刀</td><td>先が細く曲がり、糸の下に入れやすい抜糸用のはさみ</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <h4>Heart of Medicine — 医学生のための心臓血管外科</h4>
+    <div class="footer-links">
+      <a href="index_v2.html">トップ(v2)</a>
+      <a href="clinical_intro_suturing_skills_v2.html">関連:臨床入門 外科手技(縫合)</a>
+      <a href="https://github.com/NTATH-git/medical-student-study">GitHub</a>
+    </div>
+    <p style="font-size:.85rem;opacity:.7;max-width:680px;margin:1rem auto 0">本サイトの内容は学習目的の参考資料です。実際の診療判断には必ず最新ガイドラインおよび専門医の指導に従ってください。</p>
+    <div class="copyright">© 2026 Heart of Medicine</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る">↑</button>
+
+<label for="menuToggle" class="drawer-backdrop" aria-hidden="true"></label>
+<aside class="drawer" id="drawer" aria-label="全ページメニュー">
+  <div class="drawer-head">
+    <label for="menuToggle" class="drawer-close" role="button" tabindex="0" aria-label="閉じる">×</label>
+    <h3>📚 全ページメニュー</h3>
+  </div>
+  <div class="drawer-search">
+    <input type="search" id="drawerSearch" placeholder="🔍 ページ名で絞り込み..." aria-label="ドロワー内検索" autocomplete="off">
+  </div>
+  <div class="drawer-content">
+    <div class="drawer-section">
+      <h4>🏠 ホーム</h4>
+      <ul><li><a href="index_v2.html">目次トップ</a></li><li><a href="topics_v2.html" class="weekly-link">📑 今週のトピックス一覧</a></li>
+        </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫀 心血管総論</h4>
+      <ul>
+        <li><a href="cardiovascular_surgery_intro_v2.html">心血管外科 総論</a></li>
+        <li><a href="cardiovascular_pressures_v2.html">心血管の圧</a></li>
+        <li><a href="infection_control_v2.html">感染制御の総論</a></li>
+        <li><a href="fr_vs_gauge_v2.html">Fr とゲージの違い</a></li>
+        <li><a href="inhaled_no_v2.html">吸入NO(iNO)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🪡 心臓手術手技</h4>
+      <ul>
+        <li><a href="avr_open_procedure_v2.html">正中切開 AVR の手順</a></li>
+        <li><a href="tavr_explant_v2.html">TAVI 弁の摘出</a></li>
+        <li><a href="total_arch_replacement_v2.html">弓部置換術の流れ</a></li>
+        <li><a href="brain_isolation_technique_v2.html">弓部置換 + Brain Isolation</a></li>
+        <li><a href="selective_cerebral_perfusion_v2.html">選択的脳灌流(SACP)</a></li>
+        <li><a href="surgical_knots_v2.html">糸結びの基礎</a></li>
+        <li><a href="hemostasis_methods_v2.html">止血の方法(外科総論)</a></li>
+        <li><a href="surgical_instruments_v2.html">手術器械(心血管外科)</a></li>
+        <li><a href="gowning_technique_v2.html">ガウンテクニック</a></li>
+        <li><a href="clinical_intro_operating_room_skills_v2.html">臨床入門 手術室手技</a></li>
+        <li><a href="clinical_intro_suturing_skills_v2.html">臨床入門 外科手技(縫合)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🫶 補助循環(MCS)</h4>
+      <ul>
+        <li><a href="iabp_v2.html">IABP</a></li>
+        <li><a href="va_ecmo_v2.html">VA-ECMO</a></li>
+        <li><a href="vv_ecmo_v2.html">VV-ECMO</a></li>
+        <li><a href="impella_v2.html">Impella</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>⚙️ 体外循環・心筋保護</h4>
+      <ul>
+        <li><a href="cpb_basics_v2.html">人工心肺(CPB)</a></li>
+        <li><a href="myocardial_protection_v2.html">心筋保護</a></li>
+        <li><a href="cpb_simulator_v2.html">CPBシミュレータ</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>🩺 血管外科</h4>
+      <ul>
+        <li><a href="evar_endoleak_v2.html">EVAR エンドリーク</a></li>
+        <li><a href="evar_stentgraft_v2.html">EVAR(ステントグラフト・患者さん向け)</a></li>
+        <li><a href="varicose_veins_v2.html">下肢静脈瘤(患者さん向け)</a></li>
+        <li><a href="mesenteric_iliac_collateral_v2.html">腸間膜・腸骨 血流</a></li>
+        <li><a href="spinal_cord_ischemia_v2.html">対麻痺メカニズム</a></li>
+        <li><a href="csf_drainage_v2.html">CSFドレナージ</a></li>
+        <li><a href="marfan_syndrome_v2.html">Marfan症候群</a></li>
+        <li><a href="loeys_dietz_syndrome_v2.html">Loeys-Dietz症候群</a></li>
+        <li><a href="acute_type_a_dissection_v2.html">急性A型大動脈解離</a></li>
+        <li><a href="nomi_v2.html">NOMI(非閉塞性腸間膜虚血)</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>💊 周術期管理</h4>
+      <ul>
+        <li><a href="cv_catheter_removal_v2.html">CVカテーテル抜去</a></li>
+        <li><a href="drain_removal_v2.html">ドレーン抜去</a></li>
+        <li><a href="suture_removal_v2.html">創部の抜糸</a></li>
+        <li><a href="npwt_basics_v2.html">NPWT(陰圧療法)</a></li>
+        <li><a href="hit_syndrome_v2.html">HIT</a></li>
+        <li><a href="anticoagulant_management_v2.html">抗凝固薬 周術期管理</a></li>
+        <li><a href="body_fluid_and_infusion_v2.html">体液の分布と輸液・輸血</a></li>
+        <li><a href="minitrach_vs_tracheostomy_v2.html">ミニトラックと気管切開</a></li>
+        <li><a href="antibiotic_dosing_renal_failure_v2.html">腎機能と抗生剤</a></li>
+        <li><a href="contrast_nephropathy_v2.html">造影剤腎症</a></li>
+        <li><a href="hemodialysis_basics_v2.html">血液透析</a></li>
+        <li><a href="dialysis_shunt_surgery_v2.html">内シャント手術(AVF/AVG)</a></li>
+        <li><a href="chylothorax_v2.html">乳び胸</a></li>
+        <li><a href="radiation_protection_v2.html">放射線防御</a></li>
+      </ul>
+    </div>
+    <div class="drawer-section">
+      <h4>📚 リファレンス</h4>
+      <ul>
+        <li><a href="body_negative_pressure_v2.html">陰圧の生理</a></li>
+        <li><a href="cvs_glossary_v2.html">用語集</a></li>
+      </ul>
+    </div>
+  </div>
+</aside>
+
+<script>
+const _siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  if(_siteHeader) _siteHeader.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive:true});
+
+const _io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      _io.unobserve(e.target);
+    }
+  });
+}, {threshold:.08, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => _io.observe(el));
+
+const _btt = document.getElementById('backToTop');
+if(_btt){
+  _btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  window.addEventListener('scroll', () => _btt.classList.toggle('show', window.scrollY > 600), {passive:true});
+}
+
+const _curP = (location.pathname.split('/').pop() || 'index.html');
+document.querySelectorAll('.drawer-content a').forEach(a => { if(a.getAttribute('href')===_curP) a.classList.add('current'); });
+
+const _ds = document.getElementById('drawerSearch');
+if(_ds){
+  _ds.addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.drawer-section').forEach(sec => {
+      let vis = 0;
+      sec.querySelectorAll('a').forEach(a => { const m = q==='' || a.textContent.toLowerCase().includes(q); a.classList.toggle('hidden', !m); if(m) vis++; });
+      sec.classList.toggle('empty', q!=='' && vis===0);
+    });
+  });
+}
+
+document.querySelectorAll('.drawer-content a').forEach(a => {
+  a.addEventListener('click', () => { const t = document.getElementById('menuToggle'); if(t) t.checked = false; });
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const t = document.getElementById('menuToggle'); if(t) t.checked = false; } });
+</script>
+
+
+<script>
+  const questions = [{"q": "抜糸のいちばん大切な原則はどれか。", "choices": ["できるだけ早く抜く", "皮膚の外に出ていた汚れた部分を、皮膚の中に通さない", "糸は結び目ごと皮膚から離れた所で切る", "抜いた糸の本数は数えなくてよい"], "correct": 1, "explain": "皮膚の外の糸には細菌がついています。皮膚ぎわで切り、結び目を持って引き抜けば、汚れた部分が皮膚の中を通りません。"}, {"q": "単結節縫合の糸を切る位置として正しいのはどれか。", "choices": ["結び目の上", "結び目の下で、皮膚にいちばん近いところ", "結び目と反対側の、皮膚から離れたところ", "どこでもよい"], "correct": 1, "explain": "結び目を持ち上げると、皮膚の中にあったきれいな糸が少し出てきます。そこ(皮膚ぎわ)で切ります。"}, {"q": "糸を引き抜く向きとして正しいのはどれか。", "choices": ["創から離れる向きに強く引く", "創をまたいで反対側へ、ゆっくり引く", "真上に勢いよく引く", "皮膚に平行に創の長軸方向へ引く"], "correct": 1, "explain": "創をまたぐ向きに引くと、糸が創の縁を寄せる向きに動くので創が開きません。創から離れる向きに引くと、くっついたばかりの創が開くことがあります。"}, {"q": "抜糸の時期が一般にいちばん早い部位はどれか。", "choices": ["顔", "背中", "脚", "足の裏"], "correct": 0, "explain": "顔は血流がよく早く治るので3〜5日ほどで抜きます。長く置くと糸の跡が残りやすくなります。脚や足の裏は治りが遅いので長めにします。"}, {"q": "抜糸を遅らせる、または1本おきに抜くことを考える状況はどれか。", "choices": ["若くて健康な人の顔の小さな傷", "糖尿病でステロイドを使っている人の脚の創", "抜糸の予定日に創がしっかりついている", "吸収糸で埋没縫合した創"], "correct": 1, "explain": "糖尿病、ステロイド、低栄養、高齢、むくみなどは治りを遅らせます。脚はもともと治りが遅い場所です。まず1本おきに抜き(分割抜糸)、開かなければ残りを抜きます。"}, {"q": "抜糸しようとしたら、創に赤みが広がり、膿が出ている。正しい対応はどれか。", "choices": ["予定どおりすべて抜糸する", "抜糸を止めて指導医に相談する", "消毒だけして何も伝えない", "糸をきつく結び直す"], "correct": 1, "explain": "感染が疑われるサインです。抜糸すると創が大きく開くことがあり、創を開いて洗う処置が必要になることもあります。抜糸を止めて指導医に相談します。"}, {"q": "ステープラーの外し方として正しいのはどれか。", "choices": ["鑷子で針の片脚ずつ引き抜く", "リムーバーの下の刃を針の真ん中の下に入れて最後まで握り、まっすぐ上に外す", "リムーバーを半分だけ握ってひねりながら外す", "はさみで針を切る"], "correct": 1, "explain": "リムーバーを最後まで握ると針がM字に曲がり、両脚が皮膚から浮きます。そのまま、ひねらずにまっすぐ上へ外します。"}, {"q": "胸骨正中切開の創を抜糸する前に確かめることとして、とくに大切なのはどれか。", "choices": ["胸骨が動いてクリック音がしないか、赤み・浸出液・離開がないか", "血液型", "視力", "握力"], "correct": 0, "explain": "胸骨の動揺やクリック音、赤み・浸出液・創の離開は、縦隔炎(深い創の感染)の始まりのことがあります。見つけたら抜糸を止めて相談します。"}];
+  let idx=0,score=0,answered=false;
+  const qText=document.getElementById('questionText'),choicesEl=document.getElementById('choices'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),progress=document.getElementById('progress'),scoreEl=document.getElementById('score'),scoreDisplay=document.getElementById('scoreDisplay'),finalScore=document.getElementById('finalScore'),comment=document.getElementById('comment'),restartBtn=document.getElementById('restartBtn');
+  function renderQ(){answered=false;const q=questions[idx];progress.textContent=`問題 ${idx+1} / ${questions.length}`;qText.textContent=q.q;choicesEl.innerHTML='';feedback.classList.remove('show','ok','ng');nextBtn.disabled=true;q.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='quiz-choice';b.textContent=`${String.fromCharCode(65+i)}. ${c}`;b.addEventListener('click',()=>selectAnswer(i,b));choicesEl.appendChild(b)})}
+  function selectAnswer(i,btn){if(answered)return;answered=true;const q=questions[idx];const all=choicesEl.querySelectorAll('.quiz-choice');all.forEach(b=>b.disabled=true);if(i===q.correct){btn.classList.add('correct');feedback.className='quiz-feedback show ok';feedback.innerHTML=`<strong>⭕ 正解!</strong> ${q.explain}`;score++}else{btn.classList.add('wrong');all[q.correct].classList.add('correct');feedback.className='quiz-feedback show ng';feedback.innerHTML=`<strong>❌ 不正解。</strong> 正解は <strong>${String.fromCharCode(65+q.correct)}</strong>。 ${q.explain}`}scoreEl.textContent=`得点: ${score} / ${idx+1}`;nextBtn.disabled=false;nextBtn.textContent=idx===questions.length-1?'結果を見る':'次へ →'}
+  nextBtn.addEventListener('click',()=>{if(idx===questions.length-1)showResult();else{idx++;renderQ()}});
+  function showResult(){document.getElementById('questionText').style.display='none';choicesEl.style.display='none';feedback.style.display='none';nextBtn.style.display='none';progress.style.display='none';scoreEl.style.display='none';finalScore.textContent=`${score} / ${questions.length}`;const pct=score/questions.length;comment.textContent=pct===1?'🏆 満点!':pct>=.75?'👏 素晴らしい!':pct>=.5?'💪 良いペース':'📚 復習しましょう';scoreDisplay.classList.add('show')}
+  restartBtn.addEventListener('click',()=>{idx=0;score=0;['questionText','choices','feedback','nextBtn','progress','score'].forEach(id=>document.getElementById(id).style.display='');scoreEl.textContent='得点: 0 / 0';scoreDisplay.classList.remove('show');renderQ()});
+  renderQ();
+</script>
+
+
+<script>
+(function(){
+  if(document.querySelector('.topbar-actions')) return;
+  if(!document.getElementById('menuToggle')) return;
+  var wrap=document.createElement('div');
+  wrap.className='topbar-actions';
+  var mb=document.createElement('label');
+  mb.setAttribute('for','menuToggle');
+  mb.className='topbar-btn topbar-menu';
+  mb.innerHTML='<span class="tb-icon">📚</span><span class="tb-text">メニュー</span>';
+  mb.setAttribute('aria-label','ページメニュー');
+  mb.setAttribute('role','button');
+  mb.setAttribute('tabindex','0');
+  wrap.appendChild(mb);
+  document.body.appendChild(wrap);
+})();
+</script>
+
+<script>
+/* === Interactive widgets (suture removal page) === */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function press(btns, cur){ for(var i=0;i<btns.length;i++){ var on=btns[i]===cur; btns[i].classList.toggle('active',on); btns[i].setAttribute('aria-pressed', on?'true':'false'); } }
+  function show(el,on){ if(el) el.style.display=on?'':'none'; }
+
+  /* ---- A: timing by body site ---- */
+  (function(){
+    var box=$('srsite'); if(!box) return;
+    var P={
+      face:['3〜5日','顔は血流がよく、早く治る。長く置くと糸の跡が残りやすい','早めに抜き、皮膚用テープで補強する。まぶたなどはさらに早いこともある'],
+      scalp:['7〜10日','頭皮は血流がよいが、皮膚が厚く緊張がかかる。ステープラーもよく使う','髪に隠れて糸を見落としやすい。本数を数える'],
+      neck:['5〜7日','血流がよく比較的早く治る。目立つ場所なので跡を残したくない','首を動かすと引っ張られるので、創の状態をみて決める'],
+      trunk:['7〜14日','胸・おなかは7〜10日、背中は緊張が強いので10〜14日と長めにすることが多い','胸骨正中切開・開腹の創は、咳や体動で引っ張られる。心配なら1本おきに抜く'],
+      arm:['7〜10日','血流は中くらい','手の甲や指は動きが多いので、少し長めにすることもある'],
+      leg:['10〜14日','脚は心臓から遠く血流が少なく、むくみやすいので治りが遅い','静脈を採った創など。糖尿病や末梢動脈疾患があればさらに遅らせる'],
+      joint:['14日前後','膝や肘の伸び側は、曲げるたびに強く引っ張られる','早く抜くと開きやすい。しばらく曲げすぎないよう説明する'],
+      sole:['14〜21日','手のひら・足の裏は皮膚が厚く、足の裏には体重がかかる','歩くと引っ張られるので、創がしっかりつくまで待つ']
+    };
+    var keys=['face','scalp','neck','trunk','arm','leg','joint','sole'];
+    var btns=box.querySelectorAll('[data-p]');
+    function set(k){
+      for(var i=0;i<keys.length;i++){ show($('rg-'+keys[i]), keys[i]===k); }
+      $('rg-days').textContent=P[k][0];
+      $('ss-r1').textContent=P[k][0]; $('ss-r2').textContent=P[k][1]; $('ss-r3').textContent=P[k][2];
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-p')); }); }
+    set('face');
+  })();
+
+  /* ---- B: where to cut, which way to pull ---- */
+  (function(){
+    var box=$('srcut'); if(!box) return;
+    var S={
+      lift:{g:[], wide:false, cap:'鑷子で結び目をつまみ、そっと持ち上げる',
+        r:['鑷子で結び目をつまみ、皮膚から少し持ち上げる。皮膚の中にあったきれいな糸(緑)が少し出てくる','切るための「すき間」を作るため。きれいな部分を外に出しておけば、そこで切れる']},
+      cutok:{g:['sr-cutok'], wide:false, cap:'○ 結び目の下、皮膚ぎわで切る',
+        r:['結び目の下で、皮膚にいちばん近いところ(緑の部分)を切る','皮膚の外に出ていた汚れた糸は結び目と一緒に外へ出ていき、皮膚の中を通らない']},
+      cutng:{g:['sr-cutng'], wide:false, cap:'✕ 皮膚から離れた所で切ると、汚れた糸が中を通る',
+        r:['皮膚から離れた所で切ってから引き抜く(間違い)','皮膚の外に出ていた汚れた糸(オレンジ)が、皮膚の中を通って引き抜かれ、細菌を中へ持ちこむ。感染の原因になる']},
+      pullok:{g:['sr-cutok','sr-pullok'], wide:false, cap:'○ 結び目を持って、創をまたぐ向きに引く',
+        r:['結び目を持ったまま、創をまたいで反対側へ、ゆっくり引き抜く','糸が創の縁を寄せる向きに動くので、創が開かない']},
+      pullng:{g:['sr-cutok','sr-pullng'], wide:true, cap:'✕ 創から離れる向きに引くと、創が開く',
+        r:['結び目を創から離れる向きに強く引く(間違い)','糸が創の縁を外へ引っ張り、くっついたばかりの創が開いてしまう']}
+    };
+    var groups=['sr-cutok','sr-cutng','sr-pullok','sr-pullng'];
+    var btns=box.querySelectorAll('[data-s]');
+    function set(k){
+      var s=S[k];
+      for(var i=0;i<groups.length;i++){ show($(groups[i]), s.g.indexOf(groups[i])>=0); }
+      show($('sr-gap'),!s.wide); show($('sr-gapwide'),s.wide);
+      var cap=$('sr-cap'); cap.textContent=s.cap; cap.setAttribute('fill', k.slice(-2)==='ng' ? '#c62828' : '#0b2545');
+      $('sc-r1').textContent=s.r[0]; $('sc-r2').textContent=s.r[1];
+    }
+    for(var i=0;i<btns.length;i++){ btns[i].addEventListener('click',function(){ press(btns,this); set(this.getAttribute('data-s')); }); }
+    set('lift');
+  })();
+})();
+</script>
+
+<script>
+/* fit-figures: tap a diagram on a phone to view it enlarged */
+(function(){
+  var mq=window.matchMedia('(max-width:600px)');
+  var sel='.diagram-wrap > svg,.diagram > svg,.temp-timeline-wrap > svg,.ix-svg-frame.scroll svg';
+  var svgs=document.querySelectorAll(sel);
+  for(var i=0;i<svgs.length;i++){(function(svg){
+    var box=svg.parentElement; if(box.querySelector(':scope > .fz-hint')) return;
+    var h=document.createElement('span'); h.className='fz-hint'; h.textContent='🔍 図をタップすると拡大できます';
+    svg.parentNode.insertBefore(h,svg.nextSibling); svg.classList.add('fz-tap');
+    svg.addEventListener('click',function(e){
+      if(!mq.matches) return;
+      if(e.target.closest && e.target.closest('a,button,input,[data-s],[data-e],[data-p],[onclick]')) return;
+      if(getComputedStyle(e.target).cursor==='pointer') return;
+      open(svg);
+    });
+  })(svgs[i]);}
+  function open(svg){
+    var ph=document.createComment('fz'); svg.parentNode.insertBefore(ph,svg);
+    var ov=document.createElement('div'); ov.className='fz-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','拡大した図');
+    ov.innerHTML='<div class="fz-bar"><button type="button" class="fz-zoom">全体を表示</button><span>指でずらして見られます。横向きにすると見やすくなります</span><button type="button" class="fz-close">閉じる ✕</button></div><div class="fz-body big"></div>';
+    var body=ov.querySelector('.fz-body'); body.appendChild(svg);
+    document.body.appendChild(ov); var ofl=document.body.style.overflow; document.body.style.overflow='hidden';
+    var zb=ov.querySelector('.fz-zoom');
+    zb.onclick=function(){var big=body.classList.toggle('big'); body.classList.toggle('fit',!big); zb.textContent=big?'全体を表示':'拡大';};
+    function close(){ ph.parentNode.insertBefore(svg,ph); ph.remove(); ov.remove(); document.body.style.overflow=ofl; document.removeEventListener('keydown',esc); }
+    function esc(e){ if(e.key==='Escape') close(); }
+    ov.querySelector('.fz-close').onclick=close; document.addEventListener('keydown',esc);
+    ov.querySelector('.fz-close').focus();
+  }
+})();
+</script>
+
+</body>
+</html>
