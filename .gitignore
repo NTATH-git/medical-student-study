@@ -27,3 +27,7 @@ Screenshot*.png
 # Third-party figures (journal Fig prints) — keep local only
 Schema*.png
 PIIS*.pdf
+
+# macOS alias files (contain local paths)
+* alias
+*.alias
