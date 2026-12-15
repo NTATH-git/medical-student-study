@@ -265,6 +265,37 @@
   .fz-body svg{flex:none;display:block;height:auto!important;min-width:0!important;max-width:none!important;margin:auto}
   .fz-body.fit svg{width:100%!important}
   .fz-body.big svg{width:220%!important}
+
+  /* pelvic network & Riolan widgets (2026-12-15) */
+  .pn-widget{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1rem;margin:1.2rem 0;box-shadow:var(--shadow-sm)}
+  .pn-btns{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.55rem}
+  .pn-btns button{font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--text-light);border-radius:99px;padding:.38rem .85rem;min-height:36px}
+  .pn-btns button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pn-toggles button[aria-pressed="true"]{background:#ffebee;border-color:var(--danger);color:var(--danger)}
+  .pn-toggles button[aria-pressed="true"]::before{content:"✕ 閉 ";}
+  .pn-lbl{font-size:.78rem;color:var(--muted);font-weight:700;margin-right:.1rem}
+  .pn-svg{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pn-svg svg{width:100%;height:auto;display:block}
+  @media (max-width:600px){.pn-svg svg{min-width:560px}}
+  .pn-ant{stroke:#fff;stroke-dasharray:5 9;animation:pnFlow .9s linear infinite}
+  .pn-ant.rev{animation-direction:reverse}
+  .pn-ant.still{animation:none}
+  @keyframes pnFlow{to{stroke-dashoffset:-14}}
+  @media (prefers-reduced-motion:reduce){.pn-ant{animation:none}}
+  .pn-result{background:#f7f9fc;border-radius:10px;padding:.75rem .9rem;font-size:.9rem;margin-top:.6rem;line-height:1.75}
+  .pn-zl{list-style:none;padding:0;margin:.5rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.15rem .8rem;font-size:.84rem}
+  .pn-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+  .pn-dot.ok{background:#43a047}.pn-dot.warn{background:#fb8c00}.pn-dot.bad{background:#e53935}
+  .pn-legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.76rem;color:var(--muted);margin-top:.4rem}
+  .pn-legend .ok{color:#2e7d32}.pn-legend .warn{color:#ef6c00}.pn-legend .bad{color:#c62828}
+  .pn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin:1rem 0}
+  .pn-mini{background:#fff;border:1px solid var(--border);border-top:4px solid #2e7d32;border-radius:10px;padding:.8rem 1rem}
+  .pn-mini.riolan{border-top-color:#7b1fa2}
+  .pn-mini h4{color:var(--navy);margin-bottom:.3rem;font-size:.95rem}
+  .pn-mini p,.pn-mini li{font-size:.86rem}
+  .pn-mini ul{padding-left:1.1rem;margin:0}
+  .pn-tag.bad{display:inline-block;background:#ffcdd2;color:#b71c1c;border-radius:99px;padding:.05rem .5rem;font-size:.72rem;font-weight:700;margin-right:.2rem}
+  .pn-refs{font-size:.76rem;color:var(--muted);line-height:1.6;margin-top:1rem}
 </style>
 </head>
 <body>
@@ -307,9 +338,9 @@
     <p class="lead">EVAR・大動脈手術で必須の側副血行を理解する</p>
     <div class="hero-meta">
       <span class="hero-chip">🎓 <strong>全学年</strong> 対象</span>
-      <span class="hero-chip">📊 <strong>8</strong> セクション</span>
-      <span class="hero-chip">❓ <strong>6</strong> 問クイズ</span>
-      <span class="hero-chip">🖼 <strong>1</strong> 図解</span>
+      <span class="hero-chip">📊 <strong>10</strong> セクション</span>
+      <span class="hero-chip">❓ <strong>9</strong> 問クイズ</span>
+      <span class="hero-chip">🖼 <strong>3</strong> 図解</span>
     </div>
   </div>
   <a href="#why" class="scroll-indicator" aria-label="下にスクロール">
@@ -326,6 +357,8 @@
     <a href="#iliac">内腸骨動脈系</a>
     <a href="#collateral">3つの側副路</a>
     <a href="#diagram">血流網模式図</a>
+    <a href="#riolan">リオラン弓</a>
+    <a href="#allthree">3本つぶれたら</a>
     <a href="#clinical">臨床的意義</a>
     <a href="#quiz">クイズ</a>
     <a href="#glossary">用語</a>
@@ -547,8 +580,255 @@
   </div>
 </section>
 
+<section class="content reveal" id="riolan">
+  <h2>6. リオラン弓(Arc of Riolan)をくわしく</h2>
+
+  <p>リオラン弓は、<strong>SMA(上腸間膜動脈)とIMA(下腸間膜動脈)を、腸間膜の中を近道してつなぐ血管</strong>です。名前は17世紀フランスの解剖学者リオラン(Jean Riolan)に由来します。</p>
+
+  <div class="pn-two">
+    <div class="pn-mini">
+      <h4>🟢 辺縁動脈(Drummond)</h4>
+      <p>結腸の<strong>すぐ縁</strong>を、腸に沿ってぐるっと一周する「外回りの道」。いつもある。遠回りなので、細くなる所(脾湾曲)がある。</p>
+    </div>
+    <div class="pn-mini riolan">
+      <h4>🟣 リオラン弓(Riolan)</h4>
+      <p>腸間膜の<strong>根元寄り</strong>(下腸間膜静脈のそば)を通って、中結腸動脈と左結腸動脈を結ぶ「内回りの近道」。ふだんは細くて目立たない人も多い。</p>
+    </div>
+  </div>
+
+  <h3>ふだんは細い。でも、どちらかが詰まると太くなる</h3>
+  <p>リオラン弓のいちばん大事な性質は、<strong>流れる向きが決まっていない</strong>ことです。血液は「圧の高い方から低い方へ」流れるので、どちらの本管が詰まったかで向きが逆になります。下のボタンで切り替えてみてください。</p>
+
+  <div class="pn-widget" id="pnRiolan">
+    <div class="pn-btns" role="group" aria-label="状態の切り替え">
+      <button type="button" data-mode="normal" aria-pressed="true">ふだん</button>
+      <button type="button" data-mode="ima" aria-pressed="false">IMA が詰まった</button>
+      <button type="button" data-mode="sma" aria-pressed="false">SMA が詰まった</button>
+    </div>
+    <div class="pn-svg">
+      <svg viewBox="0 0 640 330" role="img" aria-label="SMAとIMAをつなぐリオラン弓と辺縁動脈。状態によって血流の向きが変わる" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <defs>
+          <marker id="pnRx" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse"><path d="M1,1 L9,9 M9,1 L1,9" stroke="#c62828" stroke-width="2.4"/></marker>
+        </defs>
+        <rect width="640" height="330" fill="#fff"/>
+        <text x="320" y="20" text-anchor="middle" font-size="11" fill="#5a6473">前面から見た模式図(図の左 = 患者の右)</text>
+        <!-- colon -->
+        <path id="pnRcolon" d="M60,52 L560,52 Q585,52 585,77 L585,300" fill="none" stroke="#c9a77f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60,52 L560,52 Q585,52 585,77 L585,300" fill="none" stroke="#f6eadb" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="200" y="56" font-size="11" fill="#8d6e63" text-anchor="middle">横行結腸</text>
+        <text x="612" y="200" font-size="11" fill="#8d6e63" text-anchor="middle" transform="rotate(90 612 200)">下行結腸</text>
+        <circle cx="580" cy="58" r="13" fill="none" stroke="#ef6c00" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <text x="556" y="114" font-size="10.5" fill="#ef6c00" text-anchor="end">脾湾曲(Griffith点)</text>
+        <!-- aorta -->
+        <rect x="88" y="70" width="26" height="250" rx="8" fill="#c62828"/>
+        <text x="101" y="326" font-size="10.5" fill="#5a6473" text-anchor="middle">大動脈</text>
+        <!-- vessels: base + ants -->
+        <g fill="none" stroke-linecap="round">
+          <path class="pn-v" data-v="smaT" d="M114,110 L200,110" stroke="#c62828" stroke-width="9"/>
+          <path class="pn-v" data-v="mca" d="M200,110 C250,110 270,80 300,62" stroke="#c62828" stroke-width="5"/>
+          <path class="pn-v" data-v="imaT" d="M114,272 L250,272" stroke="#e65100" stroke-width="7"/>
+          <path class="pn-v" data-v="lca" d="M250,272 C380,272 520,250 572,220" stroke="#e65100" stroke-width="4.5"/>
+          <path class="pn-v" data-v="drum" d="M300,66 L556,66 Q571,66 571,81 L571,220" stroke="#2e7d32" stroke-width="3.5"/>
+          <path class="pn-v" data-v="rio" d="M232,104 C330,120 250,190 340,200 C420,208 360,262 410,268" stroke="#7b1fa2" stroke-width="3"/>
+        </g>
+        <g class="pn-ants-g" fill="none" stroke-linecap="round"></g>
+        <g class="pn-x"></g>
+        <g font-size="11.5" font-weight="700">
+          <text x="150" y="102" fill="#c62828" text-anchor="middle">SMA</text>
+          <text x="180" y="264" fill="#e65100" text-anchor="middle">IMA</text>
+        </g>
+        <g font-size="10.5">
+          <text x="306" y="84" fill="#c62828">中結腸A</text>
+          <text x="440" y="250" fill="#e65100">左結腸A</text>
+          <text x="400" y="84" fill="#2e7d32">辺縁動脈(Drummond)</text>
+          <text x="352" y="180" fill="#7b1fa2" font-weight="700">リオラン弓</text>
+        </g>
+        <g font-size="10.5" fill="#5a6473">
+          <text x="150" y="140" text-anchor="middle">→ 小腸・右側結腸へ</text>
+          <text x="180" y="300" text-anchor="middle">→ S状結腸・直腸へ</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pn-result" id="pnRiolanText" aria-live="polite"></div>
+  </div>
+
+  <h3>臨床で大事なこと</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>場面</th><th>考え方</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CTで太く蛇行したリオラン弓が見えた</strong></td><td>SMA・IMA・腹腔動脈のどこかが慢性的に狭い・詰まっているサイン。どちら向きに流れているかを考える。</td></tr>
+        <tr><td><strong>SMA が詰まっていて、IMA が太い</strong></td><td>IMA → リオラン弓 → SMA領域(小腸まで)と、<u>IMA が腸全体の命綱</u>になっている。EVAR で IMA を覆う・開腹で結紮すると、小腸から結腸まで広く虚血になりうる。IMA の再建を考える。</td></tr>
+        <tr><td><strong>大腸の手術・大動脈の手術</strong></td><td>太いリオラン弓は側副路として働いているので、切らずに残す。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout tip">
+    <strong>📖 名前のややこしさ:</strong> 「リオラン弓」が指す血管は、教科書や論文によって少しずつ違います。そのため、狭窄のために太く蛇行した SMA–IMA 間の側副路は <strong>meandering mesenteric artery(蛇行腸間膜動脈)</strong>と呼ぶ方が正確だ、という意見もあります(Gourley 2005)。名前より、<u>「腸間膜の根元寄りで SMA と IMA をつなぐ近道」</u>と理解しておけば十分です。
+  </div>
+</section>
+
+<section class="content reveal" id="allthree">
+  <h2>7. 内腸骨動脈2本+IMA が全部つぶれたら?</h2>
+
+  <p>骨盤(お尻の筋肉・膀胱・生殖器)と直腸・S状結腸は、おもに<strong>3本の管</strong>から血液をもらっています。</p>
+  <ul>
+    <li><strong>右の内腸骨動脈</strong>・<strong>左の内腸骨動脈</strong> — 骨盤の中身とお尻の筋肉(殿筋)へ</li>
+    <li><strong>IMA(下腸間膜動脈)</strong> — 下行結腸・S状結腸・直腸の上の方へ</li>
+  </ul>
+  <p>3本は<strong>直腸のまわりで互いにつながっていて</strong>(上直腸A ↔ 中・下直腸A)、左右の内腸骨動脈も骨盤の中でつながっています。だから<u>1本が詰まっても、残りの2本が「裏道」から血を回して</u>くれます。問題は、裏道を使う本管まで閉じてしまったときです。</p>
+
+  <div class="key-box">3本のうち「何本残っているか」で、骨盤の安全度が決まる</div>
+
+  <div class="pn-widget" id="pnPelvis">
+    <div class="pn-btns" role="group" aria-label="よくある場面">
+      <span class="pn-lbl">よくある場面:</span>
+      <button type="button" data-preset="none" aria-pressed="true">ふだん</button>
+      <button type="button" data-preset="ima" aria-pressed="false">EVARでIMAを覆う</button>
+      <button type="button" data-preset="one" aria-pressed="false">片側の内腸骨を塞栓</button>
+      <button type="button" data-preset="both" aria-pressed="false">両側の内腸骨</button>
+      <button type="button" data-preset="all" aria-pressed="false">3本ぜんぶ</button>
+    </div>
+    <div class="pn-btns pn-toggles" role="group" aria-label="1本ずつ閉じる">
+      <span class="pn-lbl">1本ずつ:</span>
+      <button type="button" data-t="rIIA" aria-pressed="false">右 内腸骨A</button>
+      <button type="button" data-t="IMA" aria-pressed="false">IMA</button>
+      <button type="button" data-t="lIIA" aria-pressed="false">左 内腸骨A</button>
+    </div>
+    <div class="pn-svg">
+      <svg viewBox="0 0 680 470" role="img" aria-label="内腸骨動脈2本とIMAが骨盤と直腸を栄養するネットワーク。閉じた動脈と、それぞれの臓器の危険度を色で示す" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+        <defs>
+          <marker id="pnPx" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse"><path d="M1,1 L9,9 M9,1 L1,9" stroke="#c62828" stroke-width="2.4"/></marker>
+        </defs>
+        <rect width="680" height="470" fill="#fff"/>
+        <text x="20" y="22" font-size="11" fill="#5a6473">前面から見た模式図(図の左 = 患者の右)</text>
+        <!-- colon: descending -> sigmoid -> rectum -->
+        <path class="pn-zone" data-z="colon" d="M440,44 L560,44 L560,250 C560,320 450,300 372,338" fill="none" stroke="#c9a77f" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="pn-zone-in" data-z="colon" d="M440,44 L560,44 L560,250 C560,320 450,300 372,338" fill="none" stroke="#f6eadb" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="600" y="150" font-size="11" fill="#8d6e63" text-anchor="middle" transform="rotate(90 600 150)">下行結腸</text>
+        <text x="478" y="306" font-size="11" fill="#8d6e63">S状結腸</text>
+        <circle cx="390" cy="330" r="12" fill="none" stroke="#ef6c00" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <path d="M398,340 L428,370" stroke="#ef6c00" stroke-width="1.2"/><text x="430" y="382" font-size="10" fill="#ef6c00">Sudeck点</text>
+        <!-- zones -->
+        <rect class="pn-zone" data-z="rectum" x="318" y="330" width="56" height="88" rx="14" fill="#f6eadb" stroke="#c9a77f" stroke-width="3"/>
+        <text x="346" y="380" font-size="12" font-weight="700" fill="#5d4037" text-anchor="middle">直腸</text>
+        <rect class="pn-zone" data-z="gluR" x="30" y="300" width="92" height="56" rx="12" fill="#f6eadb" stroke="#c9a77f" stroke-width="3"/>
+        <text x="76" y="325" font-size="12" font-weight="700" fill="#5d4037" text-anchor="middle">右の殿筋</text>
+        <text x="76" y="343" font-size="10" fill="#5d4037" text-anchor="middle">(お尻の筋肉)</text>
+        <rect class="pn-zone" data-z="gluL" x="560" y="372" width="100" height="56" rx="12" fill="#f6eadb" stroke="#c9a77f" stroke-width="3"/>
+        <text x="610" y="397" font-size="12" font-weight="700" fill="#5d4037" text-anchor="middle">左の殿筋</text>
+        <text x="610" y="415" font-size="10" fill="#5d4037" text-anchor="middle">(お尻の筋肉)</text>
+        <rect class="pn-zone" data-z="organ" x="276" y="432" width="140" height="30" rx="10" fill="#f6eadb" stroke="#c9a77f" stroke-width="3"/>
+        <text x="346" y="452" font-size="11" font-weight="700" fill="#5d4037" text-anchor="middle">膀胱・陰茎(勃起)</text>
+        <rect class="pn-zone" data-z="spine" x="24" y="120" width="118" height="44" rx="10" fill="#f6eadb" stroke="#c9a77f" stroke-width="3"/>
+        <text x="83" y="139" font-size="11" font-weight="700" fill="#5d4037" text-anchor="middle">脊髄の下の方</text>
+        <text x="83" y="155" font-size="9.5" fill="#5d4037" text-anchor="middle">(腸腰A・外側仙骨A経由)</text>
+        <!-- aorta -->
+        <path d="M340,14 L340,206" stroke="#c62828" stroke-width="22" stroke-linecap="round"/>
+        <text x="312" y="40" font-size="10.5" fill="#5a6473" text-anchor="end">大動脈</text>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- SMA + marginal (always on) -->
+          <path class="pn-v" data-v="sma" d="M350,60 L440,58" stroke="#c62828" stroke-width="7"/>
+          <path class="pn-v" data-v="drum" d="M440,58 L546,58 L546,250 C546,300 455,292 380,328" stroke="#2e7d32" stroke-width="3.5"/>
+          <!-- IMA -->
+          <path class="pn-v" data-v="imaT" d="M350,150 L470,150" stroke="#e65100" stroke-width="7"/>
+          <path class="pn-v" data-v="lca" d="M470,150 L546,118" stroke="#e65100" stroke-width="4"/>
+          <path class="pn-v" data-v="srA" d="M470,150 C490,230 420,300 362,334" stroke="#e65100" stroke-width="4.5"/>
+          <!-- iliacs -->
+          <path d="M340,200 L250,262" stroke="#c62828" stroke-width="15"/>
+          <path d="M340,200 L430,262" stroke="#c62828" stroke-width="15"/>
+          <path d="M250,262 L220,456" stroke="#c62828" stroke-width="11"/>
+          <path d="M430,262 L462,456" stroke="#c62828" stroke-width="11"/>
+          <path class="pn-v" data-v="rIIA" d="M250,262 L280,320" stroke="#1565c0" stroke-width="8"/>
+          <path class="pn-v" data-v="lIIA" d="M430,262 L404,320" stroke="#1565c0" stroke-width="8"/>
+          <path class="pn-v" data-v="rMR" d="M280,320 L318,362" stroke="#1565c0" stroke-width="4"/>
+          <path class="pn-v" data-v="lMR" d="M404,320 L374,362" stroke="#1565c0" stroke-width="4"/>
+          <path class="pn-v" data-v="rGlu" d="M280,320 C220,320 170,326 122,326" stroke="#1565c0" stroke-width="4.5"/>
+          <path class="pn-v" data-v="lGlu" d="M404,320 C470,326 560,340 600,372" stroke="#1565c0" stroke-width="4.5"/>
+          <path class="pn-v" data-v="rOrg" d="M280,320 C285,390 300,420 310,432" stroke="#1565c0" stroke-width="2.5"/>
+          <path class="pn-v" data-v="lOrg" d="M404,320 C400,390 392,420 384,432" stroke="#1565c0" stroke-width="2.5"/>
+          <path class="pn-v" data-v="rSp" d="M262,286 C200,250 150,200 142,164" stroke="#1565c0" stroke-width="2.5"/>
+          <path class="pn-v" data-v="rFem" d="M226,420 C180,410 130,380 100,356" stroke="#8e24aa" stroke-width="2" stroke-dasharray="5 4"/>
+          <path class="pn-v" data-v="lFem" d="M458,430 C500,440 540,420 566,410" stroke="#8e24aa" stroke-width="2" stroke-dasharray="5 4"/>
+        </g>
+        <g class="pn-ants-g" fill="none" stroke-linecap="round"></g>
+        <g class="pn-x"></g>
+        <g font-size="11" font-weight="700">
+          <text x="392" y="46" fill="#c62828">SMA</text>
+          <text x="400" y="142" fill="#e65100">IMA</text>
+          <text x="232" y="306" fill="#1565c0" text-anchor="end">右 内腸骨A</text>
+          <text x="448" y="358" fill="#1565c0">左 内腸骨A</text>
+        </g>
+        <g font-size="10" fill="#5a6473">
+          <text x="486" y="230" fill="#e65100">上直腸A</text>
+          <text x="456" y="80" fill="#2e7d32">辺縁動脈</text>
+          <text x="214" y="466" text-anchor="end">外腸骨A→脚へ</text>
+          <text x="96" y="446" fill="#8e24aa">大腿からの細い側副</text>
+          <text x="300" y="356" fill="#1565c0" text-anchor="end">中直腸A</text>
+        </g>
+      </svg>
+    </div>
+    <div class="pn-legend"><span class="ok">● 大丈夫</span><span class="warn">● 側副で代償(症状が出ることも)</span><span class="bad">● 危ない</span><span class="flow">白い点線が動く = 血が流れている向き</span></div>
+    <div class="pn-result" id="pnPelvisText" aria-live="polite"></div>
+  </div>
+
+  <h3>3本とも閉じると、なにが起こるか</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>場所</th><th>起こること</th><th>なぜ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>直腸・S状結腸</strong></td><td><span class="pn-tag bad">いちばん怖い</span> 虚血性大腸炎 → 壊死・穿孔・腹膜炎。死亡率が高い</td><td>残る血流は、SMA から辺縁動脈を延々と下ってくる細い流れだけ。Sudeck点で途切れやすい</td></tr>
+        <tr><td><strong>お尻の筋肉(殿筋)</strong></td><td>歩くとお尻が痛む<strong>殿筋跛行</strong>。重いと殿部の壊死</td><td>殿筋の主な血管(上殿A・下殿A)は内腸骨動脈の枝。大腿からの細い側副しか残らない</td></tr>
+        <tr><td><strong>生殖器・膀胱</strong></td><td><strong>勃起障害</strong>。まれに膀胱や会陰・陰嚢の皮膚の壊死</td><td>内陰部動脈・膀胱動脈も内腸骨動脈の枝</td></tr>
+        <tr><td><strong>脊髄の下の方</strong></td><td><strong>対麻痺</strong>(両脚が動かない)。まれだが、胸部の大動脈手術を受けた人では危険が増す</td><td>腸腰動脈・外側仙骨動脈は、脊髄の下の方への側副路。→ <a href="spinal_cord_ischemia_v2.html">対麻痺のメカニズム</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:.88rem">EVAR では、瘤から出ている<strong>腰動脈・正中仙骨動脈</strong>も一緒に覆われます。骨盤の「裏道」がさらに減るので、開腹手術より条件が厳しくなることがあります。</p>
+
+  <h3>数字で見ると(論文から)</h3>
+  <ul>
+    <li><strong>内腸骨動脈を塞いだ EVAR(61研究・2,671人のまとめ):</strong> 殿筋跛行 27.9%(そのうち約半数は2年ほどで軽快)、男性の勃起障害 10.2%。両側の方が片側より跛行が多い。腸・殿部・脊髄の重い虚血は「とてもまれ」(Bosanquet 2017)</li>
+    <li><strong>両側の内腸骨動脈を閉じた48人:</strong> 最初は跛行 42% → 1年後に残ったのは 15%。新たな勃起障害 14%。片側ずつ時期をずらし、根元で閉じる工夫で、殿部壊死・腸切除・死亡は0(Mehta 2004)</li>
+    <li><strong>いろいろな科の内腸骨動脈の遮断(394人):</strong> 虚血の合併症 22.6%(殿筋跛行 12.2%、殿部壊死 4.8%、脊髄虚血 4.0%、大腸虚血 2.5%)。高齢・男性・血管外科の患者、塞栓(結紮より)、末梢での遮断で多い(Chitragari 2015)</li>
+  </ul>
+
+  <h3>つぶさないための工夫</h3>
+  <div class="pn-two">
+    <div class="pn-mini">
+      <h4>🛡 できるだけ1本は残す</h4>
+      <ul>
+        <li>内腸骨動脈を残せるデバイス(IBE)や、腸骨の太い所に着地させる方法(bell-bottom)を選ぶ</li>
+        <li>開腹では IMA を S状結腸の色・拍動で確かめ、悪ければ再建する</li>
+        <li>SMA が詰まっている人の太い IMA は覆わない</li>
+      </ul>
+    </div>
+    <div class="pn-mini">
+      <h4>🧭 どうしても閉じるなら</h4>
+      <ul>
+        <li>両側は<strong>片側ずつ、1〜2週あけて</strong>段階的に(側副が育つ時間をつくる)</li>
+        <li>コイルやプラグは<strong>根元(近位)</strong>に置き、末梢の枝はつぶさない</li>
+        <li>外腸骨・大腿動脈からの側副の枝を残す</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <strong>⚠ 術後に気づきたいサイン:</strong> <u>血の混じった下痢・腹部膨満・乳酸の上昇(代謝性アシドーシス)</u>は大腸虚血を疑い、すぐに下部内視鏡で確認します。お尻の強い痛みや皮膚の色の変化(殿部の虚血)、両脚の動きの低下(脊髄虚血)にも注意します。
+  </div>
+
+  <p class="pn-refs"><strong>参考文献:</strong>
+    Bosanquet DC, et al. Systematic review and meta-analysis of the effect of internal iliac artery exclusion for patients undergoing EVAR. <i>Eur J Vasc Endovasc Surg</i> 2017;53:534-548. /
+    Mehta M, et al. Effects of bilateral hypogastric artery interruption during endovascular and open aortoiliac aneurysm repair. <i>J Vasc Surg</i> 2004;40:698-702. /
+    Chitragari G, et al. Consequences of hypogastric artery ligation, embolization, or coverage. <i>J Vasc Surg</i> 2015;62:1340-1347. /
+    Gourley EJ, Gering SA. The meandering mesenteric artery: a historic review and surgical implications. <i>Dis Colon Rectum</i> 2005;48:996-1000.
+  </p>
+</section>
+
+
 <section class="content reveal" id="clinical">
-  <h2>6. 臨床的意義(血管外科のシナリオ)</h2>
+  <h2>8. 臨床的意義(血管外科のシナリオ)</h2>
 
   <div class="clinical-card">
     <h4>シナリオ1: EVAR で IMA が瘤腔内開口している</h4>
@@ -558,7 +838,7 @@
 
   <div class="clinical-card">
     <h4>シナリオ2: AAA が腸骨動脈に及び 内腸骨動脈をプラグする必要</h4>
-    <p>片側塞栓なら通常は耐えられるが、<strong>両側塞栓は禁忌</strong>(殿筋虚血、骨盤虚血、勃起障害)。</p>
+    <p>片側塞栓なら通常は耐えられるが、<strong>両側塞栓はできるだけ避ける</strong>(殿筋虚血、骨盤虚血、勃起障害)。どうしても必要なら片側ずつ時期をずらす(→ <a href="#allthree">7章</a>)。</p>
     <div class="reason"><strong>対策:</strong> 内腸骨動脈温存型デバイス(IBE: Iliac Branch Endoprosthesis)を選択。または bell-bottom 法、サンドイッチ法</div>
   </div>
 
@@ -580,9 +860,9 @@
 </section>
 
 <section class="content reveal" id="quiz">
-  <h2>7. 理解度チェック(全6問)</h2>
+  <h2>9. 理解度チェック(全9問)</h2>
   <div class="quiz" id="quizContainer">
-    <div class="progress" id="progress">問題 1 / 6</div>
+    <div class="progress" id="progress">問題 1 / 9</div>
     <div class="quiz-q" id="questionText"></div>
     <div class="quiz-choices" id="choices"></div>
     <div class="quiz-feedback" id="feedback"></div>
@@ -592,7 +872,7 @@
     </div>
     <div class="score-display" id="scoreDisplay">
       <div>最終得点</div>
-      <div class="big" id="finalScore">0 / 6</div>
+      <div class="big" id="finalScore">0 / 9</div>
       <div id="comment"></div>
       <button class="btn" id="restartBtn" style="margin-top:1rem">もう一度</button>
     </div>
@@ -600,7 +880,7 @@
 </section>
 
 <section class="content reveal" id="glossary">
-  <h2>8. 用語集</h2>
+  <h2>10. 用語集</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>用語</th><th>意味</th></tr></thead>
@@ -615,6 +895,8 @@
         <tr><td>Griffith point</td><td>脾湾曲のwatershed(SMA-IMA境界)</td></tr>
         <tr><td>Sudeck critical point</td><td>直腸S状結腸移行部のwatershed</td></tr>
         <tr><td>Buttock claudication</td><td>殿部間欠跛行。内腸骨動脈閉塞の典型症状</td></tr>
+        <tr><td>骨盤虚血(pelvic ischemia)</td><td>内腸骨動脈2本+IMA などが閉じて骨盤の血流が足りなくなった状態。直腸・S状結腸の虚血、殿部の壊死、勃起障害、脊髄虚血など</td></tr>
+        <tr><td>段階的塞栓(staged embolization)</td><td>両側の内腸骨動脈を閉じるとき、片側ずつ1〜2週あけて行う方法。側副が育つ時間をつくる</td></tr>
         <tr><td>IBE</td><td>Iliac Branch Endoprosthesis(内腸骨温存型デバイス)</td></tr>
         <tr><td>虚血性大腸炎</td><td>Ischemic colitis。AAA手術後1-3%、特に脾湾曲・S状結腸</td></tr>
       </tbody>
@@ -823,7 +1105,10 @@ const btt = document.getElementById('backToTop');
     {q:"虚血性大腸炎の最好発部位はどこか。",choices:["回盲部","上行結腸","脾湾曲(Griffith point)","直腸下部"],correct:2,explain:"脾湾曲はSMA-IMA境界のwatershedで、側副血行が乏しい。AAA手術後の虚血性大腸炎の最好発部位。"},
     {q:"両側内腸骨動脈塞栓を避けるべき主な理由はどれか。",choices:["心機能低下","殿筋跛行・骨盤虚血・勃起障害","結腸虚血","脳梗塞"],correct:1,explain:"両側内腸骨動脈塞栓は殿部間欠跛行(buttock claudication)、骨盤虚血、男性では勃起障害をきたしうる。片側なら通常 代償される。"},
     {q:"IMAと内腸骨動脈を結ぶ側副路として正しいのはどれか。",choices:["腎動脈経由","直腸動脈経由(上直腸-中直腸-下直腸)","Marginal artery of Drummond","椎骨動脈経由"],correct:1,explain:"IMA系の上直腸動脈と、内腸骨動脈系の中直腸動脈(前枝)・下直腸動脈(内陰部動脈分枝)が直腸壁内で吻合し、骨盤と腸間膜の血流をつなぐ。"},
-    {q:"AAA開腹手術中 IMA結紮の可否を判定する術中evaluation として最も適切なのはどれか。",choices:["心電図変化","クランプテストでS状結腸の色調・拍動・ドップラー血流を確認","血圧変化","尿量"],correct:1,explain:"IMA結紮前に数分間遮断し、S状結腸の色調・辺縁拍動・ドップラー血流を観察。良好なら結紮可、不良なら IMA再建(S状結腸動脈に直接吻合など)を行う。"}
+    {q:"AAA開腹手術中 IMA結紮の可否を判定する術中evaluation として最も適切なのはどれか。",choices:["心電図変化","クランプテストでS状結腸の色調・拍動・ドップラー血流を確認","血圧変化","尿量"],correct:1,explain:"IMA結紮前に数分間遮断し、S状結腸の色調・辺縁拍動・ドップラー血流を観察。良好なら結紮可、不良なら IMA再建(S状結腸動脈に直接吻合など)を行う。"},
+    {q:"AAA の EVAR で、両側の内腸骨動脈と IMA がすべて閉じた。腸管でいちばん警戒すべき部位はどこか。",choices:["回盲部","横行結腸","直腸・S状結腸","十二指腸"],correct:2,explain:"直腸・S状結腸は IMA と両側の内腸骨動脈から血液をもらう。3本とも閉じると、SMA から辺縁動脈を下ってくる細い血流しか残らず、Sudeck点で途切れやすい。"},
+    {q:"SMA が慢性的に閉塞し、太く蛇行したリオラン弓が見える。リオラン弓の血流の向きとして正しいのはどれか。",choices:["SMA 側から IMA 側へ","IMA 側から SMA 側へ","ほとんど流れていない","門脈へ流れ込む"],correct:1,explain:"詰まった SMA の領域へ、IMA → 左結腸A → リオラン弓 → 中結腸A と流れる。この IMA は腸の命綱なので、EVAR で覆ったり結紮したりしない(必要なら再建)。"},
+    {q:"両側の内腸骨動脈をどうしても閉じる必要があるとき、合併症を減らす工夫として誤っているものはどれか。",choices:["片側ずつ1〜2週あけて段階的に閉じる","コイルやプラグは根元(近位)に置く","末梢の枝までコイルを詰めて確実に閉じる","外腸骨・大腿動脈からの側副の枝を残す"],correct:2,explain:"末梢の枝までつぶすと、骨盤の側副ネットワークそのものが壊れて虚血が増える。根元で閉じ、時期をずらし、外腸骨・大腿からの側副を残すのが原則。"}
   ];
   let idx=0,score=0,answered=false;
   const qText=document.getElementById('questionText'),choicesEl=document.getElementById('choices'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn'),progress=document.getElementById('progress'),scoreEl=document.getElementById('score'),scoreDisplay=document.getElementById('scoreDisplay'),finalScore=document.getElementById('finalScore'),comment=document.getElementById('comment'),restartBtn=document.getElementById('restartBtn');
@@ -907,6 +1192,140 @@ const btt = document.getElementById('backToTop');
     function esc(e){ if(e.key==='Escape') close(); }
     ov.querySelector('.fz-close').onclick=close; document.addEventListener('keydown',esc);
     ov.querySelector('.fz-close').focus();
+  }
+})();
+</script>
+<script>
+(function(){
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COL = {ok:['#e8f5e9','#43a047'], warn:['#fff3e0','#fb8c00'], bad:['#ffebee','#e53935'], none:['#f6eadb','#c9a77f']};
+
+  function setup(svg){
+    var antsG = svg.querySelector('.pn-ants-g'), xG = svg.querySelector('.pn-x'), map = {};
+    svg.querySelectorAll('.pn-v').forEach(function(p){
+      var a = document.createElementNS(NS, 'path');
+      a.setAttribute('d', p.getAttribute('d'));
+      var w = parseFloat(p.getAttribute('stroke-width')) || 3;
+      a.setAttribute('class', 'pn-ant');
+      a.setAttribute('stroke-width', Math.max(1.4, w * 0.42));
+      antsG.appendChild(a);
+      map[p.dataset.v] = {base: p, ant: a, w: w, color: p.getAttribute('stroke'), dash: p.getAttribute('stroke-dasharray')};
+    });
+    return {map: map, xG: xG};
+  }
+  // st: {s:'fwd'|'rev'|'off', x:bool, w:multiplier, dim:bool}
+  function apply(ctx, states){
+    ctx.xG.innerHTML = '';
+    Object.keys(ctx.map).forEach(function(k){
+      var v = ctx.map[k], st = states[k] || {s:'fwd'};
+      var w = v.w * (st.w || 1);
+      v.base.setAttribute('stroke-width', w);
+      v.ant.setAttribute('stroke-width', Math.max(1.4, w * 0.42));
+      var closed = !!st.x, off = st.s === 'off';
+      v.base.setAttribute('stroke', closed && off ? '#b0b7c0' : v.color);
+      v.base.style.opacity = off ? (closed ? .55 : .3) : (st.dim ? .55 : 1);
+      v.ant.style.display = off ? 'none' : '';
+      v.ant.classList.toggle('rev', st.s === 'rev');
+      v.ant.classList.toggle('still', reduce);
+      if (closed){
+        var len = v.base.getTotalLength(), pt = v.base.getPointAtLength(Math.min(16, len * 0.2));
+        var g = document.createElementNS(NS, 'g');
+        g.innerHTML = '<circle cx="'+pt.x+'" cy="'+pt.y+'" r="11" fill="#fff" stroke="#c62828" stroke-width="2"/>' +
+          '<path d="M'+(pt.x-5)+','+(pt.y-5)+' L'+(pt.x+5)+','+(pt.y+5)+' M'+(pt.x+5)+','+(pt.y-5)+' L'+(pt.x-5)+','+(pt.y+5)+'" stroke="#c62828" stroke-width="2.6" stroke-linecap="round"/>';
+        ctx.xG.appendChild(g);
+      }
+    });
+  }
+  function zone(svg, name, level){
+    var c = COL[level];
+    svg.querySelectorAll('[data-z="'+name+'"]').forEach(function(el){
+      if (el.classList.contains('pn-zone-in')) { el.setAttribute('stroke', c[0]); return; }
+      if (el.tagName === 'path') { el.setAttribute('stroke', c[1]); return; }
+      el.setAttribute('fill', c[0]); el.setAttribute('stroke', c[1]);
+    });
+  }
+
+  /* ---------- Riolan ---------- */
+  var rw = document.getElementById('pnRiolan');
+  if (rw){
+    var rsvg = rw.querySelector('svg'), rctx = setup(rsvg), rtext = document.getElementById('pnRiolanText');
+    var RM = {
+      normal: {st:{smaT:{s:'fwd'}, mca:{s:'fwd'}, imaT:{s:'fwd'}, lca:{s:'fwd'}, drum:{s:'fwd', dim:true}, rio:{s:'off', w:.8}},
+        t:'<strong>ふだん:</strong> 横行結腸は SMA から、下行結腸は IMA から、それぞれ自分の本管で血液をもらっています。リオラン弓は細く、ほとんど働いていません(CTではっきり見えない人も多い)。'},
+      ima: {st:{smaT:{s:'fwd', w:1.15}, mca:{s:'fwd', w:1.2}, imaT:{s:'rev', x:true}, lca:{s:'rev'}, drum:{s:'fwd', w:1.3}, rio:{s:'fwd', w:2.4}},
+        t:'<strong>IMA が詰まった:</strong> SMA → 中結腸A → <span style="color:#7b1fa2;font-weight:700">リオラン弓</span> → 左結腸A と、<u>SMA から IMA 側へ</u>流れます。IMA の根元から先へも逆向きに流れ込み、S状結腸の方まで届けます。ゆっくり詰まるとリオラン弓が太く蛇行してきます。'},
+      sma: {st:{smaT:{s:'rev', x:true}, mca:{s:'fwd'}, imaT:{s:'fwd', w:1.4}, lca:{s:'fwd', w:1.3}, drum:{s:'rev', w:1.3}, rio:{s:'rev', w:2.4}},
+        t:'<strong>SMA が詰まった:</strong> 今度は向きが逆。IMA → 左結腸A → <span style="color:#7b1fa2;font-weight:700">リオラン弓</span> → 中結腸A → SMA の根元を逆流して小腸へ。<u>IMA が小腸から結腸までの命綱</u>になっています。この IMA を EVAR で覆ったり結紮したりすると、腸が広く虚血になります。'}
+    };
+    function rset(m){
+      rw.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+      apply(rctx, RM[m].st); rtext.innerHTML = RM[m].t;
+    }
+    rw.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ rset(b.dataset.mode); }); });
+    rset('normal');
+  }
+
+  /* ---------- Pelvis ---------- */
+  var pw = document.getElementById('pnPelvis');
+  if (pw){
+    var psvg = pw.querySelector('svg'), pctx = setup(psvg), ptext = document.getElementById('pnPelvisText');
+    var S = {rIIA:false, lIIA:false, IMA:false};   // true = closed
+    var PRESET = {none:[0,0,0], ima:[0,0,1], one:[1,0,0], both:[1,1,0], all:[1,1,1]};
+
+    function side(own, other, m){  // flow states for one pelvic side
+      if (!own) return {iia:{s:'fwd'}, mr:{s:'fwd'}, br:{s:'fwd'}, fem:{s:'off'}};
+      var inflow = !other || !m;
+      return {iia:{s:'off', x:true}, mr: inflow ? {s:'rev'} : {s:'off'}, br: inflow ? {s:'fwd', w:.6, dim:true} : {s:'off'}, fem:{s:'fwd'}};
+    }
+    function render(){
+      var r = S.rIIA, l = S.lIIA, m = S.IMA, st = {};
+      var R = side(r, l, m), L = side(l, r, m);
+      st.sma = {s:'fwd'}; st.drum = {s:'fwd', w: m ? 1.6 : 1};
+      if (!m){ st.imaT = {s:'fwd'}; st.lca = {s:'fwd'}; st.srA = {s:'fwd'}; }
+      else if (!r || !l){ st.imaT = {s:'off', x:true}; st.lca = {s:'fwd'}; st.srA = {s:'rev'}; }
+      else { st.imaT = {s:'off', x:true}; st.lca = {s:'rev'}; st.srA = {s:'fwd', w:.6, dim:true}; }
+      st.rIIA = R.iia; st.rMR = R.mr; st.rGlu = R.br; st.rOrg = R.br; st.rSp = R.br; st.rFem = R.fem;
+      st.lIIA = L.iia; st.lMR = L.mr; st.lGlu = L.br; st.lOrg = L.br; st.lFem = L.fem;
+      apply(pctx, st);
+
+      var nIIA = (r?1:0) + (l?1:0);
+      var z = {
+        colon: m ? 'warn' : 'ok',
+        rectum: !m ? 'ok' : (nIIA === 0 ? 'ok' : nIIA === 1 ? 'warn' : 'bad'),
+        gluR: !r ? 'ok' : (!l ? 'warn' : 'bad'),
+        gluL: !l ? 'ok' : (!r ? 'warn' : 'bad'),
+        organ: nIIA === 0 ? 'ok' : nIIA === 1 ? 'warn' : 'bad',
+        spine: nIIA === 2 ? 'warn' : 'ok'
+      };
+      Object.keys(z).forEach(function(k){ zone(psvg, k, z[k]); });
+
+      var head;
+      if (!m && nIIA === 0) head = '<strong>3本とも開いています。</strong>骨盤と直腸は3方向から血液をもらっていて、余裕があります。';
+      else if (m && nIIA === 0) head = '<strong>IMA だけ閉じた(EVAR でよくある):</strong> 下行結腸は SMA から(辺縁動脈・リオラン弓)、直腸は内腸骨動脈から中直腸A → 上直腸A を逆流して代償されます。<u>SMA が開いていて、内腸骨が両側とも開いていれば</u>、多くは問題になりません。';
+      else if (!m && nIIA === 1) head = '<strong>内腸骨動脈を片側だけ閉じた:</strong> 反対側の内腸骨動脈、IMA(直腸経由)、大腿からの側副で代償します。それでも<u>殿筋跛行は約3割</u>(多くは時間とともに軽快)、男性の勃起障害は約1割に出ます。';
+      else if (!m && nIIA === 2) head = '<strong>内腸骨動脈を両側とも閉じた:</strong> 骨盤へは IMA → 上直腸A → 中直腸A の逆流と、大腿からの細い側副だけ。<u>殿筋跛行が出やすく(最初は4割前後)</u>、勃起障害も増えます。原則は避け、必要なら<strong>片側ずつ時期をずらして</strong>閉じます。直腸は IMA が守っています。';
+      else if (m && nIIA === 1) head = '<strong>IMA+片側の内腸骨を閉じた:</strong> 直腸・S状結腸は、<u>残った1本の内腸骨動脈と SMA だけ</u>が頼り。閉じた側のお尻も側副頼みです。最後の1本は必ず残します。';
+      else head = '<strong>3本ぜんぶ閉じた:</strong> 直腸・S状結腸には、SMA から辺縁動脈を延々と下ってくる細い血流しか届かず、<u>Sudeck点で途切れやすい → 直腸・S状結腸の虚血・壊死</u>の危険。お尻の筋肉・膀胱や生殖器・脊髄の下の方も、細い側副だけになります。<strong>これを避けることがいちばん大事です。</strong>';
+
+      var NAME = {colon:'下行結腸・S状結腸', rectum:'直腸', gluR:'右の殿筋', gluL:'左の殿筋', organ:'膀胱・陰茎', spine:'脊髄の下の方'};
+      var WORD = {ok:'大丈夫', warn:'側副で代償', bad:'危ない'};
+      var list = Object.keys(z).map(function(k){ return '<li><span class="pn-dot '+z[k]+'"></span>'+NAME[k]+':'+WORD[z[k]]+'</li>'; }).join('');
+      ptext.innerHTML = head + '<ul class="pn-zl">' + list + '</ul>';
+
+      pw.querySelectorAll('[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', String(S[b.dataset.t])); });
+      var cur = [r?1:0, l?1:0, m?1:0].join('');
+      pw.querySelectorAll('[data-preset]').forEach(function(b){
+        var p = PRESET[b.dataset.preset].join('');
+        var match = b.dataset.preset === 'one' ? (cur === '100' || cur === '010') : p === cur;
+        b.setAttribute('aria-pressed', String(match));
+      });
+    }
+    pw.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('click', function(){ S[b.dataset.t] = !S[b.dataset.t]; render(); }); });
+    pw.querySelectorAll('[data-preset]').forEach(function(b){ b.addEventListener('click', function(){
+      var p = PRESET[b.dataset.preset]; S.rIIA = !!p[0]; S.lIIA = !!p[1]; S.IMA = !!p[2]; render();
+    }); });
+    render();
   }
 })();
 </script>
