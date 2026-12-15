@@ -282,6 +282,28 @@
   .fz-body svg{flex:none;display:block;height:auto!important;min-width:0!important;max-width:none!important;margin:auto}
   .fz-body.fit svg{width:100%!important}
   .fz-body.big svg{width:220%!important}
+  .carm-intro{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+  .carm-intro img{width:150px;height:auto;flex-shrink:0}
+  .carm-intro p{flex:1;min-width:220px}
+  .seg{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+  .seg button{font-family:inherit;font-size:.88rem;padding:.5rem .9rem;border-radius:8px;border:1.5px solid var(--border);background:#fff;color:var(--text);cursor:pointer}
+  .seg button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .carm-range{display:flex;align-items:center;gap:.6rem;margin:.6rem 0;font-size:.9rem}
+  .carm-range input{flex:1;accent-color:var(--accent)}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
+  .kpi-grid div{background:#f5f8fc;border-radius:8px;padding:.7rem .8rem}
+  .kpi-grid .l{font-size:.75rem;color:var(--muted)}
+  .kpi-grid .v{font-size:1.35rem;font-weight:700;color:var(--navy)}
+  .kpi-grid .v.warn{color:var(--accent)}
+  .dose-bars{margin:.8rem 0}
+  .dose-row{display:grid;grid-template-columns:8.5em 1fr 7.5em;gap:.5rem;align-items:center;margin:.35rem 0;font-size:.8rem}
+  .dose-track{background:#f0f2f6;border-radius:4px;height:20px}
+  .dose-fill{height:100%;border-radius:4px;background:#ef6c00;min-width:4px}
+  .dose-fill.base{background:#1565c0}.dose-fill.limit{background:#9e9e9e}
+  .xray-compare{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+  .xray-compare img{width:110px;height:auto}
+  .xray-compare p{flex:1;min-width:220px}
+  @media (max-width:480px){.dose-row{grid-template-columns:7em 1fr 6.5em;font-size:.74rem}}
 </style>
 </head>
 <body>
@@ -346,6 +368,7 @@
     <a href="#shield">遮蔽</a>
     <a href="#limit">線量限度</a>
     <a href="#cvs">CVS現場で</a>
+    <a href="#carm">Cアームの散乱線</a>
     <a href="#quiz">クイズ</a>
     <a href="#glossary">用語</a>
   </div>
@@ -687,8 +710,90 @@
   </div>
 </section>
 
+<section class="content reveal" id="carm">
+  <h2>9. Cアーム周囲の散乱線マップ ― 単純X線と比べてみよう</h2>
+  <div class="carm-intro">
+    <img src="images/irasutoya_shujutsu.png" alt="手術台の患者さんと術者のイラスト" loading="lazy">
+    <p>透視中の術者を被曝させるのは、X線管からの直接線ではなく <strong>患者さんの体から跳ね返る散乱線</strong> です。下の図で <u>立ち位置・撮影モード・鉛エプロン</u> を変えて、術者の被曝がどれだけ変わるか試してみましょう。</p>
+  </div>
+
+  <h3>シミュレーター（患者さんの足側から見た断面図）</h3>
+  <div class="seg" role="group" aria-label="撮影モード"><button type="button" id="cmF" class="on">透視</button><button type="button" id="cmD">DSA・シネ撮影</button></div>
+  <div class="seg" role="group" aria-label="鉛エプロン"><button type="button" id="caOn" class="on">鉛エプロンあり</button><button type="button" id="caOff">エプロンなし</button></div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="70 62 500 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cアームの断面図。患者さんの体を中心に散乱線が広がり、X線管のある寝台の下側ほど強い。術者のイラストが距離に応じて動く">
+      <g id="cBands"></g>
+      <path d="M210 92 Q120 92 120 170 Q120 262 210 262" fill="none" stroke="#9e9e9e" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+      <rect x="168" y="78" width="84" height="20" rx="4" fill="#cfd8dc"/>
+      <text x="210" y="92" font-size="13" fill="#0b2545" text-anchor="middle">検出器(FPD)</text>
+      <rect x="140" y="190" width="140" height="8" rx="2" fill="#90a4ae"/>
+      <ellipse cx="210" cy="176" rx="38" ry="15" fill="#ffccbc" stroke="#d7a08a"/>
+      <text x="210" y="180" font-size="13" fill="#5a3000" text-anchor="middle">患者</text>
+      <rect x="182" y="244" width="56" height="24" rx="4" fill="#cfd8dc"/>
+      <text x="210" y="260" font-size="13" fill="#0b2545" text-anchor="middle">X線管</text>
+      <line x1="210" y1="244" x2="210" y2="98" stroke="#c62828" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="80" y="296" font-size="13" fill="#c62828">X線管側(寝台の下・</text>
+      <text x="80" y="312" font-size="13" fill="#c62828">術者の足元)ほど強い</text>
+      <line x1="70" y1="320" x2="570" y2="320" stroke="#cfd8dc" stroke-width="2"/>
+      <g id="cOp">
+        <image href="images/irasutoya_geka_doctor.png" x="-55" y="136" width="110" height="184"/>
+        <rect id="cApron" x="-25" y="194" width="50" height="74" rx="6" fill="#0b2545" opacity=".72"/>
+        <text id="cApronT" x="0" y="236" font-size="11" fill="#fff" text-anchor="middle">鉛</text>
+        <text x="0" y="338" font-size="13" fill="#0b2545" text-anchor="middle" font-weight="bold">術者</text>
+      </g>
+      <line id="cDl" x1="210" y1="126" y2="126" stroke="#5a6473" stroke-width="1" stroke-dasharray="2 2"/>
+      <text id="cDt" y="120" font-size="15" fill="#0b2545" text-anchor="middle" font-weight="bold"></text>
+    </svg>
+    <div class="legend"><span><i style="background:#c62828;opacity:.6"></i>散乱線(濃いほど強い)</span><span><i style="background:#0b2545;opacity:.72"></i>鉛エプロン</span></div>
+  </div>
+
+  <div class="carm-range">
+    <label for="cD">照射野からの距離</label>
+    <input type="range" id="cD" min="0.3" max="3" step="0.1" value="0.5">
+    <strong id="cDv" style="min-width:3.5em">0.5 m</strong>
+  </div>
+  <p style="font-size:.8rem;color:var(--muted)">術者の通常の立ち位置は 0.3〜0.7 m、麻酔科医・看護師は 2 m 前後。</p>
+
+  <div class="kpi-grid">
+    <div><p class="l">体幹(1分あたり)</p><p class="v" id="cK1"></p></div>
+    <div><p class="l">目の水晶体(防護眼鏡なし, 1分)</p><p class="v warn" id="cK2"></p></div>
+    <div><p class="l">胸部X線1枚分に達するまで:体幹</p><p class="v" id="cK3"></p></div>
+    <div><p class="l">同:目の水晶体</p><p class="v warn" id="cK4"></p></div>
+  </div>
+
+  <div class="callout danger">
+    <strong>エプロンは効く。でも目と手は無防備。</strong> エプロンの下の体幹は、離れて立てば胸部X線1枚分(60 µSv)に達するまで何時間もかかります。実測でも術者の実効線量は1件あたり数〜十数 µSv 程度です。一方、<u>目・手・頭頸部は守られていない</u>ので、近くでDSAを撮ると数十秒で同じ量に達します。防護眼鏡・天吊り防護板・甲状腺プロテクターを使いましょう。
+  </div>
+
+  <h3>患者さんの被曝:単純X線と比べると?(実効線量, mSv)</h3>
+  <div class="xray-compare">
+    <img src="images/irasutoya_xray_man.png" alt="胸部レントゲンを撮る男性のイラスト" loading="lazy">
+    <p>胸部X線(正面)1枚の実効線量は <strong>約0.06 mSv</strong>。これを「1枚」として数えると、透視やカテーテル手技は <u>何十〜何百枚分</u> にもなります。</p>
+  </div>
+  <div class="dose-bars" role="img" aria-label="患者さんの実効線量の比較(対数目盛)">
+    <div class="dose-row"><span>胸部X線(正面)</span><div class="dose-track"><div class="dose-fill base" style="width:8.5%"></div></div><span>0.06(1枚)</span></div>
+    <div class="dose-row"><span>透視 1分</span><div class="dose-track"><div class="dose-fill" style="width:23.4%"></div></div><span>約0.2(約3枚)</span></div>
+    <div class="dose-row"><span>自然放射線 1年</span><div class="dose-track"><div class="dose-fill" style="width:52.4%"></div></div><span>約2.1(約35枚)</span></div>
+    <div class="dose-row"><span>心カテ(診断)</span><div class="dose-track"><div class="dose-fill" style="width:63.1%"></div></div><span>約5(約80枚)</span></div>
+    <div class="dose-row"><span>胸部CT</span><div class="dose-track"><div class="dose-fill" style="width:67.2%"></div></div><span>約7(約120枚)</span></div>
+    <div class="dose-row"><span>EVAR 1件</span><div class="dose-track"><div class="dose-fill" style="width:76.6%"></div></div><span>約15(約250枚)</span></div>
+    <div class="dose-row"><span>職業被曝限度 1年</span><div class="dose-track"><div class="dose-fill limit" style="width:91.5%"></div></div><span>50 mSv</span></div>
+  </div>
+  <p style="font-size:.8rem;color:var(--muted)">棒の長さは対数目盛(1目盛ごとに10倍)。皮膚の入射線量で比べると、透視1分(約20 mGy)は胸部X線(約0.3 mGy)の約70倍。長時間の手技では皮膚障害(2 Gy 以上で紅斑など)にも注意。</p>
+
+  <h3>散乱線を減らす立ち位置と工夫</h3>
+  <ul>
+    <li><strong>X線管は寝台の下</strong>(オーバーチューブにしない)。散乱線の強い側を床に向ける。</li>
+    <li>側面撮影では <strong>検出器側に立つ</strong>(X線管側は数倍強い)。</li>
+    <li>DSA・シネ撮影は透視の約10倍。<u>撮影中は1歩下がる・防護板の陰へ</u>。</li>
+    <li>検出器はできるだけ患者さんに近づけ、絞り(collimation)を使う ― 散乱線の量そのものが減る。</li>
+  </ul>
+  <p style="font-size:.75rem;color:var(--muted)">シミュレーターの仮定:患者入射線量 透視20 mGy/分・DSA 200 mGy/分、1 mでの散乱線は入射線量の約1/1000、逆二乗則、エプロンで約95%減。装置・体格・条件で数倍以上変わる教育用の概算値です。</p>
+</section>
+
 <section class="content reveal" id="quiz">
-  <h2>9. 理解度チェック(全8問)</h2>
+  <h2>10. 理解度チェック(全8問)</h2>
   <div class="quiz" id="quizContainer">
     <div class="progress" id="progress">問題 1 / 8</div>
     <div class="quiz-q" id="questionText"></div>
@@ -708,7 +813,7 @@
 </section>
 
 <section class="content reveal" id="glossary">
-  <h2>10. 用語集</h2>
+  <h2>11. 用語集</h2>
   <div class="table-wrap">
     <table>
       <thead><tr><th>用語</th><th>意味</th></tr></thead>
@@ -744,11 +849,43 @@
       <a href="https://github.com/NTATH-git/medical-student-study">GitHub</a>
     </div>
     <p style="font-size:.85rem;opacity:.7;max-width:680px;margin:1rem auto 0">本サイトの内容は学習目的の参考資料です。実際の診療判断には必ず最新ガイドラインおよび専門医の指導に従ってください。</p>
+    <p style="font-size:.8rem;opacity:.7;margin-top:.5rem">イラスト:<a href="https://www.irasutoya.com/" style="color:inherit">いらすとや</a></p>
     <div class="copyright">© 2026 Heart of Medicine</div>
   </div>
 </footer>
 
 <button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る">↑</button>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  if(!$('cD'))return;
+  let dsa=false,apr=true;const px=80,cx=210,NS='http://www.w3.org/2000/svg';
+  [[2.2,0.07],[1.5,0.1],[1,0.15],[0.6,0.22],[0.35,0.32]].forEach(([r,o])=>{
+    const e=document.createElementNS(NS,'ellipse');
+    e.setAttribute('cx',cx);e.setAttribute('cy',200);e.setAttribute('rx',r*px);e.setAttribute('ry',r*px*0.8);
+    e.setAttribute('fill','#c62828');e.setAttribute('fill-opacity',o);$('cBands').appendChild(e);
+  });
+  const f=v=>v>=100?Math.round(v).toLocaleString():v>=10?v.toFixed(0):v.toFixed(1);
+  const tm=m=>m>=60?(m/60).toFixed(1)+' 時間':m>=1?f(m)+' 分':Math.round(m*60)+' 秒';
+  function upd(){
+    const d=+$('cD').value,x=Math.min(cx+36+d*px,630);
+    $('cDv').textContent=d.toFixed(1)+' m';
+    $('cOp').setAttribute('transform','translate('+(x+20)+',0)');
+    $('cDl').setAttribute('x2',x);$('cDt').setAttribute('x',(cx+x)/2);$('cDt').textContent=d.toFixed(1)+' m';
+    $('cApron').style.display=apr?'':'none';$('cApronT').style.display=apr?'':'none';
+    const raw=(dsa?200:20)/(d*d),trunk=apr?raw*0.05:raw;
+    $('cK1').textContent=f(trunk)+' µSv';$('cK2').textContent=f(raw)+' µSv';
+    $('cK3').textContent=tm(60/trunk);$('cK4').textContent=tm(60/raw);
+  }
+  function seg(a,b,fn){
+    a.addEventListener('click',()=>{a.classList.add('on');b.classList.remove('on');fn(true);upd()});
+    b.addEventListener('click',()=>{b.classList.add('on');a.classList.remove('on');fn(false);upd()});
+  }
+  seg($('cmD'),$('cmF'),v=>dsa=v);seg($('caOn'),$('caOff'),v=>apr=v);
+  $('cD').addEventListener('input',upd);upd();
+})();
+</script>
 
 <label for="menuToggle" class="drawer-backdrop" aria-hidden="true"></label>
 <aside class="drawer" id="drawer" aria-label="全ページメニュー">
