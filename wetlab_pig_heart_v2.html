@@ -354,7 +354,7 @@
     <div class="hero-meta">
       <span class="hero-chip">🎓 <strong>全学年</strong> 対象</span>
       <span class="hero-chip">📊 <strong>9</strong> セクション</span>
-      <span class="hero-chip">🖼 <strong>7</strong> 枚のシェーマ</span>
+      <span class="hero-chip">🖼 <strong>9</strong> 枚のシェーマ</span>
       <span class="hero-chip">❓ <strong>8</strong> 問クイズ</span>
     </div>
   </div>
@@ -557,6 +557,77 @@
 
   <h3>3-4 大動脈の根元(大動脈基部)を見る</h3>
   <p>解剖用の心臓で、大動脈を縦に切り開いて大動脈弁を見ます。<strong>3枚の弁尖</strong>と、その上のふくらみ(バルサルバ洞)、<strong>冠動脈の入口(2つ)</strong>を確かめます。冠動脈の入口があるのが右冠尖と左冠尖、入口がないのが無冠尖です。ゾンデを入口から入れて、表面の冠動脈とつながっていることを確かめましょう。</p>
+
+  <h3>3-5 「円」と「三角」でイメージする</h3>
+  <p>大動脈の根元は、<strong>バルサルバ洞を「円」</strong>、<strong>弁輪を「三角形」</strong>と考えると、頭に入りやすくなります。三角の3つの頂点が<strong>交連</strong>(弁尖と弁尖の境目)で、円と三角のあいだの3つの「すき間」がそれぞれの<strong>洞</strong>(ふくらみ)です。冠動脈の入口は、右冠洞と左冠洞の中にあります。</p>
+  <div class="wl-fig" id="wlRoot">
+    <div class="wl-fig-btns" style="gap:.4rem;flex-wrap:wrap">
+      <button type="button" data-mode="closed" aria-pressed="true">弁が閉じたとき</button>
+      <button type="button" data-mode="open" aria-pressed="false">弁が開いたとき</button>
+      <button type="button" data-mode="sut" aria-pressed="false">AVR の糸の位置</button>
+    </div>
+    <div class="diagram-wrap">
+    <svg viewBox="0 0 560 360" role="img" aria-label="大動脈基部を上から見たイメージ。バルサルバ洞を円、3つの交連を結ぶ弁輪を三角形として描いた図" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+      <rect width="560" height="360" fill="#fff"/>
+      <text x="180" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2545">上(大動脈側)から見たイメージ</text>
+      <circle cx="180" cy="200" r="130" fill="#e3f2fd"/>
+      <path d="M180.0,70.0 A130,130 0 0 1 292.6,265.0 Z" fill="#e8f5e9" stroke="none"/><path d="M292.6,265.0 A130,130 0 0 1 67.4,265.0 Z" fill="#fbe9e7" stroke="none"/><path d="M67.4,265.0 A130,130 0 0 1 180.0,70.0 Z" fill="#fff8e1" stroke="none"/>
+      <g class="wl-root-closed"><path d="M180,200 L180.0,70.0 Q270.1,148.0 292.6,265.0 Z" fill="#e8f5e9" stroke="#a1665e" stroke-width="1.5"/><path d="M180,200 L292.6,265.0 Q180.0,304.0 67.4,265.0 Z" fill="#fbe9e7" stroke="#a1665e" stroke-width="1.5"/><path d="M180,200 L67.4,265.0 Q89.9,148.0 180.0,70.0 Z" fill="#fff8e1" stroke="#a1665e" stroke-width="1.5"/><g stroke="#a1665e" stroke-width="2"><line x1="180" y1="200" x2="180.0" y2="70.0"/><line x1="180" y1="200" x2="292.6" y2="265.0"/><line x1="180" y1="200" x2="67.4" y2="265.0"/></g></g>
+      <g class="wl-root-open" style="display:none"><polygon points="180.0,70.0 292.6,265.0 67.4,265.0" fill="#3b2a2a" opacity=".82"/><path d="M180.0,70.0 Q270.1,148.0 292.6,265.0" fill="none" stroke="#a1665e" stroke-width="4" stroke-linecap="round"/><path d="M292.6,265.0 Q180.0,304.0 67.4,265.0" fill="none" stroke="#a1665e" stroke-width="4" stroke-linecap="round"/><path d="M67.4,265.0 Q89.9,148.0 180.0,70.0" fill="none" stroke="#a1665e" stroke-width="4" stroke-linecap="round"/><text x="180" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">弁口は三角</text></g>
+      <circle cx="180" cy="200" r="130" fill="none" stroke="#1565c0" stroke-width="3.5"/>
+      <polygon class="wl-root-tri" points="180.0,70.0 292.6,265.0 67.4,265.0" fill="none" stroke="#c62828" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="276.8" y="148.1" text-anchor="middle" font-size="11" font-weight="700" fill="#5d4037">左冠洞</text><text x="180.0" y="315.8" text-anchor="middle" font-size="11" font-weight="700" fill="#5d4037">右冠洞</text><text x="83.2" y="148.1" text-anchor="middle" font-size="11" font-weight="700" fill="#5d4037">無冠洞</text>
+      <circle cx="180.0" cy="291.0" r="7" fill="#c62828"/><circle cx="258.8" cy="154.5" r="7" fill="#c62828"/>
+      <g class="wl-root-vtx" fill="#c62828"><circle cx="180.0" cy="70.0" r="6"/><circle cx="292.6" cy="265.0" r="6"/><circle cx="67.4" cy="265.0" r="6"/></g>
+      <g class="wl-root-sut" style="display:none"><circle cx="180.0" cy="70.0" r="11" fill="#0b2545"/><text x="180.0" y="74.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><circle cx="292.6" cy="265.0" r="11" fill="#0b2545"/><text x="292.6" y="269.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><circle cx="67.4" cy="265.0" r="11" fill="#0b2545"/><text x="67.4" y="269.0" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><circle cx="202.5" cy="109.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="225.0" cy="148.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="247.5" cy="187.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="270.1" cy="226.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="247.5" cy="265.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="202.5" cy="265.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="157.5" cy="265.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="112.5" cy="265.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="89.9" cy="226.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="112.5" cy="187.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="135.0" cy="148.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/><circle cx="157.5" cy="109.0" r="5" fill="#2e7d32" stroke="#fff" stroke-width="1.5"/></g>
+      <!-- legend -->
+      <g font-size="12">
+        <circle cx="352" cy="70" r="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+        <text x="370" y="66" font-weight="700" fill="#1565c0">円 = バルサルバ洞</text>
+        <text x="370" y="82" font-size="10.5" fill="#5a6473">弁尖のうしろの3つのふくらみ</text>
+        <polygon points="352,112 362,130 342,130" fill="none" stroke="#c62828" stroke-width="3" stroke-linejoin="round"/>
+        <text x="370" y="118" font-weight="700" fill="#c62828">三角 = 弁輪</text>
+        <text x="370" y="134" font-size="10.5" fill="#5a6473">頂点が3つの交連</text>
+        <circle cx="352" cy="164" r="7" fill="#c62828"/>
+        <text x="370" y="168" fill="#5d4037">冠動脈の入口</text>
+        <text x="370" y="184" font-size="10.5" fill="#5a6473">右冠洞と左冠洞の中</text>
+      </g>
+      <g class="wl-root-sut" style="display:none" font-size="11">
+        <circle cx="352" cy="214" r="9" fill="#0b2545"/><text x="352" y="218" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+        <text x="370" y="218" fill="#0b2545" font-weight="700">まず三角の頂点(交連)</text>
+        <circle cx="352" cy="240" r="5" fill="#2e7d32"/>
+        <text x="370" y="244" fill="#2e7d32" font-weight="700">次に各辺に4本ずつ</text>
+        <text x="370" y="260" font-size="10.5" fill="#5a6473">→ 間隔がそろい、ゆがまない</text>
+      </g>
+      <text x="14" y="350" font-size="10.5" fill="#5a6473">点の位置と本数は目安。向きは模式的です</text>
+    </svg>
+    </div>
+  </div>
+  <p class="diagram-caption" id="wlRootCap"><strong>図の読み方:</strong> 青い円がバルサルバ洞、赤い三角が弁輪です。弁が閉じると、3枚の弁尖が真ん中で合わさって「Y」の字になります。ボタンで、弁が開いたときと、AVR で糸をかける位置を見られます。</p>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 230" role="img" aria-label="大動脈基部を切り開いて横から見たイメージ。弁の付着線は王冠の形で、交連が高く弁尖の底が低い" font-family="-apple-system,'Hiragino Sans','Yu Gothic',sans-serif">
+      <rect width="560" height="230" fill="#fff"/>
+      <text x="280" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0b2545">大動脈を縦に切り開いて、横から見たイメージ(王冠の形)</text>
+      <rect x="50" y="46" width="460" height="120" fill="#e3f2fd"/>
+      <path d="M203.33333333333334,52 C188.0,126 172.66666666666669,160 157.33333333333334,166 L249.33333333333334,166 C234.0,160 218.66666666666669,126 203.33333333333334,52 Z" fill="#ffe0b2"/><path d="M356.6666666666667,52 C341.33333333333337,126 326.0,160 310.6666666666667,166 L402.6666666666667,166 C387.33333333333337,160 372.0,126 356.6666666666667,52 Z" fill="#ffe0b2"/>
+      <path d="M50,52 C68.4,166 184.93333333333334,166 203.33333333333334,52 C221.73333333333335,166 338.2666666666667,166 356.6666666666667,52 C375.06666666666666,166 491.6,166 510.0,52" fill="none" stroke="#c62828" stroke-width="3.5"/>
+      <line x1="50" y1="46" x2="510" y2="46" stroke="#1565c0" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="50" y1="166" x2="510" y2="166" stroke="#5a6473" stroke-width="2" stroke-dasharray="6 4"/>
+      <g fill="#c62828"><circle cx="50.0" cy="52" r="6"/><circle cx="203.3" cy="52" r="6"/><circle cx="356.7" cy="52" r="6"/><circle cx="510.0" cy="52" r="6"/></g>
+      <g font-size="11.5" font-weight="700" fill="#5d4037" text-anchor="middle"><text x="126.7" y="90">無冠尖(N)</text><text x="280.0" y="90">右冠尖(R)</text><text x="433.3" y="90">左冠尖(L)</text></g>
+      <g font-size="10.5" fill="#ef6c00" text-anchor="middle"><text x="203.3" y="154">弁尖間三角</text><text x="356.7" y="154">弁尖間三角</text></g>
+      <g font-size="10.5">
+        <text x="510" y="40" text-anchor="end" fill="#1565c0">交連の高さ(洞と上行大動脈の境目)</text>
+        <text x="510" y="182" text-anchor="end" fill="#5a6473">弁尖の一番低い所(左室との境目)</text>
+        <text x="50" y="200" fill="#c62828" font-weight="700">赤い点 = 交連 = 上から見た三角の頂点(一番高い)</text>
+        <text x="50" y="216" fill="#5d4037">弁尖の底 = 三角の辺の真ん中のあたり(一番低い)</text>
+      </g>
+    </svg>
+  </div>
+  <p class="diagram-caption"><strong>図の読み方:</strong> 本当の弁輪は平らな三角ではなく、<strong>王冠のような立体</strong>です。交連(三角の頂点)が一番高く、弁尖の底(三角の辺の真ん中のあたり)が一番低くなります。交連の下の、弁尖と弁尖のあいだのすき間(<span style="color:#ef6c00">弁尖間三角</span>)は、大動脈の壁が薄く、左室の流出路に面しています。</p>
+  <div class="callout">
+    <strong>✎ AVR で役に立つ考え方:</strong> 弁尖を切り取るとき、切る線は<strong>三角の頂点(交連)から頂点へ</strong>、弁尖の付け根にそって進みます。糸をかけるときも、<strong>先に3つの頂点(交連)</strong>にかけ、それから<strong>各辺を同じ間隔で埋めていく</strong>と、人工弁がゆがまずに座ります。実際は糸を順番に1周かける方法も多いので、その場の指導医のやり方に従ってください。
+  </div>
 </section>
 
 <section class="content reveal" id="avr">
@@ -1088,6 +1159,23 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape'){ const t = do
   b.addEventListener('click',function(){ var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on)); g.style.display=on?'':'none'; b.textContent=on?'✂ 切開線を隠す':'✂ 切開線を表示'; });
 })();
 </script>
+<script>
+/* wet lab: aortic root circle & triangle */
+(function(){
+  var box=document.getElementById('wlRoot'); if(!box) return;
+  var btns=box.querySelectorAll('button[data-mode]'), cap=document.getElementById('wlRootCap');
+  var txt={closed:'青い円がバルサルバ洞、赤い三角が弁輪です。弁が閉じると、3枚の弁尖が真ん中で合わさって「Y」の字になります。ボタンで、弁が開いたときと、AVR で糸をかける位置を見られます。',
+    open:'弁が開くと、弁尖は洞(円と三角のすき間)の側へ押しやられ、<strong>弁口は三角の形</strong>になります。弁尖が洞の中に逃げられるので、冠動脈の入口がふさがれにくくなります。',
+    sut:'AVR では、<strong>まず三角の頂点(交連)に3本</strong>(紺の①〜③)、次に<strong>各辺に4本ずつ</strong>(緑)かけるイメージです。頂点を先に決めると、糸の間隔がそろいます。'};
+  function set(m){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m));});
+    box.querySelectorAll('.wl-root-closed').forEach(function(e){e.style.display=(m==='open')?'none':'';});
+    box.querySelectorAll('.wl-root-open').forEach(function(e){e.style.display=(m==='open')?'':'none';});
+    box.querySelectorAll('.wl-root-sut').forEach(function(e){e.style.display=(m==='sut')?'':'none';});
+    cap.innerHTML='<strong>図の読み方:</strong> '+txt[m];
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode);});});
+})();
 </script>
 
 <script>
